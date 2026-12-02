@@ -28,7 +28,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
 :root{
   --bg:#f2f4f6; --surface:#ffffff; --fill:#f2f4f6;--chip:#ffffff; --track:#e5e8eb; --line:#e5e8eb;
   --ink:#191f28; --sub:#4e5968; --muted:#5f6b7a;
-  --accent:#1b64da; --accent-press:#1550b8; --accent-soft:#e8f3ff; --banner:#d6e8ff; --on-accent:#ffffff;
+  --accent:#1b64da; --accent-press:#1550b8; --accent-soft:#e8f3ff; --banner:#d6e8ff; --bn-muted:#4d5866; --bn-accent:#1556c4; /* 하늘색 요약 상자 위 글자는 조금 더 진하게(대비 4.35→5.8, 2026-12-02) */ --on-accent:#ffffff;
   --now:#067a48; --now-soft:#e5f8ef; --old:#5f6b7a; --old-soft:#f2f4f6;
   --warn:#9a5300; --warn-soft:#fff3e0; --mark:rgba(255,196,0,.34); /* 밝은 화면 글자색은 흰·연한 바탕 위에서 대비 4.5:1 넘게 진하게 (인쇄검사 4-1 글자 대비 시험, 2026-11-27) */
   --del:#e5484d; --star:#d98a00; --star-soft:#fff4d6;
@@ -40,7 +40,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   color-scheme:dark;
   --bg:#101013; --surface:#1d1d22; --fill:#2a2a31;--chip:#2a2a31; --track:#2a2a31; --line:#2e2e36;
   --ink:#f2f2f5; --sub:#c4c4cc; --muted:#9696a1;
-  --accent:#4c9aff; --accent-press:#3182f6; --accent-soft:#18263d; --banner:#18263d; --on-accent:#101013;
+  --accent:#4c9aff; --accent-press:#3182f6; --accent-soft:#18263d; --banner:#18263d; --bn-muted:#9696a1; --bn-accent:#4c9aff; --on-accent:#101013;
   --now:#41d392; --now-soft:#143023; --old:#a0a0aa; --old-soft:#2a2a31;
   --warn:#ffb547; --warn-soft:#3a2a12; --mark:rgba(255,196,0,.26);
   --del:#ff7a7f; --star:#ffc53d; --star-soft:#3a2f12;
@@ -50,7 +50,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   color-scheme:dark;
   --bg:#101013; --surface:#1d1d22; --fill:#2a2a31;--chip:#2a2a31; --track:#2a2a31; --line:#2e2e36;
   --ink:#f2f2f5; --sub:#c4c4cc; --muted:#9696a1;
-  --accent:#4c9aff; --accent-press:#3182f6; --accent-soft:#18263d; --banner:#18263d; --on-accent:#101013;
+  --accent:#4c9aff; --accent-press:#3182f6; --accent-soft:#18263d; --banner:#18263d; --bn-muted:#9696a1; --bn-accent:#4c9aff; --on-accent:#101013;
   --now:#41d392; --now-soft:#143023; --old:#a0a0aa; --old-soft:#2a2a31;
   --warn:#ffb547; --warn-soft:#3a2a12; --mark:rgba(255,196,0,.26);
   --del:#ff7a7f; --star:#ffc53d; --star-soft:#3a2f12;
@@ -88,7 +88,7 @@ header{background:var(--bg);padding-block:16px 14px} /* 모든 폭에서 흘러�
 .tmenu small{display:block;white-space:nowrap;font-size:12px;font-weight:500;color:var(--muted);line-height:1.3}
 .tmenu .ck{margin-left:auto;color:var(--accent);opacity:0}
 /* 글자 크기: 조항 글(결과 칸)만 키운다 */
-#out{zoom:var(--fz,1)}
+#out,.sh-body,.cmp-body{zoom:var(--fz,1)}
 .tmenu .fz{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:6px;padding:10px 12px 4px 12px;font-size:14.5px;font-weight:700;color:var(--ink)}
 .tmenu .fz span{flex:1;white-space:nowrap}
 .tmenu .fz output{min-width:2.8em;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -282,7 +282,7 @@ summary,button{-webkit-user-select:none;user-select:none} /* 접힘 상자 제�
 @media (max-width:560px){.status .st-of{display:none}}
 
 /* 요약 띠 */
-.banner{margin:6px 0 0;padding:16px 20px;border-radius:20px;background:var(--banner);color:var(--sub);font-size:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-variant-numeric:tabular-nums}
+.banner{margin:6px 0 0;padding:16px 20px;border-radius:20px;background:var(--banner);color:var(--sub);font-size:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-variant-numeric:tabular-nums;--muted:var(--bn-muted);--accent:var(--bn-accent)}
 .banner .bdate{width:100%;font-weight:600}
 .banner .big{font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-.03em}
 .banner .small{font-size:15px;font-weight:700;color:var(--muted)}
@@ -807,7 +807,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     </div>
   </div>
 </header>
-<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.01)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
+<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.02)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
 <div class="phead" id="phead"></div>
 <p class="banner" id="dateBanner" hidden></p>
 <p class="resline"><span class="status" id="status">자료 불러오는 중…</span> <span class="note" id="note"></span></p>
@@ -823,7 +823,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.01.1"</script>버전 v2026.12.01.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.02.1"</script>버전 v2026.12.02.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1794,8 +1794,9 @@ function render0(){ closeTip();
   const revList=Object.keys(revDays).sort();
   const revTag=!eraStart?"":revList.length?`<span class="revs"><span class="rl">${dot(eraStart)} 체계 뒤 개정<button type="button" class="rvb all${revSel?"":" off"}" data-rev=""${revSel?"":" tabindex=\"-1\" aria-hidden=\"true\""}>전체 보기</button></span>${revList.map(f=>`<button type="button" class="rvb${revSel===f?" on":""}" data-rev="${f}">${dot(f)} ${revDays[f]}건</button>`).join("")}</span>`:
     d===eraStart?`<span class="sub">${cur().some(x=>!isDate(x.from)||x.from<eraStart)?`${dot(eraStart)}부터 새 기준 체계예요 (조항 번호·글이 통째로 바뀜)`:`${dot(eraStart)}에 새로 생긴 기준이에요`}</span>`:""; /* 그날 전 카드가 없는 종류(경사형 엘리베이터 2019)는 '바뀜'이 아니라 '생김' */
-  if(useDate) $("#dateBanner").innerHTML=`<span class="bdate"><span class="printonly">기준적용일 ${kor(d)}</span><span class="noprint">${dot(d)}</span> 기준</span><span class="big">${revSel?dot(revSel)+" 개정":"적용"} ${res.length}건</span>${revTag}${excl.length?`<button type="button" class="small bx" data-act="toexcl">적용 안 됨 ${excl.length}건 ›</button><span class="small printonly">적용 안 되는 ${excl.length}건은 인쇄하지 않았어요.</span>`:`<span class="small">적용 안 됨 0건</span>`}`+
-    (excl.length?"":`<span class="sub">이 검색어의 조항은 이 날짜에 모두 적용돼요.</span>`)+
+  const favNone=favOnly&&!favCount(); // 즐겨찾기가 하나도 없으면 "적용 0건·모두 적용돼요"가 그 날짜에 조항이 없는 것처럼 읽혀서 문구를 바꾼다 (아래 빈 결과 안내가 "아직 즐겨찾기한 조항이 없어요"라 big 글은 짧게)
+  if(useDate) $("#dateBanner").innerHTML=`<span class="bdate"><span class="printonly">기준적용일 ${kor(d)}</span><span class="noprint">${dot(d)}</span> 기준</span><span class="big">${favNone?"즐겨찾기 없음":`${revSel?dot(revSel)+" 개정":"적용"} ${res.length}건`}</span>${revTag}${favNone?"":excl.length?`<button type="button" class="small bx" data-act="toexcl">적용 안 됨 ${excl.length}건 ›</button><span class="small printonly">적용 안 되는 ${excl.length}건은 인쇄하지 않았어요.</span>`:`<span class="small">적용 안 됨 0건</span>`}`+
+    (excl.length||favNone?"":`<span class="sub">이 검색어의 조항은 이 날짜에 모두 적용돼요.</span>`)+
     `<span class="sub legend"><span class="li"><span class="pill hit">✓ 기간</span>적용</span><span class="li noprint"><span class="pill old">기간</span>적용 안 됨</span>${revSet.size?`<span class="li"><span class="pill rev">개정</span>기준적용일 전 개정·신설</span>`:""}</span>`; // 색 설명: 한 쌍씩 안 끊기게, 개정 표시가 없으면 뺀다
   $("#status").innerHTML=(!q.trim()&&!favOnly&&!fOn?"전체 ":"결과 ")+`<b>${(lv?fgN:res.length).toLocaleString()}</b>건`;
   const fold=!lv&&!home&&!q.trim()&&!favOnly&&hasTopics(isStd); // 거름이 걸렸는데 항목으로 찾기 패널이 함께 나오는 화면 → 패널은 접고 카드 위에 건수 줄
@@ -2632,7 +2633,7 @@ const svg=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 let theme=document.documentElement.dataset.theme||"auto";
 $("#tmenu").innerHTML=THEMES.map(([k,name,sub,icon])=>`<button type="button" role="menuitemradio" data-theme="${k}">${svg(icon)}<span>${name}${sub?`<small>${sub}</small>`:""}</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>`).join("")+
   `<div class="fz"><span>글자 크기</span><button type="button" data-fz="-1" aria-label="글자 작게">가−</button><output id="fzv"></output><button type="button" data-fz="1" aria-label="글자 크게">가+</button></div>`;
-// 글자 크기: 조항 글만 90~150%로. 이 기기에 기억 (메뉴는 닫지 않아 여러 번 눌러 맞출 수 있게)
+// 글자 크기: 조항 글과 원문·시기별 비교 창 글을 90~150%로. 이 기기에 기억 (메뉴는 닫지 않아 여러 번 눌러 맞출 수 있게)
 const FZ=[0.9,1,1.15,1.3,1.5];
 let fz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fz"))||1;
 function showFz(){
