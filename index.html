@@ -31,7 +31,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   --accent:#1b64da; --accent-press:#1550b8; --accent-soft:#e8f3ff; --banner:#d6e8ff; --bn-muted:#4d5866; --bn-accent:#1556c4; /* 하늘색 요약 상자 위 글자는 조금 더 진하게(대비 4.35→5.8, 2026-12-02) */ --on-accent:#ffffff;
   --now:#067a48; --now-soft:#e5f8ef; --old:#5f6b7a; --old-soft:#f2f4f6;
   --warn:#9a5300; --warn-soft:#fff3e0; --mark:rgba(255,196,0,.34); /* 밝은 화면 글자색은 흰·연한 바탕 위에서 대비 4.5:1 넘게 진하게 (인쇄검사 4-1 글자 대비 시험, 2026-11-27) */
-  --del:#e5484d; --star:#d98a00; --star-soft:#fff4d6;
+  --del:#e5484d; --star:#9a5b00; --star-soft:#fff4d6;
   --edge:transparent; --lift:0 1px 3px rgba(0,27,55,.10); --frame:#d1d6db; --bgedge:#d1d6db; --bgsum:rgba(0,27,55,.07); --sumedge:transparent; --relchip:var(--surface); /* 밝은 화면에서 그림·안쪽 카드·「배경」 단추 테두리 */
   color-scheme:light;
   --sans:"Pretendard","Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -191,6 +191,9 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 /* 어두운 화면: 눌리는 상자 경계를 3:1 이상으로 (밝은 화면은 변수가 없어 그대로) */
 .dmsg{margin:10px 2px 0;font-size:14px;font-weight:600;color:var(--accent);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dmsg.bad{color:var(--warn)}
+.dmsg.hint{color:var(--muted);font-weight:500}
+.dmsg .dh{color:var(--muted);font-weight:500}
+.status .retry{margin-top:8px}
 body.stdmode .quick:not(.kinds):not(.yrs),body.stdmode .dmsg{display:none} /* 표준화 자료: 바로 고르기·날짜 안내는 감추고 그 자리에 발표 연도 줄 */
 body.stdmode .date{opacity:.5} /* 기준적용일 칸은 제자리에 흐리게 남긴다(감추면 「표준화만」을 누를 때 아래 내용이 들썩임, 2026-11-16). 값은 두어 검사기준으로 돌아가면 다시 적용 */
 .quick.yrs[hidden]{display:none}
@@ -243,7 +246,7 @@ summary,button{-webkit-user-select:none;user-select:none} /* 접힘 상자 제�
 .sxall{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:14px;padding:10px 14px;font-size:14.5px;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){.sxb:hover,.sxall:hover{background:var(--fill)}}
 .cardhead{margin:14px 2px 8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.dmsg[hidden]{display:none}
+body:not(.stdmode) .dmsg[hidden]{display:flex!important;visibility:hidden;min-height:22.4px} /* 「→ 2015년 6월 1일」 줄은 비어 있어도 자리를 잡아 둔다: 날짜를 치면 아래 내용이 밀리던 것 (2026-12-07) */
 .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .row2>.tools{display:flex;flex-wrap:wrap;gap:inherit;align-items:center;justify-content:flex-end;margin-left:auto}
 /* PC(641px~): 탭과 거르기·동작을 한 줄로(모자라면 동작 묶음만 다음 줄 오른쪽으로) + 머리 줄 사이 여백 한 단계씩 축소. 폰은 위 규칙 그대로 */
@@ -542,7 +545,7 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 #failonly[aria-pressed=true]{background:var(--fb-soft);color:var(--fb-red);font-weight:800} /* 켜짐: 옅은 빨강 바탕 + 빨간 글씨 (즐겨찾기만·날짜 칩과 같은 방식) */
 #stdgo[aria-pressed=true]{background:var(--std-soft);color:var(--std-ink);font-weight:800} /* 켜짐: 옅은 파랑 바탕 + 파란 글씨 (즐겨찾기만·불합격만과 같은 방식, 2026-11-16) */
 :is(#favonly,#failonly,#stdgo)[aria-pressed=true]{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 14%,transparent)} /* 켜짐: 로고처럼 티 안 나는 1px 테두리 (글씨색을 옅게, 단추 크기는 그대로) */
-:root{--std-soft:color-mix(in srgb,var(--accent) 26%,var(--surface));--std-ink:var(--accent)} /* --accent-soft 는 밝은 화면에서 너무 옅고 어두운 화면에서 너무 어두워 따로 둠 */
+:root{--std-soft:color-mix(in srgb,var(--accent) 26%,var(--surface));--std-ink:color-mix(in srgb,var(--accent) 75%,var(--ink))} /* --accent-soft 는 밝은 화면에서 너무 옅고 어두운 화면에서 너무 어두워 따로 둠 */
 :root[data-theme="dark"]{--std-soft:color-mix(in srgb,var(--accent) 30%,var(--surface));--std-ink:color-mix(in srgb,var(--accent) 75%,var(--ink))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--std-soft:color-mix(in srgb,var(--accent) 30%,var(--surface));--std-ink:color-mix(in srgb,var(--accent) 75%,var(--ink))}}
 /* 불합격 기준 칸: '표준화 자료' 펼침 칸(.rel article)과 같은 회색·모서리·여백. 강조는 제목 앞 빨간 점 하나. 밝은 화면 빨강 #bd1f28·바탕 --del 20%(대비 약 4.75), 어두운 화면은 --del을 --ink 쪽으로 섞음(대비 7 이상) */
@@ -759,11 +762,12 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   .intro{font-size:min(13.5px,3.6vw);margin:0 0 12px} /* 화면 폭에 맞춰 줄어 작은 폰(360·320)에서도 한 줄이 끝까지 보이게 */
   input[type=search],input[type=text]{padding:12px 14px}
   input[type=search]{padding-left:42px}
-  .qgo{left:4px}
+  .qgo{left:4px;width:40px;height:40px}
   .date{padding-left:14px}
   .date input{padding:8px 4px} /* 위 input[type=text] 폰 여백(12px 14px)이 날짜 칸 안쪽 여백을 덮어써 검색창보다 8px 커지던 것 바로잡음 */
   .quick{margin-top:10px;gap:6px}
   .qd{font-size:13.5px;padding:6px 12px}
+  .quick .qd,.theme,.row2 .chipbtn{min-height:40px} /* 폰 손가락 누름 자리 40px 이상 (2026-12-07) */
   .row2{margin-top:10px;gap:6px}
   /* 좁은 화면: 버튼은 자리만큼 이어서 놓고 넘치면 다음 줄로 (시기별 나란히를 뺀 뒤 강제 줄바꿈을 없앰, 2026-10-11) */
   /* 줄 간격은 gap 대신 위 여백으로 준다 */
@@ -771,7 +775,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   .row2>*{margin-top:6px}
   #share .shtxt{display:none} /* 폰: 결과 공유는 그림만(이름은 aria-label) */
   .row2 .pcw{display:none} /* 폰: 거르기 단추 글자를 줄여 한 줄에(☆ · 불합격만 · 표준화만 · 공유 · 의견) */
-  #share{width:38px;height:37.6px;padding:0;justify-content:center}
+  #share,#fbtool{width:40px;height:40px;padding:0;justify-content:center}
   #share svg{margin-left:0;top:0}
   .note{margin-top:6px}
   .resline{margin-top:6px}
@@ -840,7 +844,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     </div>
   </div>
 </header>
-<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.07)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
+<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.08)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
 <div class="phead" id="phead"></div>
 <p class="banner" id="dateBanner" hidden></p>
 <p class="resline"><span class="status" id="status">자료 불러오는 중…</span> <span class="note" id="note"></span></p>
@@ -856,7 +860,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.07.2"</script>버전 v2026.12.07.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.08.1"</script>버전 v2026.12.08.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1034,6 +1038,15 @@ const dClean=t=>t.replace(/[년월·]/g,".").replace(/일/g,"").replace(/[^\d.\-
 // 월·일만 있고 연도가 없는 글(11월 3일): 연도를 짐작하지 않으려고 알아본다. 이미 점으로 바뀐 앞부분(2024.11월)은 숫자 두 덩이 이상이면 연도가 있는 것으로 본다
 const dNoYear=t=>/[월일]/.test(t)&&!t.includes("년")&&(t.split(/[월일]/)[0].match(/\d+/g)||[]).length<2;
 // [날짜풀이 끝]
+// 읽지 못한 날짜가 "없는 날"이면 어떻게 없는지 알려 준다 (2월 30일, 13월). 아니면 빈 글(일반 안내)
+function badDateMsg(raw){
+  let g=(raw||"").trim().split(/\D+/).filter(Boolean); if(g.length===1){ const n=g[0]; g=n.length===8?[n.slice(0,4),n.slice(4,6),n.slice(6)]:n.length===6?[n.slice(0,2),n.slice(2,4),n.slice(4)]:g; }
+  const [a,b,c]=g.map(Number); if(g.length<2||g.length>3) return "";
+  const gone=(m,d)=>m>=1&&m<=12&&d>=1&&d<=31&&d>lastDay(2024,m)?`${m}월 ${d}일은 없는 날이에요.`:""; // 2월 29일은 윤년엔 있어 빼고, 30일 이상만
+  if(g.length===3) return b>12?`${b}월은 없어요.`:b<1?"":gone(b,c);
+  if(a>=1&&a<=12&&b>12&&b<=31) return "연도까지 넣어 주세요. 예) 2024년 11월 3일"; // 두 숫자는 연.월로 읽지만 2.30·12.15는 월.일로 친 것 (2026-12-08 찬호님)
+  return b>12?`${b}월은 없어요.`:"";
+}
 // 해나 달만 적었을 때: 그 기간 안에서 지금 검색 결과가 달라지는 날(기준 바뀌는 날)을 찾는다
 function changeDays(arr,from,to){
   const b=new Set();
@@ -1387,7 +1400,8 @@ function tabHTML(tab,rxs,prev){
   const same=prev&&prev.rows.length===tab.rows.length&&prev.rows.every((r,i)=>r.length===tab.rows[i].length);
   const body=tab.rows.map((r,i)=>"<tr>"+r.map((c,k)=>{
     const th=i<(tab.h||0), tag=th?"th":"td", at=(c.rs>1?` rowspan="${c.rs}"`:"")+(c.cs>1?` colspan="${c.cs}"`:"")+(th?` scope="col"`:"");
-    const pc=same?prev.rows[i][k]:null, html=pc&&pc.t!==c.t?diffHtml(pc.t,c.t).html:hl(c.t,rxs);
+    const sq=s=>th&&/^[가-힣]( [가-힣])+$/.test(s)?s.replace(/ /g,""):s; // 원문 머리 칸의 균등 띄어쓰기("확 인 장 치")를 붙임 (2026-12-07)
+    const pc=same?prev.rows[i][k]:null, html=pc&&pc.t!==c.t?diffHtml(sq(pc.t),sq(c.t)).html:hl(sq(c.t),rxs);
     if(c.img) return `<${tag}${at}><img class="kti" src="${esc(c.img)}" alt="${esc(c.alt||"")}"></${tag}>`; // 칸 안 그림 (2026-10-27, 표 2·3 자세 그림)
     return `<${tag}${at}>${html.replace(/\n/g,"<br>").replace(/(\d) (?=\d{3}(?!\d))/g,"$1&nbsp;")}</${tag}>`;}).join("")+"</tr>").join(""); // "1 110"처럼 띄어 쓴 천 단위 숫자가 칸에서 꺾이지 않게
   return `<div class="kt"><table>${body}</table></div>`;
@@ -1736,8 +1750,10 @@ function render0(){ closeTip();
   const raw=$("#d").value, p=parseLoose(raw), msg=$("#dmsg");
   let d="", split=null;
   const typing=!dDone&&/^\d+$/.test(raw.trim())&&raw.trim().length%2===1&&raw.trim().length<8; // 숫자만 치는 중(1·3·5·7자리)이면 아직 덜 쳤을 수 있어 경고를 미룬다
-  msg.hidden=!raw.trim()||(typing&&!p); msg.className="dmsg";
-  if(raw.trim()&&!p&&!typing){ msg.textContent="날짜로 읽지 못했어요. 13.9.15, 20130915, 1309 외에도 여러 숫자 형식을 읽어요."; msg.classList.add("bad"); }
+  msg.hidden=false; msg.className="dmsg";
+  if(typing&&!p){ msg.textContent="숫자를 더 넣어 주세요. 예: 231215 → 2023년 12월 15일"; msg.classList.add("hint"); } // 덜 친 동안 빈 줄 대신 흐린 안내 (2026-12-07 찬호님)
+  if(!raw.trim()){ msg.textContent="날짜를 넣으면 그날 적용되는 기준만 보여요."; msg.classList.add("hint"); } // 빈 줄 대신 흐린 안내 (2026-12-07 찬호님)
+  if(raw.trim()&&!p&&!typing){ msg.textContent=badDateMsg(raw)||"날짜로 읽지 못했어요. 13.9.15, 20130915, 1309 외에도 여러 숫자 형식을 읽어요."; msg.classList.add("bad"); }
   else if(p&&p.from===p.to){ d=p.from;
     // 6자리가 두 뜻으로 읽히면(201205) 다른 뜻을 고를 수 있게, 앞날이면 오타일 수 있다고 알린다
     const alt=p.alt?` · <button type="button" class="qd" data-pick="${p.alt.from.slice(0,7)}">${+p.alt.from.slice(0,4)}년 ${+p.alt.from.slice(5,7)}월로 읽기</button>`:"";
@@ -1753,6 +1769,7 @@ function render0(){ closeTip();
           return `<button type="button" class="qd" data-pick="${s}">${txt}</button>`}).join(" ");
     }
   }
+  if(p&&!isStd&&p.to<"1992-07-01") msg.insertAdjacentHTML("beforeend",` <span class="dh">1992년 7월 이전 기준은 자료에 없어요.</span>`); // 자료 시작일(1992-07-01) 이전: 결과는 그대로 두고 흐린 안내만
   // 표준화 자료는 허가일로 거르지 않는다: 날짜 칸·바로 고르기를 흐리게 하고, 날짜 아래 안내로 알린다 (값은 두어 검사기준으로 돌아가면 다시 적용)
   document.body.classList.toggle("stdmode",isStd); document.querySelector(".date").title=isStd?"표준화 자료는 기준적용일로 거르지 않아요":"";
   if(dHint){ msg.hidden=false; msg.textContent=dHint; msg.classList.add("bad"); dHint=""; } // 연도 없이 친 글 안내 (칸이 비어 있어도 한 번 보임)
@@ -1879,7 +1896,7 @@ function render0(){ closeTip();
     out.innerHTML=`<p class="empty-msg">${msg}</p>`+tail;return}
   if(!res.length&&fOn){ const hq=!!q.trim(), qb=`<button class="chipbtn" type="button" data-act="qclear">검색어 지우기</button>`, db=`<button class="chipbtn" type="button" data-act="dclear">기준적용일 지우기</button>`;
     out.innerHTML=`<p class="empty-msg">불합격 항목만으로 거른 결과가 없어요. 거르기를 끄면 다시 보여요.<br>${offB}${hq?" "+qb:""}${useDate?" "+db:""}</p>`+tail;return}
-  if(!res.length){out.innerHTML=`<p class="empty-msg">${useDate?"이 기준적용일에 모든 낱말이 맞는 조항은 없어요.":"모든 낱말이 맞는 조항이 없어요. 낱말을 줄이거나 다른 말로 찾아보세요 (예: \"상부\" 대신 \"지붕\")."}<br><span class="nofbl">찾는 조항이 없나요? <button type="button" class="linkbtn nofb">의견 남기기</button></span></p>`+(sxH.length?stdSection(sxH,rxs,"c",useDate):"")+tail;return}
+  if(!res.length){out.innerHTML=`<p class="empty-msg">${useDate&&!q.trim()?"이 기준적용일에 적용되는 조항이 없어요. 날짜나 종류를 바꿔 보세요.":useDate?"이 기준적용일에 모든 낱말이 맞는 조항은 없어요.":"모든 낱말이 맞는 조항이 없어요. 낱말을 줄이거나 다른 말로 찾아보세요 (예: \"상부\" 대신 \"지붕\")."}<br><span class="nofbl">찾는 조항이 없나요? <button type="button" class="linkbtn nofb">의견 남기기</button></span></p>`+(sxH.length?stdSection(sxH,rxs,"c",useDate):"")+tail;return}
   const topics=!q.trim()&&!favOnly&&hasTopics(isStd)?(fold?`<details class="tfold"${tfoldOpen?" open":""}><summary>항목으로 찾기</summary>${topicPanel(isStd)}</details>`:topicPanel(isStd)):""; // 항목으로 찾기: 종류마다 따로 만든 말로 (다른 종류의 표준화 자료는 분류가 엘리베이터 것이라 뺀다)
   if(home){ out.innerHTML=topics+`<p class="empty-msg firstmsg">검색하거나 위 주제를 눌러 조항을 찾아보세요.</p>`+endFb; return; } // 첫 화면: 조항 카드 대신 안내 한 줄 (2026-11-13)
   out.innerHTML=topics+(fold?`<div class="cardhead">${isStd?"자료":"조항"} ${res.length.toLocaleString()}건</div>`:"")+`<div class="list">${res.slice(0,limit).map(o=>exclSel?card(o.x,rxs,false,false,whyNot(o.x,d)):card(o.x,rxs,isStd)).join("")}</div>`+
@@ -2192,10 +2209,13 @@ $("#dlgimg").addEventListener("click",e=>{ e.stopPropagation(); zoomViewer(e.cli
 $("#dlgzoom").addEventListener("click",()=>zoomViewer());
 // 폰 뒤로가기: 창(원문·시기별 비교·그림·QR·의견)이 떠 있으면 앱을 나가지 말고 그 창만 닫는다 (2026-10-02)
 // 창이 열릴 때 기록을 하나 쌓고, 뒤로가기면 맨 위 창을 닫는다. 닫기 버튼·Esc로 닫으면 쌓은 기록을 되돌린다
+let lastOut=null; ["focusin","click"].forEach(t=>document.addEventListener(t,e=>{ const x=e.target.closest?.("button,a,input,[tabindex]"); if(x&&!x.closest("dialog")) lastOut=x; },true)); // 원문 창을 연 단추 (포커스 없이 눌러도 잡힘)
 let dlgPop=false, lawStk=[], lawCur=null; // lawStk: 원문 창 안에서 조항을 옮기기 직전 상태 [다시 열 함수, 스크롤] (lab, 2026-10-26)
 document.querySelectorAll("dialog").forEach(d=>{
   new MutationObserver(()=>{ if(d.open&&!d._h){ d._h=1; history.pushState(history.state,"",location.href); } if(d.id==="lawdlg") document.querySelectorAll("body>:not(dialog):not(script)").forEach(e=>{ e.inert=d.open; }); /* 비모달이라 뒤 화면을 직접 막음 */ }).observe(d,{attributes:true,attributeFilter:["open"]});
-  d.addEventListener("close",()=>{ d._vtFrom=null; if(!d._h) return; d._h=0; const n=d.id==="lawdlg"?lawStk.length:0; lawStk=[]; if(dlgPop) dlgPop=false; else { backSkip++; history.go(-1-n); } }); // 원문 창 안에서 쌓은 기록도 한꺼번에 되돌림
+  d.addEventListener("close",()=>{ d._vtFrom=null;
+    if(d.id==="lawdlg"){ document.querySelectorAll("body>:not(dialog):not(script)").forEach(e=>{ e.inert=false; }); const a=document.activeElement; if((!a||a===document.body||d.contains(a))&&lastOut&&lastOut.isConnected) lastOut.focus({preventScroll:true}); } // 비모달 원문 창은 닫혀도 포커스가 안 돌아와 BODY로 빠짐: 연 단추로 돌려줌 (2026-12-07)
+    if(!d._h) return; d._h=0; const n=d.id==="lawdlg"?lawStk.length:0; lawStk=[]; if(dlgPop) dlgPop=false; else { backSkip++; history.go(-1-n); } }); // 원문 창 안에서 쌓은 기록도 한꺼번에 되돌림
 });
 addEventListener("popstate",()=>{
   if(stdBack){ stdBack=false; syncUrl(); return; } // 코드가 쌓은 표준화 기록 칸을 걷은 것 (화면은 이미 바뀜)
@@ -2239,6 +2259,7 @@ let printLimit=null, printAll=false;
 const restorePrint=()=>{ closeFolds(); printAll=false; if(printLimit!==null){limit=printLimit;printLimit=null;render();} };
 addEventListener("beforeprint",()=>{ if(printLimit===null){printLimit=limit;limit=1e9;render();} });
 addEventListener("afterprint",restorePrint);
+addEventListener("error",e=>{ const i=e.target; if(i&&i.tagName==="IMG"&&i.closest("figure,.kti,.imgs")&&!i.closest("dialog")) (i.closest("button")||i).replaceWith(Object.assign(document.createElement("span"),{className:"note imgfail",textContent:"그림을 불러오지 못했어요."})); },true); // 그림 파일이 안 올 때 깨진 그림 대신 흐린 글
 // 인쇄에는 접힌 해설·배경·붙임도 펼쳐 찍는다(2026-12-03). 인쇄가 끝나면 원래대로 접는다. 해설 글은 처음 열 때 내려받으므로, 이미 받아 둔 게 있으면 바로 채우고 아니면 받아서 채움(인쇄 단추는 받은 뒤에 인쇄 창을 연다)
 let printOpened=[], HAEDATA=null;
 const fillHae=()=>{ if(!HAEDATA) return; document.querySelectorAll("#out details.haefold").forEach(d=>{ const b=d.querySelector(".haebody"); const h=HAEDATA[d.dataset.hae]; if(b&&h&&(!b.firstChild||b.dataset.err||b.querySelector(".note"))){ delete b.dataset.err; b.innerHTML=haeHTML(h); } }); };
@@ -2286,7 +2307,7 @@ $("#print").addEventListener("click",async()=>{
   printAll=true; if(printLimit===null){printLimit=limit;limit=1e9;render();}
   await Promise.race([preloadHae(),new Promise(r=>setTimeout(r,4000))]); // 해설 글이 올 때까지 잠깐 기다림(오래 걸리면 4초 뒤 그대로)
   setTimeout(()=>{
-    print();
+    try{ print(); }catch(_){ restorePrint(); } // 인쇄 창이 안 열려도(막힌 앱 등) 40건 화면으로 돌아오게
     // 인쇄가 끝났다는 신호(afterprint)가 없는 기기: 다음에 화면을 누르면 40건 화면으로 돌아온다
     setTimeout(()=>addEventListener("pointerdown",restorePrint,{once:true}),500);
   },MOB?120:300);
@@ -2524,12 +2545,12 @@ function boxTabLines(lines){
 const packShort=ls=>{ const o=[]; for(let i=0;i<ls.length;){ let e=i; while(e<ls.length&&ls[e].length<=3) e++; if(e-i>=3){ o.push(ls.slice(i,e).join(" · ")); i=e; } else o.push(ls[i++]); } return o; };
 const SYMROW=/^([^\s가-힣](?:[^\s가-힣]|\s(?!\s)){0,14}?)\s{2,}(?!=)(\S.*)$/, EQGAP=/^\((?:m|mm|㎜|N|kN|J|kg|㎏|s|m\/s|㎧|㎨)\)$/;
 const REFH=/^(?:[Ⅰ-Ⅻ]+\.)?(\d+(?:\.\d+)*)\s+(?![0-9]|(?:mm|cm|m|kN|N|kg|s|Hz|V|A|%)(?![A-Za-z가-힣]))[가-힣A-Za-z(]/;
-function refHTML(text,name,id,rxs=[],tabs){ // tabs: 칸 구조를 되살린 표(target.tabs), 글에는 "[표:N]" 줄 (표살리기.js)
+function refHTML(text,name,id,rxs=[],tabs,nofig){ // nofig: 그림이 하나도 안 딸린 원문(제목만 있는 [그림 …] 줄에 안내) // tabs: 칸 구조를 되살린 표(target.tabs), 글에는 "[표:N]" 줄 (표살리기.js)
   const cp=s=>s.replace(/[\s\[\]]/g,""), nm=cp(name||""); let L=eqTxt(String(text||"")).split("\n").map(l=>l.replace(/\s*-\s*\d{1,3}\s*-\s*$/,"").replace(/([가-힣])\?(?=[가-힣])/g,"$1·").trim()).filter((l,i,a)=>l||(i>0&&a[i-1])), acc=""; // 빈 줄은 하나만 남겨 문단 나눔으로 쓴다
   while(L.length&&acc.length<nm.length&&nm.startsWith(acc+cp(L[0]))){ acc+=cp(L[0]); L.shift(); }
   // 괄호가 닫히기 전에 끊긴 줄("도표에 따라 계산된⏎값)")은 닫는 괄호가 있는 다음 줄과 잇는다 (상자 표·머리줄은 그대로)
   const openP=l=>(l.match(/[(\[]/g)||[]).length-(l.match(/[)\]]/g)||[]).length, BOXL=/^[┌│├└]/;
-  L=L.reduce((o,l)=>{ const p=o[o.length-1]; if(p!==undefined&&openP(p)>0&&/[)\]]/.test(l)&&!BOXL.test(p)&&!BOXL.test(l)&&(!REFH.test(l)||/[의(]s*$/.test(p))) o[o.length-1]=p+" "+l; /* "(별표 5의⏎5.1.2 …)"처럼 번호로 시작해도 앞줄이 "의"·"("로 끝나면 잇는다 */ else o.push(l); return o; },[]);
+  L=L.reduce((o,l)=>{ const p=o[o.length-1]; if(p!==undefined&&openP(p)>0&&!TABMARK.test(l)&&/[)\]]/.test(l)&&!BOXL.test(p)&&!BOXL.test(l)&&(!REFH.test(l)||/[의(]s*$/.test(p))) o[o.length-1]=p+" "+l; /* "(별표 5의⏎5.1.2 …)"처럼 번호로 시작해도 앞줄이 "의"·"("로 끝나면 잇는다 */ else o.push(l); return o; },[]);
   if(id[0]==="t"){ L=L.filter(Boolean); if(tabs&&L.some(l=>TABMARK.test(l))) return L.map(l=>{ const m=l.match(TABMARK); return m&&tabs[m[1]-1]?tabHTML(tabs[m[1]-1],rxs):`<div class="ln">${hl(l,rxs)}</div>`; }).join(""); /* 손으로 옮긴 표(MRL 표 창, 모자란 곳 8번)는 [표:N] 자리에 표로 */ const b0=L.findIndex(l=>/^┌/.test(l)), b1=L.findIndex(l=>/^└/.test(l)), bt=b0>=0&&b1>b0?boxTab(L.slice(b0,b1+1)):null; if(bt) return L.slice(0,b0).map(l=>`<div class="ln rh rh3">${hl(l,rxs)}</div>`).join("")+tabHTML(bt,rxs)+L.slice(b1+1).map(l=>`<div class="ln">${hl(l,rxs)}</div>`).join(""); const hd=L.findIndex(l=>/^\d/.test(l)), h0=hd<0?1:Math.min(hd,3); L=[...L.slice(0,h0),...packShort(L.slice(h0))]; return L.map((l,i)=>`<div class="ln${i<(hd<0?1:Math.min(hd,3))?" rh rh3":""}">${hl(l,rxs)}</div>`).join(""); }
   const isH=l=>l.length<=40&&!/[다음함.:]$/.test(l)&&REFH.test(l), items=[]; let seg=[]; // 머리줄은 따로 두고 그 사이 본문 줄만 이어 붙인다
   const flush=()=>{ if(seg.length) items.push(...joinKeep(packShort(seg).join("\n")).split("\n").map(l=>({l}))); seg=[]; };
@@ -2556,6 +2577,7 @@ function refHTML(text,name,id,rxs=[],tabs){ // tabs: 칸 구조를 되살린 표
     if(o.box){ const t=boxTab(o.box); return t?tabHTML(t,rxs):tbNote("상자 표",`<pre class="boxraw">${hl(o.box.join("\n"),rxs)}</pre>`); }
     if(o.tb) return `<div class="ln rh rh3">${hl(o.l,rxs)}</div>`+tbNote(o.tb.length+"칸",`<p>${o.tb.map(c=>hl(c,rxs)).join(" · ")}</p>`);
     if(o.h){ k=o.h; return `<div class="ln rh rh${Math.min(k,3)}">${hl(o.l,rxs)}</div>`; }
+    if(nofig&&/^\[\s*그림/.test(o.l)) return `<div class="ln tcap">${hl(o.l,rxs)}</div><div class="ln eqgap">[그림: 원문에 그림으로만 있어요. 아래 고시 전체 보기에서 확인하세요]</div>`;
     if(/^\[\s*표\s/.test(o.l)) return `<div class="ln tcap">${hl(o.l,rxs)}</div>`; // 표 제목은 들여쓰지 않고 굵게
     return `<div class="ln" style="--lv:${Math.min(1,Math.max(0,k-1))+ll[i]}">${hl(bn[i],rxs)}</div>`; } // 본문 들여쓰기는 머리줄 깊이와 상관없이 한 단까지: 폰에서 Ⅲ.7.1.1.1 아래 줄이 화면 가운데까지 밀리던 것 (2026-10-22)
 }
@@ -2581,7 +2603,7 @@ function showCardRef(b){ lawCur=()=>showCardRef(b);
     const row=([zl,z])=>`<button type="button" class="csl" style="--sd:${zl.split(".").length-L.split(".").length-1}" data-ref="c${z.__i}" data-i="${x.__i}" data-n="${esc(zl)}"><span class="cb"><span class="cn">${esc(zl)}</span><span class="cx">${esc(cut((blankRow(z)||{}).name||subT(z)))}</span></span><span class="cv" aria-hidden="true">›</span></button>`;
     const grp=[]; for(const it of list){ if(!grp.length||it[0].split(".").length===L.split(".").length+1) grp.push([]); grp[grp.length-1].push(it); } // 바로 아래 단계(16.1.5.1)마다 한 칸
     return `<div class="csub"><div class="csh">아래 조항<b>${list.length}</b></div>`+grp.map(g=>`<div class="cgrp">${g.map(row).join("")}</div>`).join("")+"</div>"; };
-  body.innerHTML=pick.map(y=>`<div class="cref"><span class="ct">${hl(y.title||"",rxs)}</span><span class="cp">${y.from?dot(y.from):"?"} ~ ${y.to?dot(y.to):"현재"}</span>\n${hl(bodyText(y),rxs)}${[].concat(y.image||[]).length?`<div class="imgs">${[].concat(y.image).map((p,n)=>figHTML(y,p,n)).join("")}</div>`:""}${y.figRef?figRefHTML(y):""}${subs(y)}</div>`).join(""); // 참조 창에도 카드 그림 (2026-11-26 찬호님)
+  body.innerHTML=pick.map(y=>`<div class="cref"><span class="ct">${hl(y.title||"",rxs)}</span><span class="cp">${y.from?dot(y.from):"?"} ~ ${y.to?dot(y.to):"현재"}</span>\n${y.tables?textHTML(bodyText(y),rxs,null,y.tables):hl(bodyText(y),rxs)}${[].concat(y.image||[]).length?`<div class="imgs">${[].concat(y.image).map((p,n)=>figHTML(y,p,n)).join("")}</div>`:""}${y.figRef?figRefHTML(y):""}${subs(y)}</div>`).join(""); // 참조 창에도 카드 그림 (2026-11-26 찬호님)
   $("#lawwarn").textContent="카드 "+dotAll(shownLabel(x)||x.title||"")+"에서 가리키는 ‘"+n+"’이에요."+(d&&pick.some(y=>on(y,d,d))?" 기준적용일에 적용되는 카드만 보여요.":""); $("#lawwarn").hidden=false;
   const a=$("#lawfull"); a.textContent="카드 전체 보기"; a.removeAttribute("target"); const g=n.replace(/[\s.]*[가-하]\).*$/,""); a.href="?q="+encodeURIComponent(g); a.dataset.go=g; a.dataset.goi=pick.map(y=>y.__i).join(","); $("#lawnote").textContent="ELISN 카드 글이에요. 고시 원문은 그 카드의 원문 단추로 보세요.";
   if(!dlg.open) dlg.show();
@@ -2634,7 +2656,7 @@ async function showRef(b){
   if(!dlg.open) dlg.show();
   try{
     const R=await loadRefs(); if(my!==lawSeq) return; const t=R.targets[id]; if(!t) throw new Error("ref");
-    $("#lawttl").textContent=t.name; $("#lawsrc").textContent=t.src; $("#lawfull").href=t.url; const body=$("#lawbody"); body.classList.add("ref"); body.innerHTML=(t.figs||[]).map(g=>`<figure class="refimg"><button type="button" data-img="${esc(g.img)}" data-cap="${esc(g.cap||t.name)}" aria-label="그림 크게 보기"><img src="${esc(g.img)}" alt="${esc(g.cap||t.name)}"></button>${g.cap?`<figcaption>${esc(g.cap)}</figcaption>`:""}</figure>`).join("")+refHTML(t.text,t.name,id,terms($("#q").value),t.tabs); body.scrollTop=0;
+    $("#lawttl").textContent=t.name; $("#lawsrc").textContent=t.src; $("#lawfull").href=t.url; const body=$("#lawbody"); body.classList.add("ref"); body.innerHTML=(t.figs||[]).map(g=>`<figure class="refimg"><button type="button" data-img="${esc(g.img)}" data-cap="${esc(g.cap||t.name)}" aria-label="그림 크게 보기"><img src="${esc(g.img)}" alt="${esc(g.cap||t.name)}"></button>${g.cap?`<figcaption>${esc(g.cap)}</figcaption>`:""}</figure>`).join("")+refHTML(t.text,t.name,id,terms($("#q").value),t.tabs,!(t.figs||[]).length); body.scrollTop=0;
     const lns=[...body.querySelectorAll(".ln")], at=sub?lns.findIndex(e=>e.textContent.replace(/^\[?\s*표\s*/,"").startsWith(sub+" ")):-1;
     if(at>=0){ for(let j=at;j<lns.length&&(j===at||!lns[j].classList.contains("rh"));j++) lns[j].classList.add("hit"); lns[at].scrollIntoView({block:"start"}); }
     else{ const hs=lns.filter(e=>e.classList.contains("rh1")); if(hs.length>=3) body.insertAdjacentHTML("afterbegin",'<nav class="reftoc" aria-label="바로 가기">'+hs.map(e=>'<button type="button" data-go="'+lns.indexOf(e)+'">'+esc(e.textContent.slice(0,24))+"</button>").join("")+"</nav>"); }
@@ -2923,7 +2945,7 @@ if(st.src)src=st.src; if(Object.prototype.hasOwnProperty.call(KIND,st.kind))kind
  // 주소에는 기본값(검사기준·목록)을 적지 않으므로, 주소로 들어왔으면 이 기기에 기억된 자료·보기가 아니라 기본값에서 시작한다
  if(["q","d","src","k","f","y"].some(k=>P.has(k))){src="c";kind="elev";}
  if(Object.prototype.hasOwnProperty.call(KIND,P.get("k")))kind=P.get("k");
- if(P.has("q"))$("#q").value=P.get("q"); if(P.has("d"))$("#d").value=dFix(P.get("d"));
+ if(P.has("q"))$("#q").value=P.get("q").slice(0,100); /* 입력칸 maxlength와 같게: 주소로는 한도가 안 걸려 아주 긴 글이 정규식을 터뜨렸다 */ if(P.has("d"))$("#d").value=dFix(P.get("d"));
  if(P.has("src"))src=P.get("src")==="s"?"s":"c"; failOnly=P.get("f")==="1"; if(/^(\d{4}|기타)$/.test(P.get("y")||""))stdYear=P.get("y");}
 setSeg("kind",kind); drawQuick(); syncClear(); // ×는 처음엔 감춰 두고(HTML), 주소로 날짜가 들어왔을 때만 자료를 기다리지 않고 바로 보인다
 showExample(); // 기억된 종류·공유 링크의 종류로 추천 검색어를 다시 보여 준다
@@ -2971,7 +2993,7 @@ Promise.all([...["data/criteria.json","data/standardization.json","data/fixes.js
    for(const x of [...C,...S,...SK]){ if(x.text) x.text=tidy(x.text); if(x.title) x.title=tidy(x.title); }
    buildVersions(); // 날짜를 바로잡은 뒤에 묶어야 순서가 맞다
    loaded=true; render()})
- .catch(()=>{$("#status").textContent="자료를 불러오지 못했어요. 페이지를 새로 고쳐 주세요."});
+ .catch(()=>{$("#status").innerHTML='자료를 불러오지 못했어요.<br><button type="button" class="qd retry">다시 시도</button>'; $("#status .retry").addEventListener("click",()=>location.reload());});
 })();
 </script>
 
