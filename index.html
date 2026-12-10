@@ -194,7 +194,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .dmsg.hint{color:var(--muted);font-weight:500}
 .dmsg .dh{color:var(--muted);font-weight:500}
 .status .retry{margin-top:8px}
-body.stdmode .quick:not(.kinds):not(.yrs),body.stdmode .dmsg{display:none} /* 표준화 자료: 바로 고르기·날짜 안내는 감추고 그 자리에 발표 연도 줄 */
+body.stdmode .quick:not(.kinds):not(.yrs){display:none} body.stdmode .dmsg{display:flex!important;font-size:0;min-height:22.4px} body.stdmode .dmsg>*{display:none} body.stdmode .dmsg::before{content:"표준화 자료는 기준적용일과 상관없이 다 보여요.";font-size:14px;font-weight:500;color:var(--muted)} /* 비어 허전하던 자리에 안내 글 (2026-12-09 찬호님) */ /* 표준화 자료: 바로 고르기는 감추고 그 자리에 발표 연도 줄. 날짜 안내 줄은 안 보이게 자리만 남김: 빼면 「표준화만」을 누를 때 단추가 32px 위로 딸려 올라갔다 (2026-12-09 찬호님) */
 body.stdmode .date{opacity:.5} /* 기준적용일 칸은 제자리에 흐리게 남긴다(감추면 「표준화만」을 누를 때 아래 내용이 들썩임, 2026-11-16). 값은 두어 검사기준으로 돌아가면 다시 적용 */
 .quick.yrs[hidden]{display:none}
 .yrs .qd{display:inline-flex;align-items:center;gap:6px;will-change:transform} /* 눌림(크기 줄었다 돌아옴)이 끝날 때 작은 숫자가 1px쯤 튀지 않게 늘 같은 층에서 그림 (2026-11-18) */
@@ -410,7 +410,7 @@ article.off{opacity:.75}
 .fgrel{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px;font-size:13px}.fgl{color:var(--sub);font-weight:700}.fgl.none{color:var(--muted);font-weight:400}
 .fgc{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}.fgr{color:var(--muted);white-space:nowrap}
 .fgb{display:inline-flex;align-items:center;line-height:1.2;gap:6px;max-width:100%;min-width:0;min-height:32px;padding:0 10px;font-size:13px;white-space:nowrap}.fgb b{font-variant-numeric:tabular-nums}.fgb .lnm{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}.fgt{min-width:0;overflow:hidden;text-overflow:ellipsis}.fgp{color:var(--sub);font-variant-numeric:tabular-nums}
-.fgb[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}.fgb:active{transform:none} /* 이어지는 안건 칩: 누를 때 0.97배로 줄었다 돌아오면 끝에서 글자가 소수점 위치에서 제자리로 붙으며 위아래로 들썩였다 → 이 칩만 줄어들기 끔, 누른 표시는 파란 바탕으로 (2026-11-26 찬호님) */.fgx{align-self:stretch;margin-top:4px}.fgx:empty{display:none}
+.fgb[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}.fgb::after{content:"";flex:none;width:5px;height:5px;margin:0 1px 3px 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;opacity:.7}.fgb[aria-expanded=true]::after{transform:translateY(3px) rotate(-135deg)} /* 불합격 칩처럼 꺾쇠: 누르면 펼쳐진다는 표시 (2026-12-09 찬호님) */.fgb:active{transform:none} /* 이어지는 안건 칩: 누를 때 0.97배로 줄었다 돌아오면 끝에서 글자가 소수점 위치에서 제자리로 붙으며 위아래로 들썩였다 → 이 칩만 줄어들기 끔, 누른 표시는 파란 바탕으로 (2026-11-26 찬호님) */.fgx{align-self:stretch;margin-top:4px}.fgx:empty{display:none}
 /* 새로 고칠 때 자료를 불러오는 사이 결과 칸이 비면 바닥글이 검색창 밑까지 올라와 번쩍인다 → 빈 동안은 화면 높이만큼 자리를 잡아 둔다 */
 #out:empty{min-height:100vh}
 .excl{margin-top:28px}
@@ -536,11 +536,11 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 /* 즐겨찾기 */
 .chipbtn.fav[aria-pressed=true]{background:var(--star-soft);color:var(--star);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--star)} /* 즐겨찾기됨: 노란 바탕 + 테두리로 한눈에 */
 /* 조항의 '표준화 자료 N건': 닫힘 ▾ / 열림 ▴ + 파란 바탕 */
-.relbtn::after{content:"▾";margin-left:-3px;font-size:.85em;color:var(--muted)}
+.relbtn::after{content:"";width:5px;height:5px;margin:0 2px 3px 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s} /* 다른 펼침 단추와 같은 꺾쇠 선 (2026-12-09 찬호님) */
 .cntbtn{display:inline-flex;align-items:center;gap:8px}
 .cntbtn .cnt{position:relative;padding-left:9px;color:inherit;font-weight:700;font-variant-numeric:tabular-nums} /* 개수: 가는 세로줄 뒤에 버튼 글자색 그대로 (시기별 비교·표준화 자료) */
 .relbtn[aria-expanded=true],.rel .relbtn[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
-.relbtn[aria-expanded=true]::after{content:"▴";color:inherit}
+.relbtn[aria-expanded=true]::after{border-color:currentColor;transform:translateY(3px) rotate(-135deg)}
 .cntbtn .cnt::before{content:"";position:absolute;left:0;top:.5px;bottom:-.5px;width:1px;background:color-mix(in srgb,var(--muted) 45%,transparent)} /* 구분선: 글자를 0.5px 올린 만큼 같이 올라가 버튼 가운데에서 어긋나지 않게 0.5px 내려 둠 */
 .relbtn[aria-expanded=true] .cnt::before{background:currentColor}
 #favonly[aria-pressed=true]{background:var(--star-soft);color:var(--star)}
@@ -655,6 +655,12 @@ footer{word-break:keep-all;margin-top:48px;padding:28px 24px;border-radius:24px;
 .installhow .ico{display:inline-flex;align-items:center;gap:2px}
 .installhow .ico svg{width:15px;height:15px;vertical-align:-2px}
 .ft-grid .wide{grid-column:1/-1}
+.ft-src{margin:2px 0 0;display:grid;gap:10px} /* 자료 출처: 이름표 + 내용 줄 (2026-12-10 찬호님 "예쁘게") */
+.ft-src div{padding-left:10px;border-left:3px solid var(--line)}
+.ft-src dt{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.ft-src dd{margin:1px 0 0;color:var(--ink);word-break:keep-all;line-height:1.55}
+.ft-src small{display:block;font-size:12.5px;color:var(--sub)}
+.ft-note{margin:10px 0 0!important;font-size:12.5px;color:var(--muted)!important;word-break:keep-all}
 /* 인터넷 없이 보는 중 알림, 업데이트 알림 */
 .offline{margin:6px 0 0;padding:12px 16px;border-radius:16px;background:var(--warn-soft);color:var(--warn);font-size:13.5px;font-weight:600;line-height:1.55;word-break:keep-all}
 .offline[hidden]{display:none}
@@ -846,7 +852,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     </div>
   </div>
 </header>
-<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.09)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
+<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.10)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
 <div class="phead" id="phead"></div>
 <p class="banner" id="dateBanner" hidden></p>
 <p class="resline"><span class="status" id="status">자료 불러오는 중…</span> <span class="note" id="note"></span></p>
@@ -858,11 +864,11 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   <div class="ft-grid">
     <section><h3>이용 안내</h3><p>이 서비스는 참고용이며 법적 효력이 없습니다. 실제 판단과 결정은 반드시 해당 고시 원문을 기준으로 하세요.</p></section>
     <section><h3>적용 기간</h3><p>기준적용일(또는 시행일) 기준입니다. 끝 날짜가 없는 조항은 현재까지 적용되는 것으로 봅니다. 기준적용일을 넣으면 적용되지 않는 조항은 맨 아래에 이유와 함께 따로 모아 보여 줍니다.</p></section>
-    <section><h3>자료 출처</h3><p>근거 원문: <a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 행정안전부 고시</a><br>불합격 기준: 한국승강기안전공단 「설치검사 및 안전검사 검사항목별 불합격 내용」(2024.10.30. 개정) · <a href="https://www.data.go.kr/data/15138138/fileData.do" target="_blank" rel="noopener">공공데이터포털</a><br>표에 없어도 주요 안전장치가 없거나 카를 운행할 수 없으면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
+    <section><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「설치검사 및 안전검사 검사항목별 불합격 내용」<small>별표 2 · 2024. 10. 30. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 주요 안전장치가 없거나 카를 운행할 수 없으면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.09.3"</script>버전 v2026.12.09.3 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.10.1"</script>버전 v2026.12.10.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -2037,7 +2043,7 @@ $("#qdays").addEventListener("click",e=>{ const b=e.target.closest(".qd[data-d]"
 // 승강기 종류: 누르면 그 종류 자료로 (검색어·허가일·보기는 그대로)
 document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.kind!==kind&&exQ&&$("#q").value===exQ){ $("#q").value=""; exQ=""; $("#qclear").hidden=true; } kind=b.dataset.kind; setSeg("kind",kind); drawQuick(); limit=40; render(); showExample(); })); // 종류를 바꿔도 직접 친 검색어·허가일은 그대로(2026-10-21 찬호님). 자동으로 넣은 예시 검색어만 비우고 그 종류 예시로
 radioKeys(document.querySelector(".qs")); radioKeys($("#yrbtns"));
-$("#stdgo").addEventListener("click",()=>{ if(src==="s"){ exitStd(); limit=40; } else if(!setSrc("s")) return; render(); scrollTo(0,0); }); // 켜고 끄기: 검색어는 그대로 들고 표준화 자료만 ↔ 검사기준 (끌 때 쌓은 기록 칸은 걷는다)
+$("#stdgo").addEventListener("click",()=>{ if(src==="s"){ exitStd(); limit=40; } else if(!setSrc("s")) return; const t=Math.max(8,$("#stdgo").getBoundingClientRect().top); render(); scrollBy(0,$("#stdgo").getBoundingClientRect().top-t); }); // 누른 단추가 화면 그 자리에 남게 (전엔 맨 위로 튐; 단추가 화면 위로 지나갔으면 화면 맨 위에). 켜고 끄기: 검색어는 그대로 들고 표준화 자료만 ↔ 검사기준 (끌 때 쌓은 기록 칸은 걷는다)
 $("#yrbtns").addEventListener("click",e=>{ const b=e.target.closest("[data-yr]"); if(!b) return; stdYear=b.dataset.yr; limit=40; render(); });
 $("#out").addEventListener("toggle",e=>{ if(e.target.matches("details.tfold")) tfoldOpen=e.target.open; },true); // 펼친 상태는 다시 그려도 유지 (toggle 은 거품이 안 떠 capture)
 // 페이지 어디서든 ← →로 종류 바꾸기. 글 쓰는 칸·열린 창·가로로 미는 칸·다른 라디오/탭/슬라이더/메뉴에서는 키를 가로채지 않는다
