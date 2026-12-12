@@ -410,7 +410,7 @@ article.off{opacity:.75}
 .fgrel{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px;font-size:13px}.fgl{color:var(--sub);font-weight:700}.fgl.none{color:var(--muted);font-weight:400}
 .fgc{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}.fgr{color:var(--muted);white-space:nowrap}
 .fgb{display:inline-flex;align-items:center;line-height:1.2;gap:6px;max-width:100%;min-width:0;min-height:32px;padding:0 10px;font-size:13px;white-space:nowrap}.fgb b{font-variant-numeric:tabular-nums}.fgb .lnm{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}.fgt{min-width:0;overflow:hidden;text-overflow:ellipsis}.fgp{color:var(--sub);font-variant-numeric:tabular-nums}
-.fgb[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}.fgb::after{content:"";flex:none;width:5px;height:5px;margin:0 1px 3px 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;opacity:.7}.fgb[aria-expanded=true]::after{transform:translateY(3px) rotate(-135deg)} /* 불합격 칩처럼 꺾쇠: 누르면 펼쳐진다는 표시 (2026-12-09 찬호님) */.fgb:active{transform:none} /* 이어지는 안건 칩: 누를 때 0.97배로 줄었다 돌아오면 끝에서 글자가 소수점 위치에서 제자리로 붙으며 위아래로 들썩였다 → 이 칩만 줄어들기 끔, 누른 표시는 파란 바탕으로 (2026-11-26 찬호님) */.fgx{align-self:stretch;margin-top:4px}.fgx:empty{display:none}
+.fgb[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}.fgb::after{content:"";flex:none;width:5px;height:5px;margin:0 1px 5px 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;opacity:.7}.fgb[aria-expanded=true]::after{transform:translateY(5px) rotate(-135deg)} /* 불합격 칩처럼 꺾쇠: 누르면 펼쳐진다는 표시 (2026-12-09 찬호님) */.fgb:active{transform:none} /* 이어지는 안건 칩: 누를 때 0.97배로 줄었다 돌아오면 끝에서 글자가 소수점 위치에서 제자리로 붙으며 위아래로 들썩였다 → 이 칩만 줄어들기 끔, 누른 표시는 파란 바탕으로 (2026-11-26 찬호님) */.fgx{align-self:stretch;margin-top:4px}.fgx:empty{display:none}
 /* 새로 고칠 때 자료를 불러오는 사이 결과 칸이 비면 바닥글이 검색창 밑까지 올라와 번쩍인다 → 빈 동안은 화면 높이만큼 자리를 잡아 둔다 */
 #out:empty{min-height:100vh}
 .excl{margin-top:28px}
@@ -536,11 +536,11 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 /* 즐겨찾기 */
 .chipbtn.fav[aria-pressed=true]{background:var(--star-soft);color:var(--star);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--star)} /* 즐겨찾기됨: 노란 바탕 + 테두리로 한눈에 */
 /* 조항의 '표준화 자료 N건': 닫힘 ▾ / 열림 ▴ + 파란 바탕 */
-.relbtn::after{content:"";width:5px;height:5px;margin:0 2px 3px 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s} /* 다른 펼침 단추와 같은 꺾쇠 선 (2026-12-09 찬호님) */
+.relbtn::after{content:"";width:5px;height:5px;margin:0 2px 5px 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s} /* 다른 펼침 단추와 같은 꺾쇠 선 (2026-12-09 찬호님) */
 .cntbtn{display:inline-flex;align-items:center;gap:8px}
 .cntbtn .cnt{position:relative;padding-left:9px;color:inherit;font-weight:700;font-variant-numeric:tabular-nums} /* 개수: 가는 세로줄 뒤에 버튼 글자색 그대로 (시기별 비교·표준화 자료) */
 .relbtn[aria-expanded=true],.rel .relbtn[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
-.relbtn[aria-expanded=true]::after{border-color:currentColor;transform:translateY(3px) rotate(-135deg)}
+.relbtn[aria-expanded=true]::after{border-color:currentColor;transform:translateY(5px) rotate(-135deg)}
 .cntbtn .cnt::before{content:"";position:absolute;left:0;top:.5px;bottom:-.5px;width:1px;background:color-mix(in srgb,var(--muted) 45%,transparent)} /* 구분선: 글자를 0.5px 올린 만큼 같이 올라가 버튼 가운데에서 어긋나지 않게 0.5px 내려 둠 */
 .relbtn[aria-expanded=true] .cnt::before{background:currentColor}
 #favonly[aria-pressed=true]{background:var(--star-soft);color:var(--star)}
@@ -558,9 +558,9 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 .failcnt{line-height:1;font-size:14.5px;font-weight:800;color:var(--fb-red);font-variant-numeric:tabular-nums}
 .hrow{display:flex;align-items:center;gap:8px} /* 번호 줄 오른쪽 끝에 "불합격 N" */
 .failbadge{margin-left:auto;padding:2px 10px;border:0;border-radius:999px;background:var(--fb-soft);color:var(--fb-red);font:inherit;font-size:13px;font-weight:800;line-height:1.5;white-space:nowrap;vertical-align:middle;cursor:pointer}
-.failbadge::after{content:"";display:inline-block;width:5px;height:5px;margin:0 1px 3px 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s} /* 아래 화살표: 누르면 펼쳐진다는 표시 */
+.failbadge::after{content:"";display:inline-block;width:5px;height:5px;margin:0 1px 4px 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s} /* 아래 화살표: 누르면 펼쳐진다는 표시 */
 .failbadge[aria-expanded=true]{background:var(--fb-red);color:var(--surface)} /* 펼침: 진한 빨강으로 채움 */
-.failbadge[aria-expanded=true]::after{transform:translateY(3px) rotate(-135deg)}
+.failbadge[aria-expanded=true]::after{transform:translateY(4px) rotate(-135deg)}
 @media (hover:hover) and (pointer:fine){.failbadge:hover{background:color-mix(in srgb,var(--fb-red) 18%,var(--fb-soft))}.failbadge[aria-expanded=true]:hover{background:var(--fb-red)}}
 @media (prefers-reduced-motion:reduce){.failbadge::after{transition:none}}
 .failbox{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--fb-box)}
@@ -852,7 +852,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     </div>
   </div>
 </header>
-<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.10)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
+<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.13)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
 <div class="phead" id="phead"></div>
 <p class="banner" id="dateBanner" hidden></p>
 <p class="resline"><span class="status" id="status">자료 불러오는 중…</span> <span class="note" id="note"></span></p>
@@ -863,12 +863,12 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   <p class="ft-lead">승강기 검사 현장에서 기준적용일에 맞는 검사기준 조항과 근거 고시 원문을 빠르게 찾기 위한 참고용 검색 서비스입니다.</p>
   <div class="ft-grid">
     <section><h3>이용 안내</h3><p>이 서비스는 참고용이며 법적 효력이 없습니다. 실제 판단과 결정은 반드시 해당 고시 원문을 기준으로 하세요.</p></section>
-    <section><h3>적용 기간</h3><p>기준적용일(또는 시행일) 기준입니다. 끝 날짜가 없는 조항은 현재까지 적용되는 것으로 봅니다. 기준적용일을 넣으면 적용되지 않는 조항은 맨 아래에 이유와 함께 따로 모아 보여 줍니다.</p></section>
+    <section><h3>적용 기간</h3><p>기준적용일(또는 시행일) 기준입니다. 끝 날짜가 없는 조항은 현재까지 적용되는 것으로 봅니다. 기준적용일을 넣으면 적용되지 않는 조항은 위쪽 요약의 「적용 안 됨」 칸을 누르면 이유와 함께 모아 보여 줍니다.</p></section>
     <section><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사결과 판정지침」<small>[별표 2] 설치검사 및 안전검사 검사항목별 불합격 내용 · 2024. 10. 30. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 주요 안전장치가 없거나 카를 운행할 수 없으면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.10.2"</script>버전 v2026.12.10.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.13.1"</script>버전 v2026.12.13.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -929,7 +929,7 @@ const SYN=[["카지붕","카상부"],["조명","조도","lx","㏓","룩스","작
   ["균형추","카운터웨이트"],["도르래","풀리","시브"],["주로프","현수로프","와이어로프"],["전동기","모터"],["레일","가이드레일","주행안내레일"],
   ["잠금장치","인터록"],["틈새","간격","간극"],["손잡이","핸드레일"],["자동구출운전","ARD"]]; // 2026-11-27 찬호님이 고른 묶음(도어스위치는 전기·잠금장치는 기계라 따로, 구출운전은 ARD와 다름) // 2019 기준에서 이름이 바뀐 말 (옛 조항은 제동기·조속기)
 const isDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 // 글자 사이 띄어쓰기를 무시하는 정규식: "카지붕"이 "카 지붕"과도 맞게
 // 초성 검색: 두 글자 이상 낱말에서 ㄱ~ㅎ 자음은 그 자음으로 시작하는 아무 글자와 맞는다 (과ㅅㅈㅈㄱ → 과속조절기). 한 글자(ㅅ)만 치면 그대로 둔다
@@ -2867,7 +2867,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
   // 서비스 워커가 알려 준 아직 없는 그림을 하나씩 받는다(받는 길에 서비스 워커가 저장). 실패한 그림은 건너뛰고 다음에 열 때 다시
   let imgRun=false, imgTry=0;
   navigator.serviceWorker.addEventListener("message",async e=>{ const l=e.data&&e.data.images; if(!Array.isArray(l)||imgRun||!navigator.serviceWorker.controller) return;
-    imgRun=true; for(const u of l){ try{ await (await fetch(u)).arrayBuffer(); /* 끝까지 읽어야 옛 서비스 워커가 일을 마친 것으로 쳐져 새 버전으로 넘어간다 */ }catch(_){} } imgRun=false; if(++imgTry<2) getImgs(); }); /* 한 번 더 물어 그 사이 빠진 그림을 채운다(늘 실패하는 그림 때문에 끝없이 돌지 않게 한 번만) */
+    imgRun=true; for(const u of l){ try{ await (await fetch(u,{signal:AbortSignal.timeout?.(20000)})).arrayBuffer(); /* 한 그림이 멈춰도 20초면 넘어간다(안 그러면 imgRun이 계속 true라 미리 받기가 멈춤) */ /* 끝까지 읽어야 옛 서비스 워커가 일을 마친 것으로 쳐져 새 버전으로 넘어간다 */ }catch(_){} } imgRun=false; if(++imgTry<2) getImgs(); }); /* 한 번 더 물어 그 사이 빠진 그림을 채운다(늘 실패하는 그림 때문에 끝없이 돌지 않게 한 번만) */
 }
 // 홈 화면에 추가 버튼: 늘 보이고, 누르면 기기에 맞게 반응한다
 //  설치 창을 띄울 수 있는 브라우저(안드로이드, PC 크롬·엣지)는 바로 설치 창(안드로이드는 Play Protect 차단 창 대처 안내를 함께), 아이폰은 공유 → 더 보기 → 홈 화면에 추가 안내,
