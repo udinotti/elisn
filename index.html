@@ -312,6 +312,7 @@ body:not(.stdmode) .dmsg[hidden]{display:flex!important;visibility:hidden;min-he
 @media screen and (min-width:720px){.banner{padding:10px 14px;border-radius:16px;align-items:center}.banner .tiles{flex:1 1 100%;gap:6px}.banner .tile{flex:1 1 0;flex-direction:row;align-items:baseline;justify-content:center;gap:6px;padding:6px 14px;border-radius:999px}.banner .tile b{font-size:17px}} /* PC에서 세 칸이 너무 커 부담스러움 → 숫자·이름 한 줄 알약으로 낮게, 띠 폭을 세 칸이 나눠 채움. 「○○ 기준」은 바로 위 날짜 칸과 겹쳐 화면에선 뺌(인쇄만) (2026-12-05 운영자) */
 .note{font-size:13px;color:var(--muted);margin:10px 2px 0}
 .note.typo{margin:10px 0 0}
+.note.ann{margin:10px 2px 0} /* 표준화 카드 본문 주석(2026-12-14, ann): 본문은 원본 그대로 두고 아래에 ※ 한 줄 */
 .note .chipbtn{font-size:12.5px;padding:2px 9px 4px;margin-left:4px}
 .relq{display:flex;gap:6px;align-items:center;margin:10px 0 0}
 .relq[hidden]{display:none}
@@ -731,6 +732,7 @@ footer a{color:var(--accent)}
   .fgitem .failbox{border-left:0;padding:0}
   .text{font-size:11pt;line-height:1.6;margin-top:6px}
   .note.typo{font-size:9.5pt;margin-top:4px}
+  .note.ann{display:block!important;font-size:9.5pt;margin-top:4px} /* 본문 뜻을 바로잡는 주석이라 종이에도 찍는다 */
   .text.clip{max-height:none;-webkit-mask-image:none;mask-image:none}
   .imgs img{max-height:60mm}
   .imgs figure{break-inside:avoid}
@@ -852,7 +854,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     </div>
   </div>
 </header>
-<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.13)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
+<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.14)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
 <div class="phead" id="phead"></div>
 <p class="banner" id="dateBanner" hidden></p>
 <p class="resline"><span class="status" id="status">자료 불러오는 중…</span> <span class="note" id="note"></span></p>
@@ -868,7 +870,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.13.1"</script>버전 v2026.12.13.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.14.1"</script>버전 v2026.12.14.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1714,6 +1716,7 @@ function card(x,rxs,isStd,upNote,why,par){
     ${isStd&&x.hist?`<div class="histln"><b>바뀐 이력</b>${esc(x.hist)}</div>`:""}
     ${isStd&&x.note?`<div class="histln"><b>현장 적용</b>${esc(x.note)}</div>`:""}
     <div class="text${long?" clip fold":""}">${textHTML(bT,rxs,figAt,pt?pt.tables:x.tables,linkers(x))}</div>
+    ${isStd&&x.ann?`<div class="note ann">※ ${esc(x.ann)}</div>`:""}
     ${isStd?"":subChips(x)}
     ${x.figRef?figRefHTML(x):""}
     ${fp.rest.length?`<div class="imgs">${fp.rest.map(n=>figHTML(x,imgs[n],n)).join("")}</div>`:""}
