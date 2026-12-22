@@ -265,6 +265,15 @@ body:not(.stdmode) .dmsg[hidden]{display:flex!important;visibility:hidden;min-he
 /* 위쪽 도구 버튼(즐겨찾기만·인쇄·결과 공유): 밝은 모드에선 --fill이 페이지 바탕과 같아 박스가 안 보여 흰 바탕으로 */
 .mob #print{display:none} /* 폰에서는 PDF 저장을 거의 안 써서 버튼 줄만 차지한다 (2026-10-06 운영자) */
 #favonly,#failonly,#stdgo,#print,#share,#fbtool,#note [data-act=favclear]{background:var(--chip)}
+/* 단추 그림(공유·인쇄·의견): PC는 마우스를 올릴 때, 폰은 누를 때 한 번만 움직임 (2026-12-23 찬호님 운영) */
+.ani svg *{transform-box:view-box}
+#share.ani path:nth-child(-n+2){animation:ani-up .55s ease-in-out}
+#print.ani path:nth-child(3){animation:ani-paper .5s ease-out}
+#fbtool.ani svg{animation:ani-wig .5s ease-in-out}
+@keyframes ani-up{40%{transform:translateY(-7px);opacity:0}41%{transform:translateY(5px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ani-paper{0%{transform:translateY(-6px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ani-wig{25%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.ani svg,.ani svg *{animation:none!important}}
 /* 결과 공유·의견: 글 앞에 작은 그림 */
 #print,#share,#fbtool{display:inline-flex;align-items:center;gap:3px}
 /* 가운데 맞춤만 하면 폰 그림이 글자보다 1px 높아 보여서(실측) 1px 내림.
@@ -412,7 +421,7 @@ article.off{opacity:.75}
 .fgrel{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px;font-size:13px}.fgl{color:var(--sub);font-weight:700}.fgl.none{color:var(--muted);font-weight:400}
 .fgc{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}.fgr{color:var(--muted);white-space:nowrap}
 .fgb{display:inline-flex;align-items:center;line-height:1.2;gap:6px;max-width:100%;min-width:0;min-height:32px;padding:0 10px;font-size:13px;white-space:nowrap}.fgb b{font-variant-numeric:tabular-nums}.fgb .lnm{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}.fgt{min-width:0;overflow:hidden;text-overflow:ellipsis}.fgp{color:var(--sub);font-variant-numeric:tabular-nums}
-.fgb[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}.fgb::after{content:"";flex:none;width:5px;height:5px;margin:0 1px 5px 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;opacity:.7}.fgb[aria-expanded=true]::after{transform:translateY(5px) rotate(-135deg)} /* 불합격 칩처럼 꺾쇠: 누르면 펼쳐진다는 표시 (2026-12-09 찬호님) */.fgb:active{transform:none} /* 이어지는 안건 칩: 누를 때 0.97배로 줄었다 돌아오면 끝에서 글자가 소수점 위치에서 제자리로 붙으며 위아래로 들썩였다 → 이 칩만 줄어들기 끔, 누른 표시는 파란 바탕으로 (2026-11-26 찬호님) */.fgx{align-self:stretch;margin-top:4px}.fgx:empty{display:none}
+.fgb[aria-expanded=true],.rel .fgb[aria-expanded=true],.fgx .rel article .fgb[aria-expanded=true],.sx .rel article .fgb[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)} /* 카드 안 칩은 .rel·.fgx·.sx 의 회색 칩 규칙이 이겨서 위·아래 펼침 색이 달랐다 (2026-12-18 찬호님) */ .fgb::after{content:"";flex:none;width:5px;height:5px;margin:0 1px 5px 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;opacity:.7}.fgb[aria-expanded=true]::after{transform:translateY(5px) rotate(-135deg)} /* 불합격 칩처럼 꺾쇠: 누르면 펼쳐진다는 표시 (2026-12-09 찬호님) */.fgb:active{transform:none} /* 이어지는 안건 칩: 누를 때 0.97배로 줄었다 돌아오면 끝에서 글자가 소수점 위치에서 제자리로 붙으며 위아래로 들썩였다 → 이 칩만 줄어들기 끔, 누른 표시는 파란 바탕으로 (2026-11-26 찬호님) */.fgx{align-self:stretch;margin-top:4px}.fgx:empty{display:none}
 /* 새로 고칠 때 자료를 불러오는 사이 결과 칸이 비면 바닥글이 검색창 밑까지 올라와 번쩍인다 → 빈 동안은 화면 높이만큼 자리를 잡아 둔다 */
 #out:empty{min-height:100vh}
 .excl{margin-top:28px}
@@ -871,7 +880,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.23.1"</script>버전 v2026.12.23.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.23.2"</script>버전 v2026.12.23.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -2799,6 +2808,9 @@ const copyLink=async()=>{ const url=location.href; let ok=false;
   toast(ok?"링크를 복사했어요. 붙여 넣어 보내면 같은 화면이 열려요.":"주소창의 주소를 복사해 보내 주세요.",ok?3000:4000);
 };
 const phoneShare=()=>navigator.share&&matchMedia("(pointer:coarse)").matches;
+{const play=b=>{b.classList.remove("ani"); void b.offsetWidth; b.classList.add("ani"); b.addEventListener("animationend",()=>b.classList.remove("ani"),{once:true})}; // 단추 그림 한 번 움직임: PC는 마우스 올릴 때, 폰은 누를 때. 끝나면 ani를 뗀다
+document.addEventListener("pointerover",e=>{const b=e.pointerType==="mouse"&&e.target.closest("#share,#print,#fbtool"); if(b&&!b.contains(e.relatedTarget)) play(b)});
+document.addEventListener("click",e=>{const b=e.target.closest("#share,#print,#fbtool"); if(b&&e.pointerType!=="mouse") play(b)},true);}
 $("#share").addEventListener("click",()=>openQr(phoneShare())); // PC도 폰처럼 단추 하나: QR + 링크 복사가 한 창에
 // 모바일로 이어 보기(2026-10-01 운영자): 결과 공유를 누르면 지금 화면 주소(검색어·허가일·종류 포함)를 QR로 띄운다.
 // 폰·태블릿 카메라로 비추면 같은 화면이 모바일에서 열린다. QR 그리는 파일(lib/qrcode.js, MIT)은 처음 누를 때만 받는다
