@@ -32,7 +32,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   --now:#067a48; --now-soft:#e5f8ef; --old:#5f6b7a; --old-soft:#f2f4f6;
   --warn:#9a5300; --warn-soft:#fff3e0; --mark:rgba(255,196,0,.34); /* 밝은 화면 글자색은 흰·연한 바탕 위에서 대비 4.5:1 넘게 진하게 (인쇄검사 4-1 글자 대비 시험, 2026-11-27) */
   --del:#e5484d; --star:#9a5b00; --star-soft:#fff4d6;
-  --edge:transparent; --lift:0 1px 3px rgba(0,27,55,.10); --frame:#d1d6db; --bgedge:#d1d6db; --bgsum:rgba(0,27,55,.07); --sumedge:transparent; --relchip:var(--surface); /* 밝은 화면에서 그림·안쪽 카드·「배경」 단추 테두리 */
+  --edge:transparent; --lift:0 1px 3px rgba(0,27,55,.10); --frame:#d1d6db; --bgedge:#d1d6db; --bgsum:rgba(0,27,55,.07); --sumedge:transparent; --relchip:var(--surface); --chiplink:var(--accent); /* 밝은 화면에서 그림·안쪽 카드·「배경」 단추 테두리 */
   color-scheme:light;
   --sans:"Pretendard","Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
@@ -44,7 +44,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   --now:#41d392; --now-soft:#143023; --old:#a0a0aa; --old-soft:#2a2a31;
   --warn:#ffb547; --warn-soft:#3a2a12; --mark:rgba(255,196,0,.26);
   --del:#ff7a7f; --star:#ffc53d; --star-soft:#3a2f12;
-  --edge:rgba(255,255,255,.06); --lift:none; --frame:rgba(255,255,255,.18); --bgedge:var(--edge); --bgsum:var(--edge); --sumedge:var(--frame); --relchip:#3a3a43; /* 어두운 화면 안쪽 카드 테두리가 안 보여 진하게 (2026-11-18) */
+  --edge:rgba(255,255,255,.06); --lift:none; --frame:rgba(255,255,255,.18); --bgedge:var(--edge); --bgsum:var(--edge); --sumedge:var(--frame); --relchip:#3a3a43; --chiplink:#6badff; /* 어두운 화면 안쪽 카드 테두리가 안 보여 진하게 (2026-11-18) */
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -54,7 +54,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   --now:#41d392; --now-soft:#143023; --old:#a0a0aa; --old-soft:#2a2a31;
   --warn:#ffb547; --warn-soft:#3a2a12; --mark:rgba(255,196,0,.26);
   --del:#ff7a7f; --star:#ffc53d; --star-soft:#3a2f12;
-  --edge:rgba(255,255,255,.06); --lift:none; --frame:rgba(255,255,255,.18); --bgedge:var(--edge); --bgsum:var(--edge); --sumedge:var(--frame); --relchip:#3a3a43; /* 어두운 화면 안쪽 카드 테두리가 안 보여 진하게 (2026-11-18) */
+  --edge:rgba(255,255,255,.06); --lift:none; --frame:rgba(255,255,255,.18); --bgedge:var(--edge); --bgsum:var(--edge); --sumedge:var(--frame); --relchip:#3a3a43; --chiplink:#6badff; /* 어두운 화면 안쪽 카드 테두리가 안 보여 진하게 (2026-11-18) */
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;padding-inline:16px;-webkit-font-smoothing:antialiased}
@@ -225,7 +225,8 @@ summary,button{-webkit-user-select:none;user-select:none} /* 접힘 상자 제�
 .bgfold .sub-h+.text{margin-top:6px}
 .haefig{margin:10px 2px 0;padding:0}.haefig img{display:block;width:100%;max-width:100%;height:auto;background:#fff;border-radius:8px}.haefig figcaption{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.5} /* 해설집 그림: 흰 바탕을 깔아 다크에서도 보임 */
 .haebody{margin-left:0!important}.haebody .sub-h{margin-left:2px}.haebody .text,.haebody .note{margin-left:2px;margin-top:6px} /* 「해설」 펼침: 바깥 접힘 여백(15px)이 이미 있어 안쪽은 다시 들이지 않음 */
-.oldtag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:800;white-space:nowrap;vertical-align:2px} /* 옛 표준화: 색 + 글자 (2026-11-17, lab) */
+.oldgap{font-size:0;letter-spacing:0;word-spacing:8px} /* 딱지 앞 8px 은 빈칸으로: 줄이 바뀌면 빈칸이 사라져 딱지가 왼쪽 끝에 맞는다 (2026-12-23) */
+.oldtag{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:800;white-space:nowrap;vertical-align:2px} /* 옛 표준화: 색 + 글자 (2026-11-17, lab) */
 .oldnote{font-size:13px;font-weight:600;color:var(--warn);margin:8px 2px 0}
 .histln{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 .histln b{color:var(--ink);font-weight:800;margin-right:6px;white-space:nowrap}
@@ -390,7 +391,7 @@ article{background:var(--surface);border:1px solid var(--edge);border-radius:22p
 .refbtn{font:inherit;color:var(--accent);background:none;border:0;margin:-8px 0;padding:8px 2px;border-radius:4px;cursor:pointer;text-align:left;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;-webkit-tap-highlight-color:transparent} /* 카드 글 속 표·부속서·별표 말: 누르면 그 원문 (2026-10-20). 긴 링크가 두 줄이 되면 가운데로 몰리지 않게 왼쪽 맞춤 (2026-11-04); 위아래 margin -8px 은 padding 이 줄 높이를 늘리지 않게 상쇄, 누르는 자리 크기는 그대로 (2026-11-05) */
 .refbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .subch{margin:10px 0 2px} .sch{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px} .sch b{margin-left:6px;color:var(--accent)} .scb{display:flex;flex-wrap:wrap;gap:6px}
-.chipbtn.refbtn.subchip{margin:0;padding:7px 12px;min-height:36px;background:var(--fill);color:var(--accent);text-decoration:none;font-weight:600;font-size:14.5px;letter-spacing:-.01em;border-radius:10px} /* 이 아래 조항 단추 (2026-11-26 찬호님) · 12-01 숫자 글꼴: 얇은 고정폭 숫자 → 위 조항 번호처럼 굵게·보통 폭 */
+.chipbtn.refbtn.subchip{margin:0;padding:7px 12px;min-height:36px;background:var(--fill);color:var(--chiplink);text-decoration:none;font-weight:600;font-size:14.5px;letter-spacing:-.01em;border-radius:10px} /* 이 아래 조항 단추 (2026-11-26 찬호님) · 12-01 숫자 글꼴: 얇은 고정폭 숫자 → 위 조항 번호처럼 굵게·보통 폭 */
 /* 고시 표(종류 자료의 tables): 글 사이 제자리에 실제 표로. 넓으면 표 상자만 가로로 밀어 보고(쪽 전체는 안 밀림) */
 .kt{margin:10px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:normal}
 .kt table{border-collapse:collapse;font-size:13.5px;line-height:1.5;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -410,7 +411,7 @@ mark{background:var(--mark);color:var(--ink);border-radius:4px;padding:0 2px;fon
 .rel article{background:var(--fill);border:0;box-shadow:none;border-radius:16px;padding:16px}
 .sx .rel article{background:var(--surface);border:1px solid var(--frame);border-radius:14px} .sx .rel article .chipbtn:not(.primary,[aria-pressed=true]),.sx .rel article .acts .fbico{background:var(--fill)} .sx .rel .pill.old{background:var(--old-soft)} .sx .rel .pill.kw{background:var(--accent-soft);box-shadow:none} /* 검색 결과의 표준화 칸(.sx)은 회색 페이지 위라 펼친 카드도 회색이면 카드가 안 보였다 → 흰 카드, 그 안 칩·단추는 원래 회색·파랑 (2026-11-23 찬호님) */
 .fgx .rel article{background:var(--surface);border:1px solid var(--frame);border-radius:14px} .fgx .rel .pill.old{background:var(--old-soft)} .fgx .rel .pill.kw{background:var(--accent-soft);box-shadow:none} /* 이어지는 안건으로 펼친 흰 카드 안 차수·분류 칩이 흰 바탕이라 상자가 안 보였다 → 원래 회색·파랑 (2026-11-26 찬호님) */ /* 불합격 목록에서 펼친 조항 카드는 회색 바탕이라, 그 안 표준화 카드가 같은 회색이면 안 보임 */
-.fgx .rel article .chipbtn:not(.primary){background:var(--fill)} /* 3단 중첩: 흰 카드 안 버튼은 카드와 다른 회색이어야 보임(바로 아래 .rel .chipbtn·폰의 .rel .acts .fbico 규칙이 흰색을 줘서 안 보였음) */
+.fgx .rel article .chipbtn:not(.primary,[aria-pressed=true]){background:var(--fill)} /* 3단 중첩: 흰 카드 안 버튼은 카드와 다른 회색이어야 보임(바로 아래 .rel .chipbtn·폰의 .rel .acts .fbico 규칙이 흰색을 줘서 안 보였음) */
 /* 안쪽 카드 바탕(--fill)과 버튼 바탕이 같아 즐겨찾기 등이 상자 없이 떠 보여서, 안쪽 카드의 버튼은 바깥 카드 색으로 (2026-10-02) */
 .rel .chipbtn:not(.primary){background:var(--relchip)} /* 어두운 화면: 안쪽 카드(--fill)보다 밝은 칩 (2026-11-26 찬호님) */
 .rel .title{font-size:15.5px}
@@ -420,7 +421,7 @@ article.off{opacity:.75}
 .fgitem .failbox{margin-top:0}.fgitem .fsrc{display:none}.fgn{font-variant-numeric:tabular-nums}
 .fgrel{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px;font-size:13px}.fgl{color:var(--sub);font-weight:700}.fgl.none{color:var(--muted);font-weight:400}
 .fgc{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}.fgr{color:var(--muted);white-space:nowrap}
-.fgb{display:inline-flex;align-items:center;line-height:1.2;gap:6px;max-width:100%;min-width:0;min-height:32px;padding:0 10px;font-size:13px;white-space:nowrap}.fgb b{font-variant-numeric:tabular-nums}.fgb .lnm{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}.fgt{min-width:0;overflow:hidden;text-overflow:ellipsis}.fgp{color:var(--sub);font-variant-numeric:tabular-nums}
+.fgb{display:inline-flex;align-items:center;line-height:1.2;gap:6px;max-width:100%;min-width:0;min-height:32px;padding:0 10px;font-size:13px;white-space:nowrap}.fgb b{font-variant-numeric:tabular-nums}.fgb .lnm{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}.fgt{min-width:0;overflow:hidden;text-overflow:ellipsis}.fgp{color:var(--sub);font-variant-numeric:tabular-nums}.fgb[aria-expanded=true] .fgp{color:inherit}
 .fgb[aria-expanded=true],.rel .fgb[aria-expanded=true],.fgx .rel article .fgb[aria-expanded=true],.sx .rel article .fgb[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)} /* 카드 안 칩은 .rel·.fgx·.sx 의 회색 칩 규칙이 이겨서 위·아래 펼침 색이 달랐다 (2026-12-18 찬호님) */ .fgb::after{content:"";flex:none;width:5px;height:5px;margin:0 1px 5px 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;opacity:.7}.fgb[aria-expanded=true]::after{transform:translateY(5px) rotate(-135deg)} /* 불합격 칩처럼 꺾쇠: 누르면 펼쳐진다는 표시 (2026-12-09 찬호님) */.fgb:active{transform:none} /* 이어지는 안건 칩: 누를 때 0.97배로 줄었다 돌아오면 끝에서 글자가 소수점 위치에서 제자리로 붙으며 위아래로 들썩였다 → 이 칩만 줄어들기 끔, 누른 표시는 파란 바탕으로 (2026-11-26 찬호님) */.fgx{align-self:stretch;margin-top:4px}.fgx:empty{display:none}
 /* 새로 고칠 때 자료를 불러오는 사이 결과 칸이 비면 바닥글이 검색창 밑까지 올라와 번쩍인다 → 빈 동안은 화면 높이만큼 자리를 잡아 둔다 */
 #out:empty{min-height:100vh}
@@ -533,6 +534,7 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 .cmp-legend{margin:0 20px 8px;font-size:13px;color:var(--muted);line-height:1.6}
 .cmp-v{background:var(--fill);border-radius:16px;padding:14px 16px}
 .cmp-v.me{box-shadow:inset 0 0 0 2px var(--accent)}
+.cmp-v .pill.old{background:var(--surface)} /* 회색 카드 위 회색 날짜 칩이 묻혔다 (2026-12-23) */
 .cmp-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink)}
 .cmp-top em{font-style:normal;font-size:12px;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:2px 9px}
 .cmp-text{margin-top:8px;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.75;color:var(--sub)}
@@ -576,7 +578,7 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 @media (prefers-reduced-motion:reduce){.failbadge::after{transition:none}}
 .failbox{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--fb-box)}
 .failbox .fh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;color:var(--fb-red)}
-.failbox .fcopy{min-height:32px;padding:0 10px;font-size:12.5px}
+.failbox .fcopy{min-height:32px;padding:0 10px;font-size:12.5px} .rel .failbox .fcopy{background:var(--surface)} /* 카드 안 불합격 상자의 「복사」도 목록의 「복사」와 같은 바탕(어둡게에서 .rel 칩 규칙이 이겨 달랐다, 2026-12-23) */
 .failbox:focus{outline:none}
 .failbox.failpop{margin:10px 0 6px;animation:fpin .15s ease-out}
 @keyframes fpin{from{opacity:0;transform:translateY(-4px)}}
@@ -690,7 +692,7 @@ footer a{color:var(--accent)}
   .printonly{display:inline!important}
   @page{size:A4;margin:14mm 12mm}
   /* 기기가 어두운 모드여도 흰 종이에 검은 글씨로 (어두운 색 규칙이 더 강해서 선택자를 같이 적는다) */
-  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--sumedge:transparent;--relchip:#fff;--bg:#fff;--surface:#fff;--fill:#f2f4f6;--chip:#ffffff;--ink:#000;--sub:#222;--muted:#555;--edge:transparent;--lift:none;--accent:#1b64da;--accent-soft:#e8f3ff;--banner:#e8f3ff;--now:#0a7a48;--now-soft:#e5f8ef;--old:#444;--old-soft:#f2f4f6;--warn:#a35800;--warn-soft:#fff3e0;--mark:rgba(255,196,0,.34);--bn-muted:#444;--bn-accent:#1b64da}
+  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--sumedge:transparent;--relchip:#fff;--chiplink:#1b64da;--bg:#fff;--surface:#fff;--fill:#f2f4f6;--chip:#ffffff;--ink:#000;--sub:#222;--muted:#555;--edge:transparent;--lift:none;--accent:#1b64da;--accent-soft:#e8f3ff;--banner:#e8f3ff;--now:#0a7a48;--now-soft:#e5f8ef;--old:#444;--old-soft:#f2f4f6;--warn:#a35800;--warn-soft:#fff3e0;--mark:rgba(255,196,0,.34);--bn-muted:#444;--bn-accent:#1b64da}
   body{background:#fff;padding:0;font-size:12pt}
   .wrap{max-width:none;padding:0}
   .failbox{background:var(--fill)!important}
@@ -774,7 +776,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   .acts .linkbtn{font-size:13px} /* 폰에서는 아이콘만: 제목이 중간에 끊기지 않게 */
   .acts .fbico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:37.6px;padding:0;border-radius:10px;background:var(--fill);color:var(--sub);text-decoration:none} /* 카드 아래 의견 남기기: 폰에서는 말풍선만(이웃 버튼과 같은 높이·모양), 글자는 접근성용 이름으로만 */
   .acts .fbico .fbt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .rel .acts .fbico{background:var(--surface)} .fgx .rel article .acts .fbico{background:var(--fill)} /* 흰 안쪽 카드 안 말풍선은 회색. 넓은 화면에선 글자 링크라 바탕 없음 (2026-11-18) */ /* 회색 칸 안에 펼친 카드(불합격 목록의 관련 조항 등): 이웃 버튼처럼 바탕을 한 단계 다르게 해 상자가 보이게 */
+  .rel .acts .fbico{background:var(--relchip)} .fgx .rel article .acts .fbico{background:var(--fill)} /* 흰 안쪽 카드 안 말풍선은 회색. 넓은 화면에선 글자 링크라 바탕 없음 (2026-11-18) */ /* 회색 칸 안에 펼친 카드(불합격 목록의 관련 조항 등): 이웃 버튼처럼 바탕을 한 단계 다르게 해 상자가 보이게 */
   .theme svg{width:20px;height:20px}
   .brand h1{font-size:18px}
   .brand .mark{width:42px;height:42px} /* 휴대폰: 아이콘은 제목·영문 두 줄 높이, 제목은 한 줄에 들어가게 */
@@ -880,7 +882,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.23.2"</script>버전 v2026.12.23.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.23.3"</script>버전 v2026.12.23.3 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1719,7 +1721,7 @@ function card(x,rxs,isStd,upNote,why,par){
   const k=keyOf(x,isStd), faved=favs.has(k), nv=isStd?0:(x.__v||[]).length;
   return `<article class="${why?"off":""}" data-k="${esc(k)}"${isStd?` data-fb="${esc("표준화 "+(x.from||""))}"`:""}>
     ${why?`<div class="why">적용 안 됨 · ${esc(why)}</div>`:""}
-    <div class="head">${fn?`<div class="hrow">`:""}${shownLabel(x)||!x.label&&!(isStd&&STD_ADMIN.has(x.keyword))?`<span class="label">${labelHTML(x,isStd)}</span>`:""}${fn?`<button type="button" class="failbadge" data-act="failgo" data-i="${x.__i}" aria-expanded="false" aria-label="${fo.inherited?"불합격 기준 지금 기준(참고) ":"불합격 기준 "}${fn}개 보기">${fbt}</button></div>`:""}<span class="title">${hl(x.title||"",rxs)}${isStd&&x.old&&!x.oldkind?`<span class="oldtag">옛 표준화</span>`:""}</span></div>
+    <div class="head">${fn?`<div class="hrow">`:""}${shownLabel(x)||!x.label&&!(isStd&&STD_ADMIN.has(x.keyword))?`<span class="label">${labelHTML(x,isStd)}</span>`:""}${fn?`<button type="button" class="failbadge" data-act="failgo" data-i="${x.__i}" aria-expanded="false" aria-label="${fo.inherited?"불합격 기준 지금 기준(참고) ":"불합격 기준 "}${fn}개 보기">${fbt}</button></div>`:""}<span class="title">${hl(x.title||"",rxs)}${isStd&&x.old&&!x.oldkind?`<span class="oldgap"> </span><span class="oldtag">옛 표준화</span>`:""}</span></div>
     ${isStd&&x.old&&!x.oldkind?`<div class="oldnote">최신 모음(~25년 2차)에 실리지 않은 옛 차수 안건입니다. 지금 기준과 다를 수 있습니다.</div>`:""}
     <div class="meta">${upNote?`<span class="pill kw">상위 조항 해석</span>`:""}${periodPills(x,isStd)}${revSet.has(x)?((x.__v||[]).some(y=>y!==x&&y.to&&y.to<x.from)?tipPill("rev",dot(x.from)+" 개정"):tipPill("rev",dot(x.from)+" 신설")):""}</div>
     ${isStd&&x.grp?grpLine(x,par):""}
