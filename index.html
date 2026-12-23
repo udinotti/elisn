@@ -867,7 +867,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     </div>
   </div>
 </header>
-<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.23)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
+<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.24)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
 <div class="phead" id="phead"></div>
 <p class="banner" id="dateBanner" hidden></p>
 <p class="resline"><span class="status" id="status">자료 불러오는 중…</span> <span class="note" id="note"></span></p>
@@ -883,7 +883,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.23.4"</script>버전 v2026.12.23.4 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.24.1"</script>버전 v2026.12.24.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1014,9 +1014,52 @@ let recent=[]; try{recent=JSON.parse(localStorage.getItem("elisn-recent")||"[]")
 // 검색 집계(2026-10-01 운영자): 검색어가 최근 검색어로 저장될 때(치다 2초 멈춤·결과 있는 채 검색창 떠남) GoatCounter에 "이벤트"로 한 번 센다.
 // 방문 수와 따로 잡히고(부풀지 않음), 같은 말이 연달아 저장되면 한 번만. 운영에만 집계 코드가 있어 lab에선 아무 일 안 함
 let gcLast="";
-const countSearch=s=>{ try{ if(s===gcLast||!window.goatcounter||!goatcounter.count) return; gcLast=s; goatcounter.count({path:"검색: "+s, title:(KIND[kind]||"")+" 검색", event:true}); }catch(_){} };
+const countSearch=s=>{ try{ if(s===gcLast||!cntSafe(s)||!window.goatcounter||!goatcounter.count) return; gcLast=s; cntKind(kind); goatcounter.count({path:"검색: "+s, title:(KIND[kind]||"")+" 검색", event:true}); }catch(_){} };
 // 연관 검색어를 누른 횟수(2026-12-23 찬호님): "연관: 소방 + 조명"으로 한 번 센다. 통계 쪽은 이벤트를 검색으로 읽으므로 "연관: "을 따로 거른다(통계받기.js·주간요약.js)
-const countRel=(s,w)=>{ try{ if(!window.goatcounter||!goatcounter.count) return; goatcounter.count({path:"연관: "+s+" + "+w, title:(KIND[kind]||"")+" 연관 검색어", event:true}); }catch(_){} };
+const countRel=(s,w)=>{ try{ if(!cntSafe(s)||!window.goatcounter||!goatcounter.count) return; goatcounter.count({path:"연관: "+s+" + "+w, title:(KIND[kind]||"")+" 연관 검색어", event:true}); }catch(_){} };
+// 0건 검색어 기록(2026-12-23): 치다 2초 멈췄는데 검색어 자체가 0건이면(날짜·즐겨찾기·불합격·표준화 거르기 때문이 아닐 때, 자료가 다 불러와진 뒤) "무결과: 검색어"를 한 번 센다. 최근 검색어엔 안 넣음
+let gcZero="", zeroQ="";
+const countZero=s=>{ try{ s=(s||"").trim(); if(s.length<2||s!==zeroQ||s===gcZero||!cntSafe(s)||!window.goatcounter||!goatcounter.count) return; gcZero=s; goatcounter.count({path:"무결과: "+s, title:(KIND[kind]||"")+" 검색", event:true}); }catch(_){} };
+// [세기 시작] 무엇이 얼마나 쓰이나(2026-12-24 찬호님 "최대한 자세하게", "운영 올릴 때마다 더 생기는 변수들도 추가"). 새 단추를 만들면 아래 표에 한 줄 넣는다: 빠지면 커밋검사 「세기표」가 막는다
+// 표: [고르는 말, 통계에 보일 이름, 1이면 어느 조항에서 눌렀는지도]. 켜져 있던 것을 끄거나 펼친 것을 접는 누름은 안 센다. 누구인지·메모 내용은 보내지 않는다
+const CNT_BTN=[
+  ['[data-act="law"]',"고시 원문 보기",1],['[data-act="cmp"]',"시기별 비교",1],['[data-act="failgo"]',"불합격 기준 보기",1],['[data-act="rel"]',"표준화 자료 보기",1],['[data-act="open"]',"본문 펼치기",1],[".text.fold","본문 펼치기",1],
+  ['[data-act="fav"]',"즐겨찾기 넣기",1],['[data-act="report"]',"이 조항에 의견 남기기",1],['[data-act="fcopy"]',"불합격 기준 모두 복사",1],['[data-act="lcopy"]',"불합격 기준 한 줄 복사",1],['[data-act="fgcard"]',"불합격 목록의 관련 조항",1],['[data-act="grpgo"]',"이어지는 안건",1],
+  ["[data-img]","그림 크게 보기",1],["[data-ref]","글 속 다른 조항·별표 열기",1],[".haefold>summary","해설",1],[".attfold>summary","붙임",1],[".bgfold>summary","배경",1],[".tfold>summary","항목으로 찾기 펼치기"],[".reftb>summary","풀린 칸 글 보기"],
+  ["#qgo","돋보기로 찾기"],["[data-r]","최근 검색어 고르기"],["[data-topic]","항목으로 찾기"],["[data-rel]","연관 검색어"],["[data-relx]","연관 검색어 빼기"],["[data-d]","기준적용일 빠른 단추"],["[data-pick]","기준적용일 다른 뜻 고르기"],
+  ["[data-rev]","개정된 조항만 보기"],['[data-act="toapply"]',"적용되는 조항만 보기"],['[data-act="toexcl"]',"적용 안 되는 조항 보기"],['[data-act="excl"]',"일부만 맞는 조항 보기"],['[data-act="more"]',"더 보기"],["[data-kind]","승강기 종류 바꾸기"],["[data-yr]","표준화 발표 연도"],
+  ["#stdgo","표준화 자료만"],['[data-act="sxrow"]',"표준화 자료 한 건 펼치기"],['[data-act="sxall"]',"표준화 자료 모두 보기"],["#favonly","즐겨찾기만"],['[data-act="favother"]',"다른 쪽 즐겨찾기 보기"],['[data-act="favclear"]',"즐겨찾기 모두 지우기"],["#failonly","불합격 항목만"],['[data-act="filteroff"]',"거르기 풀기"],
+  ["#share","결과 공유"],["#qrshare","다른 앱으로 보내기"],["#qrcopy","링크 복사"],["#print","인쇄·PDF"],['[data-act="feedback"]',"의견 남기기"],[".nofb","의견 남기기(찾는 조항 없음)"],["#repopen","의견 쓰러 가기"],["#repcopy","조항 정보 복사"],["#install","앱 설치"],["#upd","업데이트 적용"],
+  ["#lawfull","고시 전체 보기"],["[data-go]","원문 안 바로 가기"],["#cmpdel","빠진 말도 보기"],["#dlgzoom","그림 2배 확대"],["#dlgimg","그림 2배 확대"],["[data-theme]","화면 모드 바꾸기"],["[data-fz]","글자 크기 바꾸기"],["#mq","위에 붙은 검색줄"],["#md","위에 붙은 기준적용일"],["#mtop","맨 위로"],["#totop","맨 위로"],['a[href*="law.go.kr"]',"국가법령정보센터"],
+  ["#theme","화면·글자 메뉴"],
+];
+// 일부러 안 세는 단추: 닫기·지우기·다시 시도·글자를 치는 칸(친 말은 "검색: "으로 따로 셈)
+const CNT_NO=[["#q","검색창"],["#d","기준적용일 칸"],["#dlgx","닫기"],["#lawclose","닫기"],["#cmpclose","닫기"],["#repclose","닫기"],["#qrclose","닫기"],["#askno","닫기"],["#askok","확인"],["#qclear","지우기"],["#dclear","지우기"],["[data-rclear]","지우기"],["[data-rdel]","지우기"],['[data-act="qclear"]',"지우기"],['[data-act="dclear"]',"지우기"],['[data-act="exclear"]',"예시 지우기"],[".retry","다시 시도"],[".home","처음 화면으로"]];
+// 전화번호·메일일 수 있는 말(숫자 6자리 이상 이어짐, 띄어 쓴 번호는 합쳐 9자리 이상, @)은 어디에도 안 보낸다
+const cntSafe=s=>!/\d{6,}|@/.test(s)&&!/\d{9,}/.test(s.replace(/[\s.\-]/g,""));
+// 카운터는 1초에 몇 개까지만 받으므로(추정) 줄을 세워 0.4초에 하나씩 보내고, 화면을 떠날 때 남은 것을 한꺼번에 보낸다. 같은 것은 8시간에 한 번(카운터가 사람을 세는 방식과 같음)
+const cntAt=new Map(), cntQ=[]; let cntT=0;
+const cntOut=()=>{ try{ const o=cntQ.shift(); if(o) goatcounter.count(o); }catch(_){} };
+const cntRun=n=>{ cntT=0; if(!cntQ.length) return; if(!window.goatcounter||!goatcounter.count){ if(n<20) cntT=setTimeout(cntRun,500,n+1); else cntQ.length=0; return; } cntOut(); cntT=setTimeout(cntRun,400,0); };
+const cnt=path=>{ path=path.replace(/\s+/g," ").trim().slice(0,140); const now=Date.now(); if(now-(cntAt.get(path)??-1e13)<288e5) return; cntAt.set(path,now); cntQ.push({path,title:KIND[kind]||"",event:true}); if(!cntT) cntRun(0); };
+addEventListener("pagehide",()=>{ if(window.goatcounter&&goatcounter.count) while(cntQ.length) cntOut(); });
+const cntKind=k=>cnt("종류: "+(KIND[k]||k));
+// 눌러 본 조항: "조항: 엘리베이터 · 8.10.4 카 지붕 조명", 검색한 채였으면 "찾아서 연 조항: 조명 → 엘리베이터 · 8.10.4 …"(어떤 말로 찾아 무엇을 열었나)
+const cntClause=el=>{ const a=el.closest("article[data-k]"); if(!a) return; const g=c=>(a.querySelector(":scope>.head ."+c)?.textContent||"").trim();
+  const nm=(KIND[kind]||"")+" · "+(a.dataset.fb?"["+a.dataset.fb.trim()+"] ":"")+(g("label")+" "+g("title")).trim(); cnt("조항: "+nm); cntKind(kind);
+  const q=$("#q").value.trim(); if(q&&q!==exQ&&cntSafe(q)) cnt("찾아서 연 조항: "+q.slice(0,40)+" → "+nm); };
+document.addEventListener("click",e=>{ try{ const el=e.target.closest("button,a,summary,input,.text.fold,#dlgimg"), row=el&&CNT_BTN.find(r=>el.matches(r[0])); if(!row) return;
+  if(el.matches('[aria-expanded="true"],[aria-pressed="true"],[aria-checked="true"]')||el.localName==="summary"&&el.parentElement.open||el.type==="checkbox"&&!el.checked) return; // 끄기·접기
+  if(el.matches(".text")&&(!el.classList.contains("clip")||String(getSelection()).trim())) return;
+  cnt("단추: "+row[1]); if(row[2]) cntClause(el); if(el.dataset.kind) cntKind(el.dataset.kind); }catch(_){} },true);
+// 기준적용일을 넣고 보는지: 날짜 하나하나가 아니라 기준이 크게 바뀐 시기로 묶어 센다
+const cntEra=c=>{ if(c.from===todayIso()&&c.to===c.from) return "오늘"; const E=[["2013-09-15","2013.9.14까지"],["2015-05-13","2013.9.15 ~ 2015.5.12"],["2017-01-28","2015.5.13 ~ 2017.1.27"],["2019-03-28","2017.1.28 ~ 2019.3.27"],["2022-03-02","2019.3.28 ~ 2022.3.1"]].find(r=>c.from<r[0]); return E?E[1]:"2022.3.2부터"; };
+let cntDT=0; const cntDate=()=>{ clearTimeout(cntDT); cntDT=setTimeout(()=>{ try{ const c=src==="s"?null:parseLoose($("#d").value); if(c) cnt("기준적용일: "+cntEra(c)); }catch(_){} },2000); };
+addEventListener("appinstalled",()=>cnt("단추: 앱 설치 마침"));
+// 열 때 한 번: 어떻게 열었나, 어느 판인가, 화면 모드와 글자 크기
+addEventListener("load",()=>setTimeout(()=>{ try{ cnt("연 방법: "+(isApp()?"설치한 앱":/KAKAOTALK/i.test(ua)?"카카오톡 안":inApp?"다른 앱 안":"브라우저")); if(window.ELISN_VER) cnt("버전: "+ELISN_VER);
+  cnt("화면 모드: "+({light:"밝게",dark:"어둡게"}[theme]||"자동")); cnt("글자 크기: "+Math.round(fz*100)+"%"); }catch(_){} },1500));
+// [세기 끝]
 const addRecent=s=>{s=(s||"").trim(); if(s.length<2) return; countSearch(s); recent=[s,...recent.filter(r=>r!==s)].slice(0,5); try{localStorage.setItem("elisn-recent",JSON.stringify(recent))}catch(e){}};
 const save=()=>{try{localStorage.setItem("elev-find",JSON.stringify({q:$("#q").value,draw:$("#d").value,src,kind}))}catch(e){}};
 // 주소에 지금 검색 상태를 담는다 (?q=카 지붕&d=2016.5.1&src=s). 이 주소를 보내면 같은 화면이 열린다
@@ -1744,10 +1787,10 @@ function card(x,rxs,isStd,upNote,why,par){
   </article>`;
 }
 function render(){ render0(); for(const a of $("#out").querySelectorAll("article[data-k]")) if(failOpen.has(a.dataset.k)) a.querySelector(".failbadge")?.click(); for(const a of $("#out").querySelectorAll("article.fgitem")){ const i=fgOpen.get(a.dataset.fk); if(i!=null) a.querySelector(`.fgb[data-i="${i}"]`)?.click(); } }
-function render0(){ closeTip();
+function render0(){ closeTip(); zeroQ=""; cntDate();
   save(); syncUrl(); syncClear();
   if(!loaded) return;
-  if(kind!=="elev"&&!K){ $("#status").textContent="자료 불러오는 중…"; loadKinds(); return; } // 자료를 다 불러오기 전에 누르거나 치면 "0건"으로 잘못 보이니, 불러온 뒤 한 번에 그린다
+  if(kind!=="elev"&&!K){ lastHits=0; /* 앞 검색의 건수가 남아 못 찾은 말이 "검색: "으로 세이던 것 막음 */ $("#status").textContent="자료 불러오는 중…"; loadKinds(); return; } // 자료를 다 불러오기 전에 누르거나 치면 "0건"으로 잘못 보이니, 불러온 뒤 한 번에 그린다
   // 표준화 자료가 없는 종류에서는 '표준화 자료'를 흐리게 두고 검사기준으로. 상자를 숨기면 종류를 바꿀 때 아래가 위아래로 출렁여서 자리는 늘 둔다
   const hasStd=curS().length>0;
   if(!hasStd&&src==="s") exitStd();
@@ -1758,6 +1801,7 @@ function render0(){ closeTip();
   drawYears(isStd);
   let yrLive=null;
   let {rxs,res,part}=search(isStd?curS():cur(),q);
+  zeroQ=!isStd&&!favOnly&&!fOn&&!res.length&&!part.length?q.trim():""; // 0건 기록 대상: 거르기 전 검색어 자체가 0건일 때만
   if(isStd){ if(q.trim()){ res=stdSearchSort(res); part=stdSearchSort(part).sort((a,b)=>b.m-a.m); } else res=stdByMeeting(res); // 검색어 없을 땐 표준화 회의 차수 순서(최신 것부터)
   }
   // 글·기간이 똑같은 조항이 여러 번 들어 있어 카드가 겹쳐 나온다 → 하나만 (띄어쓰기 차이는 같은 글로)
@@ -2472,7 +2516,8 @@ $("#recent").addEventListener("click",e=>{
   $("#q").value=b.dataset.r; $("#recent").hidden=true; goSearch();
 });
 // 치다가 2초 쉬면 그 말도 기억 (엔터를 안 누르는 사람도 있어서)
-let rt; $("#q").addEventListener("input",()=>{clearTimeout(rt);rt=setTimeout(()=>{ if(lastHits>0) addRecent($("#q").value); },2000)});
+let rt; const rtRun=()=>{ if(!loaded||kind!=="elev"&&!K){ rt=setTimeout(rtRun,1000); return; } /* 자료를 아직 받는 중이면 다 받은 뒤에 */ if(lastHits>0) addRecent($("#q").value); else countZero($("#q").value); };
+$("#q").addEventListener("input",()=>{clearTimeout(rt);rt=setTimeout(rtRun,2000)});
 // 원문 보기: 조항에 맞는 고시 원문 조각을 창으로 보여 준다 (원본/원문조각.json, 처음 누를 때 한 번 불러옴)
 // 불러오는 중인 것도 기억해, 빨리 여러 번 눌러도 1.6MB를 한 번만 받는다 (실패하면 다음에 다시 시도)
 let LAWP=null;
