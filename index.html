@@ -329,6 +329,7 @@ body:not(.stdmode) .dmsg[hidden]{display:flex!important;visibility:hidden;min-he
 .relq[hidden]{display:none}
 .relq .qd{font-size:13.5px;padding:6px 12px;box-shadow:none}
 .relq .qd::before{content:"+ ";color:var(--muted)}
+.relq .rn{margin-left:5px;font-size:12px;font-weight:500;color:var(--muted)} /* 눌렀을 때 남는 결과 수 */
 .relq .qd.rx{background:var(--accent);border-color:var(--accent);color:var(--on-accent)} /* 붙여 둔 연관어: 눌러서 빼기 */
 .relq .qd.rx::before{content:none}
 
@@ -882,7 +883,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.23.3"</script>버전 v2026.12.23.3 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.23.4"</script>버전 v2026.12.23.4 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1014,6 +1015,8 @@ let recent=[]; try{recent=JSON.parse(localStorage.getItem("elisn-recent")||"[]")
 // 방문 수와 따로 잡히고(부풀지 않음), 같은 말이 연달아 저장되면 한 번만. 운영에만 집계 코드가 있어 lab에선 아무 일 안 함
 let gcLast="";
 const countSearch=s=>{ try{ if(s===gcLast||!window.goatcounter||!goatcounter.count) return; gcLast=s; goatcounter.count({path:"검색: "+s, title:(KIND[kind]||"")+" 검색", event:true}); }catch(_){} };
+// 연관 검색어를 누른 횟수(2026-12-23 찬호님): "연관: 소방 + 조명"으로 한 번 센다. 통계 쪽은 이벤트를 검색으로 읽으므로 "연관: "을 따로 거른다(통계받기.js·주간요약.js)
+const countRel=(s,w)=>{ try{ if(!window.goatcounter||!goatcounter.count) return; goatcounter.count({path:"연관: "+s+" + "+w, title:(KIND[kind]||"")+" 연관 검색어", event:true}); }catch(_){} };
 const addRecent=s=>{s=(s||"").trim(); if(s.length<2) return; countSearch(s); recent=[s,...recent.filter(r=>r!==s)].slice(0,5); try{localStorage.setItem("elisn-recent",JSON.stringify(recent))}catch(e){}};
 const save=()=>{try{localStorage.setItem("elev-find",JSON.stringify({q:$("#q").value,draw:$("#d").value,src,kind}))}catch(e){}};
 // 주소에 지금 검색 상태를 담는다 (?q=카 지붕&d=2016.5.1&src=s). 이 주소를 보내면 같은 화면이 열린다
@@ -1894,7 +1897,7 @@ function render0(){ closeTip();
   relAdded=relAdded.filter(w=>relAt(q,w)>=0); // 검색칸에서 손으로 지운 연관어는 칩도 뺀다
   const nRel=rel.length+relAdded.length;
   rq.hidden=!nRel;
-  rq.innerHTML=nRel?`<span class="qlabel">연관 검색어</span><div class="qs">`+relAdded.map(w=>`<button type="button" class="qd rx" data-relx="${esc(w)}" aria-label="${esc(w)} 빼기">${esc(w)} ✕</button>`).join("")+rel.map(w=>`<button type="button" class="qd" data-rel="${esc(w)}">${esc(w)}</button>`).join("")+`</div>`:"";
+  rq.innerHTML=nRel?`<span class="qlabel">연관 검색어</span><div class="qs">`+relAdded.map(w=>`<button type="button" class="qd rx" data-relx="${esc(w)}" aria-label="${esc(w)} 빼기">${esc(w)} ✕</button>`).join("")+rel.map(({w,n})=>`<button type="button" class="qd" data-rel="${esc(w)}" aria-label="${esc(w)} 더해 찾기, ${n}건">${esc(w)}<span class="rn">${n}건</span></button>`).join("")+`</div>`:"";
   if(nRel) slider(rq.querySelector(".qs"));
   const out=$("#out");
   // 허가일에 적용 안 되는 조항은 맨 아래에 접어서, 까닭과 함께 보여 준다
@@ -1986,33 +1989,49 @@ let relAdded=[]; // 연관 검색어로 붙인 낱말(누른 순서). 칩 ✕ �
 function relAt(q,w){ const ws=q.trim().split(/\s+/), p=w.split(" ");
   for(let i=ws.length-p.length;i>=0;i--) if(p.every((t,j)=>ws[i+j]===t)) return i; return -1; }
 let backSkip=0; // backSkip: 코드가 직접 부른 history.back() 수 (popstate 에서 그만큼 건너뜀, 두 개가 겹쳐도 셈이 맞게)
-// 연관 검색어: 결과 조항 제목에 자주 같이 나오는 낱말을 골라, 누르면 지금 검색어에 더해 좁혀 찾게 한다
-// 흔한 말(기준, 설치 등)은 빼고, 늘 붙어 다니는 두 낱말(에너지 분산형)은 한 덩어리로 보여 준다
-const REL_STOP=new Set("기준 요구 요구사항 요건 추가요건 일반사항 종전 현행 설치 작동 엘리베이터 승강기 관련 장치 사용 조건 구조 상태 입증 제한 또는 이상 이상의 서로 다른 적용 검사 방식 수준 최대 최소 위치 수단 경우 대한 의한 있는 없는 해당 기타 표시 성능 부품 방법 사항 등의 및 시험 규정 내용 운전 갖는 가진 위한 따른 방지 조치 필요 하는 되는 에서 위에서".split(" "));
-function relTerms(res,q,rxs){
+// 연관 검색어: 지금 결과를 좁힐 말을 골라, 누르면 검색어에 더해 찾는다 (2026-12-23 찬호님: 실제 덧붙여 찾은 말 103가지 중 6가지만 칩에 있었음 → 본문까지 보고 현장 낱말·수치를 앞에)
+// ① 현장 낱말(REL_TOP·ITEM·PART): 결과에 얼마나 나오나 × 다른 조항보다 얼마나 더 나오나 ② 본문 수치(10초·0.3m/s): 검색어와 같은 줄에 있으면 더 쳐 줌 ③ 모자라면 제목에 자주 나오는 말
+// 칩의 건수는 눌렀을 때 나올 결과 수와 같다(찾기와 같은 식으로 세고, 0건이 되거나 그대로인 말은 안 내놓는다)
+const relWords=s=>s.split(" ").map(w=>w.replace("_"," "));
+const REL_TOP=relWords("조명 통화 점등 사다리 잠금"); // 어느 장소에서나 점검하는 것(검색 기록에서 사람들이 자주 덧붙인 말): 맨 앞에
+const REL_ITEM=relWords("온도 높이 속도 스위치 비상등 출입문 점검문 통로 환기 콘센트 표시 표지 버튼 정지장치 개방 열쇠 수동 비상운전 점검운전 자동구출운전 구출 피난공간 틈새 깊이 거리 면적 정격하중 정원 감속도 시간 직경 안전율 마모 이완 에이프런 난간 칸막이 방화 방수 누수 배수 끼임 착상 문닫힘 과속 역전 감지 경보 음성 점자 고정 이탈 행정 처짐 접지 절연"); // 그 밖에 점검할 것
+const REL_PART=relWords("전원 조작반 제어반 로프 벨트 체인 도르래 단말처리 완충기 균형추 유리 문턱 밸브 배관 브레이크 과속조절기 추락방지 개문출발 휠체어 손잡이 레일 소방관 카_지붕 피트 기계실 승강로 승강장 구동기 스커트 콤 디딤판 풀리실"); // 장소·부품: 그다음
+const REL_FIELD=[...REL_TOP.map(w=>[w,9]),...REL_ITEM.map(w=>[w,2.5]),...REL_PART.map(w=>[w,1])];
+const REL_STOP=new Set("기준 요구 요구사항 요건 추가요건 기본요건 일반사항 종전 현행 설치 작동 엘리베이터 승강기 관련 장치 사용 조건 구조 상태 입증 제한 또는 이상 이상의 서로 다른 적용 검사 방식 수준 최대 최소 위치 수단 경우 대한 의한 있는 없는 해당 기타 성능 부품 방법 사항 등의 및 시험 규정 내용 운전 갖는 가진 위한 따른 방지 조치 필요 하는 되는 에서 위에서 삭제 사이 내부 설비 접근 보호".split(" "));
+const REL_CUT=/(하는|되는|있는|없는|된|한|할|힌|은|는|지|이|에|에서|으로|적으로|하|되|않|여러|카의|카에|통한)$/; // 제목 말 중 꾸미는 말·토씨 붙은 말("레일에 작용하", "카에 갇힌")은 칩으로 안 쓴다
+const REL_NUM=/(^|[^\d.,~A-Za-z])(\d[\d,]*(?:\.\d+)?)\s*(mm|cm|m\/s²|m\/s|m²|m³|m|초|분|시간|lx|kg|kN|N|MPa|V|A|kW|dB|℃|°|%|배|회|명)(?![A-Za-z²³\/\d]|과)/g;
+const relFlat=s=>String(s||"").replace(/\s+/g,"").toLowerCase();
+const relAlts=w=>{const n=relFlat(w); return (SYN.find(g=>g.some(v=>relFlat(v)===n))||[w]).map(relFlat)};
+const relBase={}; // 모든 조항 중 그 낱말이 나오는 비율(종류·자료마다 한 번, 400장만 고르게 뽑아 셈)
+function relBaseOf(w){ const k=src+kind, arr=src==="s"?curS():cur();
+  const b=relBase[k]||(relBase[k]={t:arr.filter((x,i)=>i%Math.ceil(arr.length/400)===0).map(x=>relFlat(hay(x))),f:{}});
+  return b.f[w]??(b.f[w]=(()=>{const a=relAlts(w); return b.t.filter(t=>a.some(v=>t.includes(v))).length/Math.max(1,b.t.length)})()); }
+function relTerms(res,q,rxs){ // → [{w:낱말, n:눌렀을 때 결과 수}]
   if(!rxs.length||res.length<3) return [];
-  const qw=q.replace(/\s+/g,"");
-  const ok=w=>w.length>1&&!REL_STOP.has(w)&&!/^[\d.]+$/.test(w)&&!qw.includes(w)&&!rxs.some(r=>{r.lastIndex=0;return r.test(w)});
-  const one={},two={};
-  res.slice(0,80).forEach(o=>{
-    const ws=String(o.x.title||"").split(/[\s,·()\[\]\/:;'"“”‘’<>「」『』~-]+/).map(w=>w.length>2?w.replace(/(의|가|를|을|은|는)$/,""):w).filter(Boolean);
-    const seen=new Set(), add=(m,k)=>{if(!seen.has(k)){seen.add(k);m[k]=(m[k]||0)+1}};
-    ws.forEach((w,i)=>{ if(!ok(w)) return; add(one,w); const b=ws[i+1]; if(b&&ok(b)) add(two,w+" "+b); });
-  });
-  // 두 낱말이 자주 붙어 나오면 묶음으로 보여 주고, 묶음에 든 낱말은 따로 보여 주지 않는다
-  const cand={}, inPair=new Set();
-  for(const [k,n] of Object.entries(two)){ const [a,b]=k.split(" ");
-    if(n>=3&&n>=0.6*Math.min(one[a],one[b])){ cand[k]=n; inPair.add(a); inPair.add(b); } }
-  for(const [k,n] of Object.entries(one)) if(!inPair.has(k)) cand[k]=n;
-  // 두 곳 이상에 나오고, 더했을 때 결과가 실제로 줄어드는 말만. 한쪽이 다른 쪽에 들어가는 말(안전장치·전기안전장치)은 하나만
-  const pick=[];
-  for(const [k] of Object.entries(cand).filter(([,n])=>n>=2&&n<res.length).sort((a,b)=>b[1]-a[1])){
-    const flat=k.replace(/\s+/g,"");
-    const tr=terms(k), hit=res.filter(o=>{const h=hay(o.x);return tr.every(r=>{r.lastIndex=0;return r.test(h)})}).length; if(!hit||hit===res.length) continue; // 실제 찾기로 더했을 때 0건이 되거나 그대로인 말은 내놓지 않는다
-    if(pick.some(p=>{const f=p.replace(/\s+/g,"");return f.includes(flat)||flat.includes(f)})) continue;
-    pick.push(k); if(pick.length===5) break;
-  }
-  return pick;
+  const H=res.map(o=>hay(o.x)), top=res.slice(0,160), F=top.map((o,i)=>relFlat(H[i])), T=top.map(o=>relFlat(o.x.title)), N=top.length, qf=relFlat(q);
+  const hit=(r,s)=>{r.lastIndex=0; return r.test(s)};
+  const inQ=w=>qf.includes(relFlat(w))||rxs.some(r=>hit(r,w));
+  const count=w=>{ const tr=terms(w); return terms(q+" "+w).length===rxs.length+tr.length?H.filter(h=>tr.every(r=>hit(r,h))).length:0; }; // 앞말과 붙어 한 낱말로 읽히는 말(카+지붕)은 세는 식이 달라져 뺀다
+  const pick=(cand,max,ok)=>{ const out=[]; for(const [w] of cand){ if(out.length===max) break;
+    const f=relFlat(w); if([...out,...got].some(p=>{const g=relFlat(p.w); return ok?f===g:f.includes(g)||g.includes(f)})) continue;
+    const n=count(w); if(!n||n===res.length||ok&&!ok(w,n)) continue; out.push({w,n}); } return out; };
+  let got=[];
+  // ① 현장 낱말
+  const words=REL_FIELD.filter(([w])=>!inQ(w)).map(([w,k])=>{ const a=relAlts(w); let c=0,t=0; for(let i=0;i<N;i++){ if(a.some(v=>F[i].includes(v))) c++; if(a.some(v=>T[i].includes(v))) t++; }
+    return [w,c<2?0:k*(c+t)*Math.sqrt(c/N/(relBaseOf(w)+.05))]; }).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+  got=pick(words,6);
+  // ③ 제목에 자주 나오는 말로 채움
+  if(got.length<4){ const one={};
+    top.forEach(o=>new Set(String(o.x.title||"").split(/[\s,·()\[\]\/:;'"“”‘’<>「」『』~-]+/).map(w=>w.length>2?w.replace(/(의|가|를|을|은|는)$/,""):w)).forEach(w=>{ if(w.length>1&&!REL_STOP.has(w)&&!REL_CUT.test(w)&&!/^[\d.]+$/.test(w)&&!inQ(w)) one[w]=(one[w]||0)+1; }));
+    got=[...got,...pick(Object.entries(one).filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]),4-got.length)]; }
+  // ② 수치: 찾기는 글자만 봐서 "15mm"가 "115mm"에도 맞는다 → 엉뚱한 조항이 섞이는 수치는 내놓지 않는다
+  const num={};
+  for(let i=0;i<N;i++){ const s={}; for(const ln of String(top[i].x.text||"").split("\n")){ const m=[...ln.matchAll(REL_NUM)]; if(!m.length) continue; const near=rxs.some(r=>!r.num&&hit(r,ln)); for(const g of m){ const w=g[2]+g[3]; s[w]=Math.max(s[w]||0,near?3:1); } } for(const w in s){ const e=num[w]||(num[w]=[0,0]); e[0]++; e[1]+=s[w]; } }
+  const exact=(w,n)=>{ const [,v,u]=/^([\d.,]+)(.+)$/.exec(w), r=new RegExp("(^|[^\\d.,])"+rxEsc(v)+"\\s*"+rxEsc(u)+"(?![A-Za-z²³/\\d]|과)"); return H.filter(h=>r.test(h)).length===n; };
+  const nums=pick(Object.entries(num).filter(([w,e])=>e[0]>1&&!inQ(w)).map(([w,e])=>[w,e[1]]).sort((a,b)=>b[1]-a[1]).slice(0,12),3,exact);
+  // 줄 앞쪽 세 칸(폰에서 보이는 만큼)에 수치도 하나 들게 섞는다: 말 말 수 말 수 말 수 …
+  const out=[]; let a=0,c=0; while(a<got.length||c<nums.length){ if(a<got.length) out.push(got[a++]); if(a===1&&a<got.length) out.push(got[a++]); if(c<nums.length) out.push(nums[c++]); }
+  return out;
 }
 function setSeg(attr,val){document.querySelectorAll(`[data-${attr}]`).forEach(b=>{const on=b.dataset[attr]===val;b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1});} // 라디오 줄: 고른 것만 Tab 자리(로빙 tabindex)
 // 다음·앞 칸 번호(끝에서는 반대 끝으로 돌아감, 폰 쓸어 넘기기·← → 키 모두 같게 2026-10-18 운영자)
@@ -2952,6 +2971,7 @@ $("#relq").addEventListener("click",e=>{ const x=e.target.closest("[data-relx]")
     if(i>=0) ws.splice(i,w.split(" ").length);
     $("#q").value=ws.join(" "); relAdded=relAdded.filter(v=>v!==w); limit=40; render(); return; }
   const b=e.target.closest("[data-rel]"); if(!b) return;
+  countRel($("#q").value.trim(),b.dataset.rel);
   $("#q").value=($("#q").value.trim()+" "+b.dataset.rel).trim(); relAdded.push(b.dataset.rel); limit=40; render(); });
 // 허가일 칸의 "적용 안 됨 N건 ›": 맨 아래 적용 안 되는 조항 목록을 펼치고 그 첫 조항으로 (위에 붙는 얇은 검색줄에 가리지 않게 조금 띄움)
 $("#dateBanner").addEventListener("click",e=>{ const rb=e.target.closest("[data-rev]"), ap=e.target.closest('[data-act="toapply"]'), ex=e.target.closest('[data-act="toexcl"]'); if(!rb&&!ap&&!ex) return;
