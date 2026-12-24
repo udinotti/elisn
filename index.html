@@ -593,6 +593,8 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 .failbox .fno{color:var(--ink);font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;margin-right:4px}
 .failbox .fsub{display:block;padding-left:10px;color:var(--sub)}
 .failbox .fsrc{margin-top:8px;font-size:12px;color:var(--sub)}
+.failbox .fw{display:inline-block;padding:0 7px;border-radius:999px;background:var(--surface);color:var(--sub);font-size:12px;font-weight:700;line-height:20px;white-space:nowrap;vertical-align:1px} /* 그 줄을 쓰는 검사: 정기만·정기 제외 (2026-12-25) */
+.failbox .fti{margin-top:12px;font-size:14.5px;font-weight:700;color:var(--ink);word-break:keep-all}.failbox .fti+ul{margin-top:-4px}.failbox .fgj{margin-top:6px;padding-left:12px;font-size:12.5px;line-height:1.5;color:var(--sub);font-variant-numeric:tabular-nums;word-break:keep-all}
 .failbox[hidden]{display:none}
 /* 최근 검색어: 빈 검색창을 누르면 아래에 뜬다 */
 .recent{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:25;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
@@ -866,7 +868,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     </div>
   </div>
 </header>
-<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.24)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
+<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2026.12.25)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
 <div class="phead" id="phead"></div>
 <p class="banner" id="dateBanner" hidden></p>
 <p class="resline"><span class="status" id="status">자료 불러오는 중…</span> <span class="note" id="note"></span></p>
@@ -878,11 +880,11 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   <div class="ft-grid">
     <section><h3>이용 안내</h3><p>이 서비스는 참고용이며 법적 효력이 없습니다. 실제 판단과 결정은 반드시 해당 고시 원문을 기준으로 하세요.</p></section>
     <section><h3>적용 기간</h3><p>기준적용일(또는 시행일) 기준입니다. 끝 날짜가 없는 조항은 현재까지 적용되는 것으로 봅니다. 기준적용일을 넣으면 적용되지 않는 조항은 위쪽 요약의 「적용 안 됨」 칸을 누르면 이유와 함께 모아 보여 줍니다.</p></section>
-    <section><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사결과 판정지침」<small>[별표 2] 설치검사 및 안전검사 검사항목별 불합격 내용 · 2024. 10. 30. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 주요 안전장치가 없거나 카를 운행할 수 없으면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
+    <section><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사 결과 판정 지침」<small>별표 2 · 2026. 11. 05. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 검사자가 바로 운행을 멈춰야 한다고 보면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 버튼을 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.24.2"</script>버전 v2026.12.24.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.25.2"</script>버전 v2026.12.25.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1308,6 +1310,7 @@ const failNo=s=>String(s||"").replace(/^부속서\s*/,"").replace(/^I(?=\.)/,"�
 const failCardNos=x=>{ const l=(x.label||"").match(FAIL_NO), t=(x.text||"").match(/^\s*(\S+)/), tn=t&&t[1].match(FAIL_NO), nm=(x.num||"").match(FAIL_NO);
   return [...new Set([l?l[0]:tn?tn[0]:null,nm?nm[0]:null].filter(Boolean))]; };
 // 공단 번호가 카드 번호와 안 맞는데 원문상 내용이 그 카드에 있음이 확인된 것만 하나씩: {별표:{공단 번호:[카드 번호,…]}}. 일반 규칙("부모면 첫 자식")은 두지 않고, 다른 방법으로 못 찾으면 맨 끝에 아래 번호 카드 모두에 붙인다(failPair)
+// 2024.10.30. 판 전용 (failBuild 가 그 판일 때만 넘긴다). 2026.11.05. 판은 만들 때 카드 번호로 이미 이어 둔다(불합격새판만들기.js)
 const FAIL_ALIAS={
   별표22:{"13.1":["13.1.1"]}, // 구동기: 13.1 아래 설치 조항은 13.1.1 "자체 구동기가 있어야" 뿐(2019-04-04 별표22 13.1.1)
   별표23:{"6.5.2.3":["6.2.3.2"]}, // 경사형 반밀폐식 승강로 "승강로 벽 미설치" = 6.2.3.2 가) 승강로 벽 높이 시공(별표23 2019·2022). 공단 번호 6.5.2.3 은 고시에 없음 — 이름·내용으로 짝지음 (2026-11-10)
@@ -1343,7 +1346,7 @@ function failPair(cards,items,alias){
   return {map,miss};
 }
 let FAILD=null; const FAILM=new Map(); // FAILD: fail.json, FAILM: 카드 → 불합격 항목들
-const failBuild=(k,cards)=>{ const t=FAILD&&FAILD.tables.find(t=>t.table===FAIL_T[k]); if(t) failPair(cards,t.items,FAIL_ALIAS[FAIL_T[k]]).map.forEach((v,c)=>FAILM.set(c,v)); };
+const failBuild=(k,cards)=>{ const t=FAILD&&FAILD.tables.find(t=>t.table===FAIL_T[k]); if(t) failPair(cards,t.items,FAILD.revised==="2024-10-30"?FAIL_ALIAS[FAIL_T[k]]:null).map.forEach((v,c)=>FAILM.set(c,v)); };
 const failOf=x=>FAILM.get(x)||[];
 // [불합격찾기 끝]
 const stdFail=x=>/불합격/.test(x.text||"");
@@ -1351,12 +1354,18 @@ const failHas=()=>!!FAILD&&FAILD.tables.some(t=>t.table===FAIL_T[kind]);
 // 2019.3.28 앞 판엔 직접 붙은 항목이 없어서, 시기별 비교와 같은 묶음(__v)의 2019 이후 판 항목을 참고로 물려받는다 (카드별 한 번만 계산)
 const FAILI=new Map();
 function failOrInherit(x){ let r=FAILI.get(x); if(!r){ const o=failOf(x), f=o.length?o:[...(x.__v||[])].reverse().map(failOf).find(l=>l.length)||[]; FAILI.set(x,r={items:f,inherited:!o.length&&!!f.length}); } return r; }
+const failNew=()=>FAILD.newer?` ${dot(FAILD.newer)}. 새 판에서 더 엄격해진 항목이 있으니 함께 확인하세요.`:""; // 새 판이 나왔는데 자료는 아직 앞 판일 때(원본/불합격.json newer)
 const failCount=l=>l.reduce((a,o)=>a+o.it.fails.length,0);
+// 2026.11.05. 판(gijun 이 있는 자료): 줄마다 어느 검사에 쓰는지(when 1=설치·수시·정밀, 2=정기, 3=모두)와 항목마다 검사기준 번호를 보인다. 글에 이름이 없는 줄("전기안전장치가 설치되지 않음")은 복사할 때 이름을 앞에 붙인다(data-s)
+const FAIL_W={1:["정기 제외","설치·수시·정밀안전검사에만"],2:["정기만","정기검사에만"]};
+const failBare=s=>String(s||"").replace(/[^0-9A-Za-z가-힣]/g,"");
+const failGj=l=>{ const a=["설치","정기"].map(k=>[...new Set(l.flatMap(o=>(o.it.gijun[k]||"").split(", ")))].filter(Boolean).join(", ")).map((t,i)=>t&&["설치 ","정기 "][i]+t).filter(Boolean); return a.length?`<div class="fgj">검사기준 ${esc(a.join(" / "))}</div>`:""; };
 function failHTML(l,head,note,cls,hid,lbl){
-  const many=failCount(l)>1;
-  return `<div class="failbox${cls?" "+cls:""}" tabindex="-1"${hid?" hidden":""}><div class="fh"><span>${head}</span><button type="button" class="chipbtn fcopy" data-act="fcopy" aria-label="불합격 기준${many?" 전체":""} 복사: ${esc(lbl||"")}">${many?"전체 복사":"복사"}</button></div>${note?`<div class="fn">${note}</div>`:""}<ul>`+l.map(o=>o.it.fails.map(f=>{
-    const [h,...sub]=f.split("\n"); return `<li${many?' class="lb"':""}><div class="ft">${o.show?`<span class="fno">${esc(o.n)}</span>`:""}${esc(h)}${sub.map(s=>`<span class="fsub">${esc(s)}</span>`).join("")}</div>${many?`<button type="button" class="lcopy" data-act="lcopy" aria-label="이 항목 복사: ${esc(h)}" title="이 항목 복사: ${esc(h)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>`:""}</li>`; }).join("")).join("")+
-    `</ul><div class="fsrc">출처 · 한국승강기안전공단 불합격 기준 (${dot(FAILD.revised)}. 개정)</div></div>`; }
+  const many=failCount(l)>1, neo=!!l[0]?.it.gijun, 묶=neo?[...l.reduce((m,o)=>m.set(o.it.target,[...(m.get(o.it.target)||[]),o]),new Map()).values()]:[l]; // 새 판: 같은 이름의 항목끼리 한 묶음
+  const tag=w=>w?` <span class="fw" title="${w[1]} 쓰는 내용">${w[0]}</span>`:"", all=g=>{ const w=neo?g.flatMap(o=>o.it.when):[0]; return w.every(x=>x===w[0])?FAIL_W[w[0]]:null; }; // 묶음의 줄이 모두 같은 검사에만 쓰이면 줄마다 말고 제목 옆에 한 번만
+  return `<div class="failbox${cls?" "+cls:""}" tabindex="-1"${hid?" hidden":""}><div class="fh"><span>${head}${l.length===1&&cls!=="failpop"?tag(all(l)):""}</span><button type="button" class="chipbtn fcopy" data-act="fcopy" aria-label="불합격 기준${many?" 전체":""} 복사: ${esc(lbl||"")}">${many?"전체 복사":"복사"}</button></div>${note?`<div class="fn">${note}</div>`:""}`+묶.map(l=>(neo&&cls==="failpop"?`<div class="fti">${esc(l[0].it.target)}${tag(all(l))}</div>`:"")+`<ul>`+l.map(o=>o.it.fails.map((f,i)=>{
+    const [h,...sub]=f.split("\n"), w=neo&&!all(l)&&FAIL_W[o.it.when[i]], s=neo&&!failBare(f).includes(failBare(o.it.target))?o.it.target:""; return `<li${many?' class="lb"':""}${s?` data-s="${esc(s)}"`:""}><div class="ft">${o.show?`<span class="fno">${esc(o.n)}</span>`:""}${esc(h)}${tag(w)}${sub.map(s=>`<span class="fsub">${esc(s)}</span>`).join("")}</div>${many?`<button type="button" class="lcopy" data-act="lcopy" aria-label="이 항목 복사: ${esc(h)}" title="이 항목 복사: ${esc(h)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>`:""}</li>`; }).join("")).join("")+`</ul>`+(neo?failGj(l):"")).join("")+
+    `<div class="fsrc">출처 · 한국승강기안전공단 불합격 기준 (${dot(FAILD.revised)}. 개정)${failNew()?`<br>${failNew().trim()}`:""}${neo?"<br>경과조치 항목은 경과조치 규정에 따라요.":""}</div></div>`; }
 // 검사기준 조항 번호로 표준화 자료 찾기
 // 표준화 자료는 2019-03-28 기준 번호로 달려 있어서, 2019-03-28 이후 조항에만 붙인다
 // (2013 기준도 같은 번호를 다른 뜻으로 써서 섞이면 엉뚱한 해석이 붙는다)
@@ -1852,7 +1861,7 @@ function render0(){ closeTip(); zeroQ=""; cntDate();
   const total=res.length, useDate=!isStd&&isDate(d);
   hitD=useDate?d:"";
   // 검사기준에서 불합격 항목만: 조항 카드 대신 공단 불합격 기준 목록 + 항목마다 이 기준적용일(없으면 지금) 판의 관련 조항 (항목 → 카드는 failOrInherit의 거꾸로)
-  const lv=fOn&&!isStd; let fgN=0, fgM=0, fgHtml="", fgCnt=null;
+  const lv=fOn&&!isStd; let fgN=0, fgNo=0, fgM=0, fgHtml="", fgCnt=null;
   if(lv){
     const dd=useDate?d:todayIso(), rx=terms(q), inv=new Map(), sk=new Set();
     for(const x of cur()){ if(sk.has(dk(x))) continue; sk.add(dk(x)); if(!applies(x,dd)||(favOnly&&!favs.has(keyOf(x,false)))) continue; const fo=failOrInherit(x); for(const o of fo.items) inv.set(o.it,[...(inv.get(o.it)||[]),{x,inh:fo.inherited}]); }
@@ -1860,13 +1869,13 @@ function render0(){ closeTip(); zeroQ=""; cntDate();
     const fgHit=(it,rx)=>{ const h=it.nums.join(" ")+" "+(it.target||"")+" "+it.fails.join(" "); return rx.every(r=>{r.lastIndex=0;return r.test(h)}); }, all=FAILD.tables.find(t=>t.table===FAIL_T[kind]).items;
     fgCnt=w=>all.filter(it=>fgHit(it,terms(w))).length; // 항목으로 찾기 숫자: 이 주제 낱말로 걸렀을 때 남는 불합격 항목 수
     const items=all.filter(it=>(!favOnly||inv.has(it))&&fgHit(it,rx));
-    fgN=items.length; fgM=items.filter(it=>inv.has(it)).length;
+    fgN=items.length; fgNo=items.filter(it=>!it.nums.length).length; fgM=items.filter(it=>inv.has(it)).length;
     if(!favOnly) favIf=()=>items.filter(it=>(inv.get(it)||[]).some(o=>favs.has(keyOf(o.x,false)))).length; // 별표한 조항과 이어진 불합격 항목 수
     fgHtml=items.map(it=>{ const c=(inv.get(it)||[]).sort((a,b)=>a.inh-b.inh), nm=it.nums.join(" · ");
-      return `<article class="fgitem" data-fk="${esc(nm)}">`+failHTML([{it,show:false}],`<span class="fgn">${esc(nm)}</span> ${esc(it.target||"")}`,"","",false,nm)+
-        `<div class="fgrel">${c.length?`<span class="fgl">이 날짜의 관련 조항</span>`+c.map(o=>{ const lb=dotAll(shownLabel(o.x)||"번호 없음");
+      return `<article class="fgitem" data-fk="${esc(nm+"|"+(it.target||""))}">`+failHTML([{it,show:false}],`${nm?`<span class="fgn">${esc(nm)}</span> `:""}${esc(it.target||"")}`,"","",false,nm||it.target)+
+        `<div class="fgrel">${c.length?`<span class="fgl">${useDate?"이 날짜의 관련 조항":"관련 조항"}</span>`+c.map(o=>{ const lb=dotAll(shownLabel(o.x)||"번호 없음");
           return `<span class="fgc"><button type="button" class="chipbtn fgb" data-act="fgcard" data-i="${o.x.__i}" aria-expanded="false" title="${esc(lb+" "+(o.x.title||""))}"><b>${labelNum(o.x)}</b><span class="fgt">${esc(o.x.title||"")}</span><span class="fgp">(${per(o.x)})</span></button>${o.inh?`<span class="fgr">(참고)</span>`:""}</span>`; }).join("")+`<div class="rel fgx"></div>`
-          :`<span class="fgl none">이 판에는 이어 둔 조항이 없어요</span>`}</div></article>`; }).join("");
+          :`<span class="fgl none">${nm?"이 판에는 이어 둔 조항이 없어요":"안전기준 조항이 따로 없는 항목이에요"}</span>`}</div></article>`; }).join("");
     res=[]; part=[]; // 아래 조항 카드용 값은 쓰지 않는다
   }
   let allEra=false; // 기준적용일 없이 검색: 지금 적용 중인 조항을 먼저, 끝난 옛 조항은 뒤로 (그 안 순서는 그대로, 2026-11-23)
@@ -1900,7 +1909,7 @@ function render0(){ closeTip(); zeroQ=""; cntDate();
     if(res.length&&cond&&res.length<fc) note.push(`즐겨찾기 ${fc}개 중 ${cond}에 맞는 ${res.length}개`); }
   else if(isStd&&!q.trim()&&!fOn&&!home) note.push("검색어가 없어 표준화 회의 차수 순서(최신 것부터)로 보여 줍니다."); // 첫 화면(home)은 카드를 안 그리니 이 말을 뺀다. 검사기준 '원래 순서대로'는 알려 주는 게 없어 뺌 (2026-12-04 운영자)
   if(allEra&&!favOnly&&!lv) note.push("모든 시기 보는 중 · 지금 기준 먼저");
-  if(lv){ note.length=0; note.push(`공단 불합격 기준 ${fgN}개${` · ${useDate?"이 날짜":"지금"} 조항과 이어진 것 ${fgM}개`}`); }
+  if(lv){ note.length=0; if(fgM<fgN-fgNo) note.push(`${useDate?"이 날짜":"지금"} 조항과 이어진 것은 ${fgM}개예요.`); note.push(`공단 ${dot(FAILD.revised)}. 개정 기준이에요.${failNew()}${FAILD.note?" 경과조치 항목은 경과조치 규정에 따라요.":""}`); } // 건수는 단추와 목록 위에 이미 있어 여기선 뺀다 (2026-12-25)
   // 인쇄할 때 맨 위에 찍히는 머리글
   // 탭 제목 = PDF 파일 이름(브라우저가 문서 제목을 파일 이름으로 씀): 검색어·허가일을 늘 제목에 둔다
   // 인쇄 직전에 바꿨다 되돌리면 폰 크롬은 옛 제목으로 저장하고, PC "Microsoft Print to PDF"는 저장 창이 안 떴다 → 미리 정해 두고 그대로 둔다
@@ -2215,7 +2224,8 @@ function loadKinds(){ if(KP) return KP;
   }).catch(()=>{ KP=null; $("#status").textContent="자료를 불러오지 못했어요. 다시 눌러 주세요."; });
 }
 // 두 칸짜리 상자: 이미 고른 칸을 한 번 더 누르면 다른 칸으로 넘어간다 (스위치처럼)
-function failCopy(a){ const one=a.dataset.act==="lcopy"; a._o||=a.textContent; const txt=(one?[a.closest("li")]:[...a.closest(".failbox").querySelectorAll("li")]).map(li=>"- "+[...li.querySelector(".ft").childNodes].map(n=>n.className==="fsub"?"\n  "+n.textContent:n.textContent+(n.className==="fno"?" ":"")).join("")).join("\n");
+function failCopy(a){ const one=a.dataset.act==="lcopy"; a._o||=a.textContent; const txt=(one?[a.closest("li")]:[...a.closest(".failbox").querySelectorAll("li")]).map(li=>{ const t=[...li.querySelector(".ft").childNodes].filter(n=>n.className!=="fw").map(n=>n.className==="fsub"?"\n  "+n.textContent:n.textContent.trim()+(n.className==="fno"?" ":"")).join(""), s=li.dataset.s||"", w=s.split(" ").pop();
+      return "- "+(!s?t:t.startsWith(w)?s+t.slice(w.length):s+": "+t); }).join("\n"); // 이름이 없는 줄은 이름을 앞에(같은 낱말로 이어지면 한 번만: 「…전기안전장치가 설치되지 않음」)
     const ok=()=>{ if(!/Android/.test(navigator.userAgent)) toast("복사됨",1500); /* 안드로이드 13+는 폰이 "복사했어요" 알림을 띄워 두 개가 겹침 */ if(one) return; a.textContent="복사됨"; clearTimeout(a._t); a._t=setTimeout(()=>a.textContent=a._o,1500); };
     const old=()=>{ const ta=document.createElement("textarea"); ta.value=txt; ta.style.cssText="position:fixed;opacity:0"; document.body.append(ta); ta.select(); let g=false; try{g=document.execCommand("copy")}catch{} ta.remove(); g?ok():toast("복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요."); };
     (navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):Promise.resolve(old())); }
