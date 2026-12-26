@@ -133,7 +133,7 @@ header{background:var(--bg);padding-block:16px 14px} /* 모든 폭에서 흘러�
 @media (min-width:561px) and (hover:hover) and (pointer:fine){.minibar .mtop{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;margin-left:auto;background:var(--surface);border:1px solid var(--line);box-shadow:var(--lift)}.mtop svg{width:16px;height:16px}.totop{display:none!important}} /* 마우스 쓰는 넓은 화면만: 맨 위로 버튼을 얇은 검색줄 오른쪽에. 폰·태블릿(손가락)은 폭과 상관없이 오른쪽 아래 둥근 버튼 그대로 */
 /* 카드 아래 오른쪽 묶음(의견 남기기·원문): 자리가 모자라면 둘이 함께 다음 줄 오른쪽으로 내려가 '원문'만 혼자 떨어지지 않게 */
 .acts-r{margin-left:auto;display:flex;align-items:center;gap:8px}
-.acts .chipbtn,.chipbtn.subchip,#out .fgb{box-shadow:inset 0 0 0 1px var(--frame)} /* 카드 안에서 누르는 것에는 얇은 테두리(「해설」과 같은 선): 지난 기준의 회색 기간 표시와 회색 단추가 똑같이 보였다. 켜진 별은 아래 노란 테두리 (2026-12-25 찬호님) */
+.acts .chipbtn,.chipbtn.haemore,.chipbtn.subchip,#out .fgb{box-shadow:inset 0 0 0 1px var(--frame)} /* 카드 안에서 누르는 것에는 얇은 테두리(「해설」과 같은 선): 지난 기준의 회색 기간 표시와 회색 단추가 똑같이 보였다. 켜진 별은 아래 노란 테두리 (2026-12-25 찬호님) */
 .fbico svg{display:none;pointer-events:none} /* PC는 글자 그대로, 폰 너비에서만 말풍선 */
 @media (max-width:480px){.fbico svg{display:block}}
 a.chipbtn{text-decoration:none;display:inline-flex;align-items:center}
@@ -228,8 +228,13 @@ summary,button{-webkit-user-select:none;user-select:none} /* 접힘 상자 제�
 .attfold .imgs button{display:block;width:100%;border:0;padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible;text-align:left;cursor:zoom-in}
 .bgfold .sub-h{margin:14px 2px 0 15px;font-size:13.5px;font-weight:800;color:var(--ink)} /* 「배경」 안 작은 소제목(협의내용·붙임 이름) */
 .bgfold .sub-h+.text{margin-top:6px}
-.haefig{margin:10px 2px 0;padding:0}.haefig img{display:block;width:100%;max-width:100%;height:auto;background:#fff;border-radius:8px}.haefig figcaption{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.5} /* 해설집 그림: 흰 바탕을 깔아 다크에서도 보임 */
+.haefig{margin:10px 2px 0;padding:0}.haefig img{display:block;max-width:100%;height:auto;background:#fff;border-radius:8px}.haefig figcaption{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.5} /* 해설집 그림: 흰 바탕을 깔아 다크에서도 보임. 원래 크기까지만(작은 그림을 화면 폭으로 늘리면 흐리고, 길쭉한 그림은 화면 두 개를 넘었다, 2026-12-26) */
 .haebody{margin-left:0!important}.haebody .sub-h{margin-left:2px}.haebody .text,.haebody .note{margin-left:2px;margin-top:6px} /* 「해설」 펼침: 바깥 접힘 여백(15px)이 이미 있어 안쪽은 다시 들이지 않음 */
+.haet p{margin:0 0 8px}.haet p:last-child{margin-bottom:0}.haet .hh{margin:14px 0 2px;font-weight:700;color:var(--ink)}.haet>.hh:first-child{margin-top:0}.haet .hl{padding-left:1.35em;text-indent:-1.35em;margin-bottom:4px}.haet .haefig{margin:12px 0}
+.haet{white-space:normal}.haet.clip{max-height:14em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)} /* 긴 「선배의 풀이」는 앞부분만, 아래 단추로 펼침 (2026-12-24) */
+.haemore{margin-top:8px;min-height:44px;white-space:nowrap}
+.haew b{margin-right:6px;font-weight:700;color:var(--warn)} /* 해설서의 「주의」 줄 */
+.haebody .haeg{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:var(--warn-soft);color:var(--ink);font-size:13.5px;line-height:1.55;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-indent:0}.haebody .haeg:last-child{margin-bottom:0}.haeg b{margin-right:6px;font-weight:700;color:var(--warn);white-space:nowrap} /* 기준과 다르게 읽히는 해설 아래 안내 한 줄 (2026-12-25) */
 .oldgap{font-size:0;letter-spacing:0;word-spacing:8px} /* 딱지 앞 8px 은 빈칸으로: 줄이 바뀌면 빈칸이 사라져 딱지가 왼쪽 끝에 맞는다 (2026-12-23) */
 .oldtag{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:800;white-space:nowrap;vertical-align:2px} /* 옛 표준화: 색 + 글자 (2026-11-17, lab) */
 .oldnote{font-size:13px;font-weight:600;color:var(--warn);margin:8px 2px 0}
@@ -772,6 +777,8 @@ footer a{color:var(--accent)}
   .kt th{font-weight:800}
   mark{background:none;font-weight:700;text-decoration:underline;text-underline-offset:2px;padding:0;border-radius:0} /* 화면용 안쪽 여백이 남아 「피트 의」처럼 글자 사이가 벌어졌다 (2026-12-04) */
   /* 일부만 맞는 결과가 펼쳐져 있으면(모두 맞는 조항이 없을 때) 그 목록을 찍는다. 접힌 칸은 버튼·안내 없이 비어 있음 */
+  .note.haenote{display:block!important;font-size:9.5pt}
+  .haemore{display:none!important}.haet.clip{max-height:none;-webkit-mask-image:none;mask-image:none}
   .empty-msg .chipbtn,.empty-msg .linkbtn,.nofbl{display:none!important} /* 0건: 누를 수 없는 의견 남기기·거르기 해제 버튼은 인쇄에서 뺌, 안내 글만 */
   .excl.part{display:block!important;margin:0}.excl.part>.chipbtn,.excl.part .note{display:none!important}
 }
@@ -895,11 +902,11 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   <div class="ft-grid">
     <section><h3>이용 안내</h3><p>이 서비스는 참고용이며 법적 효력이 없어요. 실제 판단과 결정은 반드시 해당 고시 원문을 기준으로 하세요.</p></section>
     <section><h3>적용 기간</h3><p>기준적용일(또는 시행일) 기준이에요. 끝 날짜가 없는 조항은 현재까지 적용되는 것으로 봐요. 기준적용일을 넣었을 때 적용되지 않는 조항은 위쪽 요약의 「적용 안 됨」 칸을 누르면 이유와 함께 모아 보여 줘요.</p></section>
-    <section><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사 결과 판정 지침」<small>별표 2 · 2026. 11. 05. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 검사자가 바로 운행을 멈춰야 한다고 보면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
+    <section><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>해설</dt><dd>엘리베이터 안전기준 해설서(2019)<br>전 승강기기술원장 해설집<small>참고용이에요. 공단 공식 입장이 아니에요.</small></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사 결과 판정 지침」<small>별표 2 · 2026. 11. 05. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 검사자가 바로 운행을 멈춰야 한다고 보면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 단추를 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.26.1"</script>버전 v2026.12.26.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.26.2"</script>버전 v2026.12.26.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1060,6 +1067,7 @@ const countZero=s=>{ try{ s=(s||"").trim(); if(s.length<2||s!==zeroQ||s===gcZero
 const CNT_BTN=[
   ['[data-act="law"]',"고시 원문 보기",1],['[data-act="cmp"]',"시기별 비교",1],['[data-act="failgo"]',"불합격 기준 보기",1],['[data-act="rel"]',"표준화 자료 보기",1],['[data-act="open"]',"본문 펼치기",1],[".text.fold","본문 펼치기",1],
   ['[data-act="fav"]',"즐겨찾기 넣기",1],['[data-act="report"]',"이 조항에 의견 남기기",1],['[data-act="fcopy"]',"불합격 기준 모두 복사",1],['[data-act="lcopy"]',"불합격 기준 한 줄 복사",1],['[data-act="fgcard"]',"불합격 목록의 관련 조항",1],['[data-act="grpgo"]',"이어지는 안건",1],
+  ['[data-act="haemore"]',"선배의 풀이 더 보기",1],
   ["[data-img]","그림 크게 보기",1],["[data-ref]","글 속 다른 조항·별표 열기",1],[".haefold>summary","해설",1],[".attfold>summary","붙임",1],[".bgfold>summary","배경",1],[".tfold>summary","항목으로 찾기 펼치기"],[".reftb>summary","풀린 칸 글 보기"],
   ["#qgo","돋보기로 찾기"],["[data-r]","최근 검색어 고르기"],["[data-topic]","항목으로 찾기"],["[data-rel]","연관 검색어"],["[data-relx]","연관 검색어 빼기"],["[data-d]","기준적용일 빠른 단추"],["[data-pick]","기준적용일 다른 뜻 고르기"],
   ["[data-rev]","개정된 조항만 보기"],['[data-act="toapply"]',"적용되는 조항만 보기"],['[data-act="toexcl"]',"적용 안 되는 조항 보기"],['[data-act="excl"]',"일부만 맞는 조항 보기"],['[data-act="more"]',"더 보기"],["[data-kind]","승강기 종류 바꾸기"],["[data-mrl]","MRL 대신 지금 기준에서 찾기"],["[data-now]","옛 말 대신 지금 기준에서 찾기"],["[data-est]","비상정지장치 대신 멈춤 버튼 찾기"],["[data-kgo]","다른 종류에서 찾기"],["[data-yr]","표준화 발표 연도"],
@@ -2377,6 +2385,7 @@ $("#out").addEventListener("click",e=>{
   else if(a.dataset.act==="sxrow"){ const r=a.nextElementSibling; r.hidden=!r.hidden; a.setAttribute("aria-expanded",!r.hidden); sxOpen.set(a.dataset.k,!r.hidden); }
   else if(a.dataset.act==="sxall"){ if(setSrc("s")){ render(); scrollTo(0,0); } }
   else if(a.dataset.act==="report") report(art);
+  else if(a.dataset.act==="haemore"){ const t=a.previousElementSibling, on=t.classList.toggle("clip"); a.setAttribute("aria-expanded",!on); a.textContent=on?"풀이 더 보기":"풀이 접기"; if(on) keepBelowBar(a.closest(".haefold")); }
   else if(a.dataset.act==="law"){ lawFrom=art; showLaw(+a.dataset.i); }
   else if(a.dataset.act==="cmp") showCompare(+a.dataset.i);
   else if(a.dataset.act==="fav"){
@@ -2458,7 +2467,7 @@ addEventListener("afterprint",restorePrint);
 addEventListener("error",e=>{ const i=e.target; if(i&&i.tagName==="IMG"&&i.closest("figure,.kti,.imgs")&&!i.closest("dialog")) (i.closest("button")||i).replaceWith(Object.assign(document.createElement("span"),{className:"note imgfail",textContent:"그림을 불러오지 못했어요."})); },true); // 그림 파일이 안 올 때 깨진 그림 대신 흐린 글
 // 인쇄에는 접힌 해설·배경·붙임도 펼쳐 찍는다(2026-12-03). 인쇄가 끝나면 원래대로 접는다. 해설 글은 처음 열 때 내려받으므로, 이미 받아 둔 게 있으면 바로 채우고 아니면 받아서 채움(인쇄 단추는 받은 뒤에 인쇄 창을 연다)
 let printOpened=[], HAEDATA=null;
-const fillHae=()=>{ if(!HAEDATA) return; document.querySelectorAll("#out details.haefold").forEach(d=>{ const b=d.querySelector(".haebody"); const h=HAEDATA[d.dataset.hae]; if(b&&h&&(!b.firstChild||b.dataset.err||b.querySelector(".note"))){ delete b.dataset.err; b.innerHTML=haeHTML(h); } }); };
+const fillHae=()=>{ if(!HAEDATA) return; document.querySelectorAll("#out details.haefold").forEach(d=>{ const b=d.querySelector(".haebody"); const h=HAEDATA[d.dataset.hae]; if(b&&h&&(!b.firstChild||b.dataset.err||!b.querySelector(".sub-h"))){ delete b.dataset.err; b.innerHTML=haeHTML(h); } }); };
 const preloadHae=()=>(HAE.size?loadHae().then(d=>{ HAEDATA=d; fillHae(); }).catch(()=>{}):Promise.resolve());
 const openFolds=()=>{ document.querySelectorAll("#out details:not([open]):not(.tfold)").forEach(d=>{ d.open=true; printOpened.push(d); }); fillHae(); preloadHae(); };
 const closeFolds=()=>{ printOpened.forEach(d=>{ if(d.isConnected) d.open=false; }); printOpened=[]; };
@@ -2805,21 +2814,27 @@ function showCardRef(b){ lawCur=()=>showCardRef(b);
   const a=$("#lawfull"); a.textContent="카드 전체 보기"; a.removeAttribute("target"); const g=n.replace(/[\s.]*[가-하]\).*$/,""); a.href="?q="+encodeURIComponent(g); a.dataset.go=g; a.dataset.goi=pick.map(y=>y.__i).join(","); $("#lawnote").textContent="ELISN 카드 글이에요. 고시 원문은 그 카드의 원문 단추로 보세요.";
   if(!dlg.open) dlg.show();
 }
-// 카드 아래 접힌 「해설」 (lab, 2026-11-25): 선배의 조언(전 승강기기술원장 해설집) · 해설서(2019) · 현장 경험. data/hae.json 은 처음 펼칠 때만 받는다
+// 카드 아래 접힌 「해설」 (2026-11-25 lab, 2026-12-26 운영): 해설서 풀이(2019) · 선배의 풀이(전 승강기기술원장 해설집) · 현장 경험. 제목 이름은 2026-12-26 찬호님(그 전 「해설서」·「선배의 조언」). data/hae.json 은 처음 펼칠 때만 받는다
 let HAEP=null;
 const loadHae=()=>HAEP||(HAEP=fetch("data/hae.json").then(r=>{ if(!r.ok) throw new Error("hae"); return r.json(); }).catch(e=>{ HAEP=null; throw e; }));
-// 해설집 글 속 그림 줄 "[그림:hae/NN.webp 가로x세로]"(해설링크.js 가 남김)는 그림으로 그린다. 바로 앞 줄이 "~예"로 끝나는 설명이면 그림 아래 작은 글(figcaption)로 옮긴다
-const haeT=t=>{ const out=[], ls=String(t).split("\n"); let g=[];
-  const flush=()=>{ if(g.length) out.push(`<div class="text">${esc(g.join("\n"))}</div>`); g=[]; };
-  for(const l of ls){ const m=l.match(/^\[그림:(hae\/\d+\.webp) (\d+)x(\d+)\]$/);
-    if(!m){ g.push(l); continue; }
-    let cap=""; if(g.length&&/예$/.test(g[g.length-1].trim())&&g[g.length-1].length<80) cap=g.pop().trim();
-    flush();
-    out.push(`<figure class="haefig"><img src="images/${m[1]}" width="${m[2]}" height="${m[3]}" loading="lazy" decoding="async" alt="${esc(cap||"해설집 그림")}">${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`); }
-  flush(); return out; };
-const haeHTML=h=>{ const sec=(t,A,s)=>A.length?`<div class="sub-h">${t}${s?`<small style="margin-left:6px;font-size:12px;font-weight:400;color:var(--muted)">${s}</small>`:""}</div>${A.map(v=>v[0]==="<"?v:`<div class="text">${v}</div>`).join("")}`:"";
-  return sec("선배의 조언",h.t?haeT(h.t):[],"전 승강기기술원장 해설집")+sec("해설서",[...((h.s||{}).p||[]),...((h.s||{}).n||[])].map(esc),"엘리베이터 안전기준 해설서(2019)")
-    +sec("현장 경험",(h.x||[]).map(e=>esc(e.t)+(e.w||e.d?`<div class="note">${esc(e.w?e.w+" · ":"")}${e.d?dot(e.d):""}</div>`:""))); };
+// 해설집 글을 줄마다 나눠 그린다(2026-12-24): "가) 제목" 바로 뒤에 풀이 문단이 오면 소제목, 목록·점 줄은 내어쓰기, 나머지는 문단. 그림 줄 "[그림:hae/NN.webp 가로x세로]"는 그림으로, 바로 앞 줄이 "~예"로 끝나면 그림 아래 작은 글로
+const HMK=/^(?:[가-하]\)|\(?\d{1,2}\)|[①-⑳])\s*/, HDT=/^[•‧·\-*]\s*/;
+const HGT="[안내] ", haeG=g=>`<p class="haeg"><b>기준과 달라요</b>${esc(g)}</p>`, haeL=v=>{ const [a,...g]=v.split("\n"+HGT); return esc(a)+g.map(haeG).join(""); }; // 기준과 다르게 읽히는 해설 바로 아래 안내 한 줄(2026-12-25, 빌드가 해설_고침.json 안내에서 끼움)
+const haeT=t=>{ const ls=String(t).split("\n").map(l=>l.trim()).filter(Boolean), pic=l=>l&&l.match(/^\[그림:(hae\/\d+\.webp) (\d+)x(\d+)\]$/); let out="";
+  ls.forEach((l,i)=>{ const m=pic(l), nx=ls[i+1]||"";
+    if(l.startsWith(HGT)){ out+=haeG(l.slice(HGT.length)); return; }
+    if(m){ const pv=ls[i-1]||"", cap=/예$/.test(pv)&&pv.length<80?pv:""; out+=`<figure class="haefig"><img src="images/${m[1]}" width="${m[2]}" height="${m[3]}" loading="lazy" decoding="async" alt="${esc(cap||"해설집 그림")}">${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`; return; }
+    if(pic(nx)&&/예$/.test(l)&&l.length<80) return; // 그림 아래 작은 글로 옮긴 줄
+    const li=HMK.test(l), hd=li&&l.length<=60&&!/[다함음임]\.?$/.test(l)&&(/^[가-하]\)/.test(l)&&/^1\)/.test(nx)||nx.length>25&&!HMK.test(nx)&&!HDT.test(nx)&&!pic(nx));
+    out+=`<p${hd?' class="hh"':li||HDT.test(l)?' class="hl"':""}>${esc(l)}</p>`; });
+  return out; };
+// 순서(2026-12-24 찬호님): 짧은 해설서가 먼저, 까닭을 풀어 쓴 선배의 풀이는 아래. 길면 앞부분만 보이고 「풀이 더 보기」
+const haeHTML=h=>{ const hd=(t,s)=>`<div class="sub-h">${t}${s?`<small style="margin-left:6px;font-size:12px;font-weight:400;color:var(--muted)">${s}</small>`:""}</div>`, ln=v=>v.includes("\n")?v:v.replace(/ (?=- \S|[①-⑳] )/g,"\n"), p=((h.s||{}).p||[]).map(ln), n=((h.s||{}).n||[]).map(ln), x=h.x||[]; // ln: 한 줄에 붙은 "- 목록"은 줄을 나눈다
+  const long=!(h.t||"").includes("\n"+HGT)&&(h.t||"").replace(/\[그림:[^\]]*\]/g,"그림".repeat(60)).length>(p.length+n.length?320:600); // 안내가 든 글은 접지 않는다(틀리게 읽히는 글만 보이고 안내가 가려지지 않게)
+  return `<div class="note haenote">참고용이에요. 판정은 위 기준 글로 하세요.</div>`
+    +(p.length+n.length?hd("해설서 풀이","엘리베이터 안전기준 해설서(2019)")+p.map(v=>`<div class="text">${haeL(v)}</div>`).join("")+n.map(v=>`<div class="text haew"><b>주의</b>${haeL(v)}</div>`).join(""):"")
+    +(h.t?hd("선배의 풀이","전 승강기기술원장 해설집")+`<div class="text haet${long?" clip":""}">${haeT(h.t)}</div>${long?`<button class="chipbtn haemore" type="button" data-act="haemore" aria-expanded="false">풀이 더 보기</button>`:""}`:"")
+    +(x.length?hd("현장 경험")+x.map(e=>`<div class="text">${esc(e.t)}</div>${e.w||e.d?`<div class="note">${esc(e.w?e.w+" · ":"")}${e.d?dot(e.d):""}</div>`:""}`).join(""):""); };
 $("#out").addEventListener("toggle",async e=>{ const d=e.target; if(!d.classList||!d.classList.contains("haefold")||!d.open) return; // toggle 은 거품이 없어 capture
   const b=d.querySelector(".haebody"); if(b.firstChild&&!b.dataset.err) return; delete b.dataset.err; b.innerHTML=`<div class="note">불러오는 중…</div>`;
   try{ const h=(await loadHae())[d.dataset.hae]; if(!h) throw new Error("hae"); b.innerHTML=haeHTML(h); }
@@ -3051,9 +3066,9 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
     document.addEventListener("visibilitychange",()=>{ swap(); if(!document.hidden&&navigator.onLine&&Date.now()-last>36e5){ last=Date.now(); reg.update().catch(()=>{}); } });
   }).catch(()=>{});
   // 핵심 자료 저장이 끝난(활성) 뒤, 첫 화면이 다 뜬 다음 그림 전부 받기. 데이터 절약 모드면 안 받음
-  // 원문 자료(data/refs.json, 1.5MB)도 같은 때 한 번 불러 서비스 워커가 저장하게 한다: 본문은 쓰지 않고 끝까지 받기만 하고 실패해도 조용히 넘김. 서비스 워커(controller)가 바뀔 때마다(새 버전) 한 번씩 → 새 버전 저장소에도 채워짐
+  // 원문 자료(data/refs.json, 1.5MB)와 해설(data/hae.json, 0.6MB)도 같은 때 한 번 불러 서비스 워커가 저장하게 한다: 본문은 쓰지 않고 끝까지 받기만 하고 실패해도 조용히 넘김. 서비스 워커(controller)가 바뀔 때마다(새 버전) 한 번씩 → 새 버전 저장소에도 채워짐
   let refsFor=null;
-  const getImgs=()=>navigator.serviceWorker.ready.then(r=>{ if(r.active&&!navigator.connection?.saveData){ r.active.postMessage("images"); const c=navigator.serviceWorker.controller; if(c&&refsFor!==c){ refsFor=c; fetch("data/refs.json").then(r=>r.arrayBuffer()).catch(()=>{}); } } }).catch(()=>{});
+  const getImgs=()=>navigator.serviceWorker.ready.then(r=>{ if(r.active&&!navigator.connection?.saveData){ r.active.postMessage("images"); const c=navigator.serviceWorker.controller; if(c&&refsFor!==c){ refsFor=c; (async()=>{ for(const u of ["data/refs.json","data/hae.json"]) try{ await (await fetch(u)).arrayBuffer(); }catch(_){} })(); } } }).catch(()=>{});
   if(document.readyState==="complete") getImgs(); else { addEventListener("load",getImgs); setTimeout(getImgs,8000); } // 글꼴 서버가 먹통이면 load 가 안 오므로 8초 뒤엔 그냥 받는다(두 번 불러도 한 번만 받음, 2026-12-25)
   // 2026-12-20 (lab): 받아 둔 자료를 폰이 함부로 지우지 않게 부탁한다(저장 공간이 모자랄 때·아이폰 7일 안 쓰면 지우는 것 막기). 묻는 창 없이 브라우저가 정하고, 이미 허락됐으면 다시 안 부탁함
   navigator.serviceWorker.ready.then(()=>navigator.storage?.persisted?.()).then(p=>{ if(p===false) return navigator.storage.persist(); }).catch(()=>{});
