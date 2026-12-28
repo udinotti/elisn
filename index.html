@@ -235,7 +235,8 @@ summary,button{-webkit-user-select:none;user-select:none} /* 접힘 상자 제�
 .haefig{margin:10px 2px 0;padding:0}.haefig img{display:block;max-width:100%;height:auto;background:#fff;border-radius:8px}.haefig figcaption{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.5} /* 해설집 그림: 흰 바탕을 깔아 다크에서도 보임. 원래 크기까지만(작은 그림을 화면 폭으로 늘리면 흐리고, 길쭉한 그림은 화면 두 개를 넘었다, 2026-12-26) */
 .haebody{margin-left:0!important}.haebody .sub-h{margin-left:2px}.haebody .text,.haebody .note{margin-left:2px;margin-top:6px} /* 「해설」 펼침: 바깥 접힘 여백(15px)이 이미 있어 안쪽은 다시 들이지 않음 */
 .haet p{margin:0 0 8px}.haet p:last-child{margin-bottom:0}.haet .hh{margin:14px 0 2px;font-weight:700;color:var(--ink)}.haet>.hh:first-child{margin-top:0}.haet .hl{padding-left:1.35em;text-indent:-1.35em;margin-bottom:4px}.haet .haefig{margin:12px 0}
-.haet{white-space:normal}.haet.clip{max-height:14em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)} /* 긴 「선배의 풀이」는 앞부분만, 아래 단추로 펼침 (2026-12-24) */
+.haet{white-space:normal}.haet.clip{max-height:14em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)} /* 긴 「선배의 풀이」는 앞부분만, 눌러서 펼치고 접음 (2026-12-28 찬호님: 왼쪽 아래 작은 「풀이 더 보기」 단추를 없앰) */
+.haet.hfold{cursor:pointer}.haet.hfold .haefig{cursor:auto}
 .haemore{margin-top:8px;min-height:44px;white-space:nowrap}
 .haew b{margin-right:6px;font-weight:700;color:var(--warn)} /* 해설서의 「주의」 줄 */
 .haebody .haeg{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:var(--warn-soft);color:var(--ink);font-size:13.5px;line-height:1.55;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-indent:0}.haebody .haeg:last-child{margin-bottom:0}.haeg b{margin-right:6px;font-weight:700;color:var(--warn);white-space:nowrap} /* 기준과 다르게 읽히는 해설 아래 안내 한 줄 (2026-12-25) */
@@ -933,7 +934,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section><h3>의견 남기기</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
     <section class="wide"><h3>앱처럼 쓰기 (인터넷 없이)</h3><p id="installtxt">한 번 열어 두면 조항 자료와 원문이 기기에 저장돼, 기계실이나 공사 중인 건물처럼 신호가 없는 곳에서도 검색과 원문 보기가 돼요. 새 자료는 인터넷이 될 때 저절로 받아져요.<br>아래 단추를 누르면 쓰는 기기에 맞는 설치 방법을 알려 줘요.</p><button type="button" class="chipbtn primary ft-btn" id="install" hidden>홈 화면에 추가</button><p class="installhow" id="installhow" hidden></p></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.28.2"</script>버전 v2026.12.28.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.28.3"</script>버전 v2026.12.28.3 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1125,7 +1126,7 @@ const countZero=s=>{ try{ s=(s||"").trim(); if(s.length<2||s!==zeroQ||s===gcZero
 // [세기 시작] 무엇이 얼마나 쓰이나(2026-12-24 찬호님 "최대한 자세하게", "운영 올릴 때마다 더 생기는 변수들도 추가"). 새 단추를 만들면 아래 표에 한 줄 넣는다: 빠지면 커밋검사 「세기표」가 막는다
 // 표: [고르는 말, 통계에 보일 이름, 1이면 어느 조항에서 눌렀는지도]. 켜져 있던 것을 끄거나 펼친 것을 접는 누름은 안 센다. 누구인지·메모 내용은 보내지 않는다
 const CNT_BTN=[
-  ['[data-act="law"]',"고시 원문 보기",1],['[data-act="cmp"]',"시기별 비교",1],['[data-act="failgo"]',"불합격 기준 보기",1],['[data-act="rel"]',"표준화 자료 보기",1],['[data-act="open"]',"본문 펼치기",1],[".text.fold","본문 펼치기",1],
+  ['[data-act="law"]',"고시 원문 보기",1],['[data-act="cmp"]',"시기별 비교",1],['[data-act="failgo"]',"불합격 기준 보기",1],['[data-act="rel"]',"표준화 자료 보기",1],['[data-act="open"]',"본문 펼치기",1],[".text.fold","본문 펼치기",1],[".haet.hfold","선배의 풀이 더 보기",1],
   ['[data-act="fav"]',"즐겨찾기 넣기",1],['[data-act="report"]',"이 조항에 의견 남기기",1],['[data-act="fcopy"]',"불합격 기준 모두 복사",1],['[data-act="lcopy"]',"불합격 기준 한 줄 복사",1],['[data-act="fgcard"]',"불합격 목록의 관련 조항",1],['[data-act="grpgo"]',"이어지는 안건",1],
   ['[data-act="haemore"]',"선배의 풀이 더 보기",1],
   ["[data-img]","그림 크게 보기",1],["[data-ref]","글 속 다른 조항·별표 열기",1],[".haefold>summary","해설",1],[".attfold>summary","붙임",1],[".bgfold>summary","배경",1],[".tfold>summary","항목으로 찾기 펼치기"],[".reftb>summary","풀린 칸 글 보기"],
@@ -1151,9 +1152,9 @@ const cntKind=k=>cnt("종류: "+(KIND[k]||k));
 const cntClause=el=>{ const a=el.closest("article[data-k]"); if(!a) return; const g=c=>(a.querySelector(":scope>.head ."+c)?.textContent||"").trim();
   const nm=(KIND[kind]||"")+" · "+(a.dataset.fb?"["+a.dataset.fb.trim()+"] ":"")+(g("label")+" "+g("title").slice(g("tsec").length).trim()).trim(); cnt("조항: "+nm); cntKind(kind);
   const q=$("#q").value.trim(); if(q&&q!==exQ&&cntSafe(q)) cnt("찾아서 연 조항: "+q.slice(0,40)+" → "+nm); };
-document.addEventListener("click",e=>{ try{ const el=e.target.closest("button,a,summary,input,.text.fold,#dlgimg"), row=el&&CNT_BTN.find(r=>el.matches(r[0])); if(!row) return;
+document.addEventListener("click",e=>{ try{ const el=e.target.closest("button,a,summary,input,.text.fold,.haet.hfold,#dlgimg"), row=el&&CNT_BTN.find(r=>el.matches(r[0])); if(!row) return;
   if(el.matches('[aria-expanded="true"],[aria-pressed="true"],[aria-checked="true"]')||el.localName==="summary"&&el.parentElement.open||el.type==="checkbox"&&!el.checked) return; // 끄기·접기
-  if(el.matches(".text")&&(!el.classList.contains("clip")||String(getSelection()).trim())) return;
+  if(el.matches(".text")&&(!el.classList.contains("clip")||String(getSelection()).trim()||e.target.closest(".haefig"))) return;
   cnt("단추: "+row[1]); if(row[2]) cntClause(el); if(el.dataset.kind) cntKind(el.dataset.kind); }catch(_){} },true);
 // 기준적용일을 넣고 보는지: 날짜 하나하나가 아니라 기준이 크게 바뀐 시기로 묶어 센다
 const cntEra=c=>{ if(c.from===todayIso()&&c.to===c.from) return "오늘"; const E=[["2013-09-15","2013.9.14까지"],["2015-05-13","2013.9.15 ~ 2015.5.12"],["2017-01-28","2015.5.13 ~ 2017.1.27"],["2019-03-28","2017.1.28 ~ 2019.3.27"],["2022-03-02","2019.3.28 ~ 2022.3.1"]].find(r=>c.from<r[0]); return E?E[1]:"2022.3.2부터"; };
@@ -1872,17 +1873,18 @@ function closeDlg(d){
     else shrinkViewer(d,sh,f,r); // 그림 창은 화면을 찍지 않고 큰 그림을 바로 줄인다
   } else d.close();
 }
-function foldText(art){
-  const t=art.querySelector(".text.fold"); if(!t) return;
+// 카드 본문과 「해설」의 긴 「선배의 풀이」가 함께 쓴다. hae: 누른 풀이 글(.haet) — 주면 그 풀이만, 안 주면 카드 본문만 움직인다 (2026-12-28)
+function foldText(art,hae){
+  const t=hae||art.querySelector(".text.fold"); if(!t) return;
   const closing=!t.classList.contains("clip");
   const apply=()=>{
     t.classList.toggle("clip",closing); t.removeAttribute("title");
-    const b=art.querySelector(".foldkb"); b.setAttribute("aria-expanded",!closing); b.textContent=closing?"본문 펼치기":"본문 접기";
+    const b=hae?hae.nextElementSibling:art.querySelector('[data-act="open"]'); b.setAttribute("aria-expanded",!closing); b.textContent=hae?(closing?"풀이 더 보기":"풀이 접기"):closing?"본문 펼치기":"본문 접기";
   };
   if(!closing){ vt(apply,art,()=>art,true); return; }
   // 접을 때는 전환(카드째 사진 찍기) 없이 바로 접고 위치를 맞춘다 (2026-11-09: 긴 카드 접기가 끊겨 보임)
   if(vtNow) vtNow.skipTransition();
-  apply(); keepBelowBar(art);
+  apply(); keepBelowBar(hae?hae.closest(".haefold"):art);
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   // 접은 카드는 제자리에 두고(아래에서 올라오면 위로 움찔해 보임, 2026-11-10), 화면 안 뒤따르는 카드만 옅게 나타난다
   for(let e=art.nextElementSibling,n=0;e&&n<6&&e.getBoundingClientRect().top<innerHeight;e=e.nextElementSibling,n++) if(e.tagName==="ARTICLE") e.animate({opacity:[.5,1]},{duration:150,easing:"ease-out"});
@@ -2443,7 +2445,7 @@ function openTip(p){
 }
 // 긴 본문 도움말(눌러서 전체 보기/접기)은 여기서만 붙인다: 조항 링크·그림·단추 위에서는 눌러도 접히지 않으므로 띄우지 않는다
 let foldTip=null; // 브라우저 기본 말풍선(title) 대신 마우스 옆에 뜨는 작은 알약 (2026-11-29)
-$("#out").addEventListener("mousemove",e=>{ const t=e.target.closest(".text.fold"), off=!t||e.target.closest("a,button,.refbtn,[data-img]");
+$("#out").addEventListener("mousemove",e=>{ const t=e.target.closest(".text.fold,.haet.hfold"), off=!t||e.target.closest("a,button,.refbtn,[data-img],.haefig");
   if(!foldTip){ if(off) return; foldTip=document.createElement("div"); foldTip.className="foldtip"; foldTip.setAttribute("aria-hidden","true"); document.body.appendChild(foldTip); }
   if(off){ foldTip.classList.remove("on"); return; }
   foldTip.textContent=t.classList.contains("clip")?"눌러서 전체 보기":"눌러서 접기"; foldTip.dataset.dir=t.classList.contains("clip")?"open":"close";
@@ -2464,8 +2466,8 @@ $("#out").addEventListener("click",e=>{
     openViewer(im.dataset.img,im.dataset.cap||"",from);return}
   // 긴 본문: 글을 누르면 펼치고, 다시 누르면 접는다 (글자를 끌어 고르는 중이면 그대로 둔다)
   const rb=e.target.closest(".refbtn"); if(rb){ showRef(rb); return; }
-  const tx=e.target.closest(".text.fold");
-  if(tx&&!e.target.closest("a,button")&&!String(getSelection()).trim()){foldText(tx.closest("article"));return}
+  const tx=e.target.closest(".text.fold,.haet.hfold");
+  if(tx&&!e.target.closest("a,button,.haefig")&&!String(getSelection()).trim()){foldText(tx.closest("article"),tx.matches(".haet")&&tx);return}
   const a=e.target.closest("[data-act]"); if(!a) return;
   const art=a.closest("article");
   if(a.dataset.act==="open") foldText(art);
@@ -2480,7 +2482,7 @@ $("#out").addEventListener("click",e=>{
   else if(a.dataset.act==="sxrow"){ const r=a.nextElementSibling; r.hidden=!r.hidden; a.setAttribute("aria-expanded",!r.hidden); sxOpen.set(a.dataset.k,!r.hidden); }
   else if(a.dataset.act==="sxall"){ if(setSrc("s")){ render(); scrollTo(0,0); } }
   else if(a.dataset.act==="report") report(art);
-  else if(a.dataset.act==="haemore"){ const t=a.previousElementSibling, on=t.classList.toggle("clip"); a.setAttribute("aria-expanded",!on); a.textContent=on?"풀이 더 보기":"풀이 접기"; if(on) keepBelowBar(a.closest(".haefold")); }
+  else if(a.dataset.act==="haemore") foldText(art,a.previousElementSibling);
   else if(a.dataset.act==="law"){ lawFrom=art; showLaw(+a.dataset.i); }
   else if(a.dataset.act==="cmp") showCompare(+a.dataset.i);
   else if(a.dataset.act==="fav"){
@@ -2924,12 +2926,12 @@ const haeT=t=>{ const ls=String(t).split("\n").map(l=>l.trim()).filter(Boolean),
     const li=HMK.test(l), hd=li&&l.length<=60&&!/[다함음임]\.?$/.test(l)&&(/^[가-하]\)/.test(l)&&/^1\)/.test(nx)||nx.length>25&&!HMK.test(nx)&&!HDT.test(nx)&&!pic(nx));
     out+=`<p${hd?' class="hh"':li||HDT.test(l)?' class="hl"':""}>${esc(l)}</p>`; });
   return out; };
-// 순서(2026-12-24 찬호님): 짧은 해설서가 먼저, 까닭을 풀어 쓴 선배의 풀이는 아래. 길면 앞부분만 보이고 「풀이 더 보기」
+// 순서(2026-12-24 찬호님): 짧은 해설서가 먼저, 까닭을 풀어 쓴 선배의 풀이는 아래. 길면 앞부분만 보이고 글을 눌러 펼치고 접는다(단추는 키보드·스크린리더용)
 const haeHTML=h=>{ const hd=(t,s)=>`<div class="sub-h">${t}${s?`<small style="margin-left:6px;font-size:12px;font-weight:400;color:var(--muted)">${s}</small>`:""}</div>`, ln=v=>v.includes("\n")?v:v.replace(/ (?=- \S|[①-⑳] )/g,"\n"), p=((h.s||{}).p||[]).map(ln), n=((h.s||{}).n||[]).map(ln), x=h.x||[]; // ln: 한 줄에 붙은 "- 목록"은 줄을 나눈다
   const long=!(h.t||"").includes("\n"+HGT)&&(h.t||"").replace(/\[그림:[^\]]*\]/g,"그림".repeat(60)).length>(p.length+n.length?320:600); // 안내가 든 글은 접지 않는다(틀리게 읽히는 글만 보이고 안내가 가려지지 않게)
   return `<div class="note haenote">참고용이에요. 판정은 위 기준 글로 하세요.</div>`
     +(p.length+n.length?hd("해설서 풀이","엘리베이터 안전기준 해설서(2019)")+p.map(v=>`<div class="text">${haeL(v)}</div>`).join("")+n.map(v=>`<div class="text haew"><b>주의</b>${haeL(v)}</div>`).join(""):"")
-    +(h.t?hd("선배의 풀이","전 승강기안전기술원장 해설집")+`<div class="text haet${long?" clip":""}">${haeT(h.t)}</div>${long?`<button class="chipbtn haemore" type="button" data-act="haemore" aria-expanded="false">풀이 더 보기</button>`:""}`:"")
+    +(h.t?hd("선배의 풀이","전 승강기안전기술원장 해설집")+`<div class="text haet${long?" hfold clip":""}">${haeT(h.t)}</div>${long?`<button class="chipbtn foldkb haemore" type="button" data-act="haemore" aria-expanded="false">풀이 더 보기</button>`:""}`:"")
     +(x.length?hd("현장 경험")+x.map(e=>`<div class="text">${esc(e.t)}</div>${e.w||e.d?`<div class="note">${esc(e.w?e.w+" · ":"")}${e.d?dot(e.d):""}</div>`:""}`).join(""):""); };
 $("#out").addEventListener("toggle",async e=>{ const d=e.target; if(!d.classList||!d.classList.contains("haefold")||!d.open) return; // toggle 은 거품이 없어 capture
   const b=d.querySelector(".haebody"); if(b.firstChild&&!b.dataset.err) return; delete b.dataset.err; b.innerHTML=`<div class="note">불러오는 중…</div>`;
