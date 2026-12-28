@@ -38,7 +38,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   --del:#e5484d; --star:#9a5b00; --star-soft:#fff4d6;
   --edge:transparent; --lift:0 1px 3px rgba(0,27,55,.10); --frame:#d1d6db; --bgedge:#d1d6db; --bgsum:rgba(0,27,55,.07); --sumedge:var(--frame); --relchip:var(--surface); --relkw:color-mix(in srgb,var(--accent) 12%,var(--surface)); --chiplink:var(--accent); /* 밝은 화면에서 그림·안쪽 카드·「배경」 단추 테두리 */
   /* 마우스를 올린 바탕: 저마다 한 단계 진하게, 그 위 파랑·회색 글자도 대비 4.5 이상으로 한 단계 진하게. 쓰는 곳은 아래 「마우스를 올린 모습」 한 줄 (2026-12-28) */
-  --fill-h:color-mix(in srgb,var(--fill),var(--ink) 6%); --surface-h:var(--track); --chip-h:var(--track); --relchip-h:var(--track); --soft-h:color-mix(in srgb,var(--accent-soft),var(--accent) 9%); --banner-h:color-mix(in srgb,var(--banner),var(--accent) 9%); --warn-h:color-mix(in srgb,var(--warn-soft),var(--warn) 9%); --muted-h:var(--bn-muted); --chiplink-h:var(--bn-accent); --ring:var(--accent); /* --ring: 키보드 테. 마우스를 올려도 색이 안 바뀌게 따로 둔다 */
+  --segbg:var(--track); --fill-h:color-mix(in srgb,var(--fill),var(--ink) 6%); --surface-h:var(--track); --chip-h:var(--track); --relchip-h:var(--track); --soft-h:color-mix(in srgb,var(--accent-soft),var(--accent) 9%); --banner-h:color-mix(in srgb,var(--banner),var(--accent) 9%); --warn-h:color-mix(in srgb,var(--warn-soft),var(--warn) 9%); --muted-h:var(--bn-muted); --chiplink-h:var(--bn-accent); --ring:var(--accent); /* --ring: 키보드 테. 마우스를 올려도 색이 안 바뀌게 따로 둔다 */
   color-scheme:light;
   --sans:"Pretendard","Pretendard Variable","Noto Sans KR","elisn-ko","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
@@ -50,7 +50,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   --now:#41d392; --now-soft:#143023; --old:#a0a0aa; --old-soft:#2a2a31;
   --warn:#ffb547; --warn-soft:#3a2a12; --mark:rgba(255,196,0,.26);
   --del:#ff7a7f; --star:#ffc53d; --star-soft:#3a2f12;
-  --edge:rgba(255,255,255,.06); --lift:none; --frame:rgba(255,255,255,.18); --bgedge:var(--edge); --bgsum:var(--edge); --sumedge:var(--frame); --relchip:#3a3a43; --relkw:var(--accent-soft); --chiplink:#6badff; --chip-h:var(--fill-h); --relchip-h:color-mix(in srgb,var(--relchip),var(--ink) 6%); --muted-h:#a9a9b3; --chiplink-h:#6badff; /* 어두운 화면 안쪽 카드 테두리가 안 보여 진하게 (2026-11-18) */
+  --edge:rgba(255,255,255,.06); --lift:none; --frame:rgba(255,255,255,.18); --bgedge:var(--edge); --bgsum:var(--edge); --sumedge:var(--frame); --segbg:var(--surface); --relchip:#3a3a43; --relkw:var(--accent-soft); --chiplink:#6badff; --chip-h:var(--fill-h); --relchip-h:color-mix(in srgb,var(--relchip),var(--ink) 6%); --muted-h:#a9a9b3; --chiplink-h:#6badff; /* 어두운 화면 안쪽 카드 테두리가 안 보여 진하게 (2026-11-18) */
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -60,7 +60,7 @@ if(/iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent)||(navigator.platfo
   --now:#41d392; --now-soft:#143023; --old:#a0a0aa; --old-soft:#2a2a31;
   --warn:#ffb547; --warn-soft:#3a2a12; --mark:rgba(255,196,0,.26);
   --del:#ff7a7f; --star:#ffc53d; --star-soft:#3a2f12;
-  --edge:rgba(255,255,255,.06); --lift:none; --frame:rgba(255,255,255,.18); --bgedge:var(--edge); --bgsum:var(--edge); --sumedge:var(--frame); --relchip:#3a3a43; --relkw:var(--accent-soft); --chiplink:#6badff; --chip-h:var(--fill-h); --relchip-h:color-mix(in srgb,var(--relchip),var(--ink) 6%); --muted-h:#a9a9b3; --chiplink-h:#6badff; /* 어두운 화면 안쪽 카드 테두리가 안 보여 진하게 (2026-11-18) */
+  --edge:rgba(255,255,255,.06); --lift:none; --frame:rgba(255,255,255,.18); --bgedge:var(--edge); --bgsum:var(--edge); --sumedge:var(--frame); --segbg:var(--surface); --relchip:#3a3a43; --relkw:var(--accent-soft); --chiplink:#6badff; --chip-h:var(--fill-h); --relchip-h:color-mix(in srgb,var(--relchip),var(--ink) 6%); --muted-h:#a9a9b3; --chiplink-h:#6badff; /* 어두운 화면 안쪽 카드 테두리가 안 보여 진하게 (2026-11-18) */
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;padding-inline:16px;-webkit-font-smoothing:antialiased}
@@ -192,7 +192,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .md{flex:none;font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:12px;padding:10px 12px;background:var(--banner);color:var(--accent);font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
 .md.none{background:var(--surface);border:1px solid var(--edge);box-shadow:var(--lift);color:var(--sub)}
 .qlabel{flex:none;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;margin-right:2px}
-.qd{font:inherit;font-size:14px;font-weight:600;white-space:nowrap;border:1px solid var(--edge);background:var(--surface);color:var(--sub);border-radius:999px;padding:8px 14px;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:var(--lift)}
+.qd{font:inherit;font-size:14px;font-weight:600;white-space:nowrap;border:1px solid var(--edge);background:var(--surface);color:var(--sub);border-radius:999px;padding:7.25px 14px 8.75px;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:var(--lift)} /* 아래를 1.5px 넓게: 한글은 글자 칸 가운데보다 조금 아래에 앉는다. 아래 .qd·세 칸도 같음 (2026-12-29) */
 .qd[aria-pressed=true],.qd[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 /* 마우스를 올린 모습: 바탕이 있는 단추·칩·접는 상자는 어디서나 바탕만 한 단계 진하게(테두리·파란 글자는 안 바꿈, 2026-11-28 찬호님 "촌티"). 켜진 단추는 그대로.
    바탕을 정하는 규칙이 곳마다 달라 색 이름의 값만 바꾼다: 새 단추도 이 목록에 이름만 넣으면 된다. 딸린 화면(내규·법령·언제부터·사용법)에도 함께 들어간다 (2026-12-28) */
@@ -234,7 +234,7 @@ mark{background:var(--mark);color:var(--ink);border-radius:4px;padding:0 1px;fon
 .card>.row:first-child{border-top:0}
 .row b{flex:1;min-width:0;font-weight:600;font-size:15px}
 .row time{flex:none;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.row .go,.hit .go{flex:none;display:flex;color:var(--muted)} .go svg{width:16px;height:16px;margin-right:-3px} .row .go svg{margin-top:1px}
+.row .go,.hit .go{flex:none;display:flex;color:var(--muted)} .go svg{width:16px;height:16px;margin:0 -.4px 0 -2.6px} .row .go svg{margin-top:1px}
 .row:active,.hit:active,.art>summary:active{background:color-mix(in srgb,var(--surface),var(--ink) 7%)}
 .tag{display:inline-block;vertical-align:1px;padding:1px 7px 2px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:11.5px;font-weight:700;white-space:nowrap}
 /* 찾은 결과 */
@@ -343,7 +343,7 @@ const THEMES=[["auto","자동","기기 설정을 따라가요.",'<circle cx="12"
 const svg=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${i}</svg>`;
 let theme=document.documentElement.dataset.theme||"auto";
 const tmBtn=$("#theme"); // 펼침 메뉴를 여는 버튼: 공단 내규 페이지에만 있다. 기준 화면은 ☰ 메뉴 안에 늘 펼쳐 둔다
-$("#tmenu").innerHTML=(tmBtn?"":'<div role="radiogroup" aria-label="화면 모드">')+THEMES.map(([k,name,sub,icon])=>`<button type="button" role="${tmBtn?"menuitemradio":"radio"}" data-theme="${k}">${svg(icon)}<span>${name}${sub?`<small>${sub}</small>`:""}</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>`).join("")+(tmBtn?"":"</div>")+
+$("#tmenu").innerHTML=(tmBtn?"":'<div role="radiogroup" aria-label="화면 모드">')+THEMES.map(([k,name,sub,icon])=>`<button type="button" role="${tmBtn?"menuitemradio":"radio"}" data-theme="${k}"${!tmBtn&&sub?` title="${sub}"`:""}>${svg(icon)}<span>${name}${tmBtn&&sub?`<small>${sub}</small>`:""}</span>${tmBtn?`<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>`:""}</button>`).join("")+(tmBtn?"":"</div>")+
   `<div class="fz"><span>글자 크기</span><button type="button" data-fz="-1" aria-label="글자 작게">가−</button><output id="fzv"></output><button type="button" data-fz="1" aria-label="글자 크게">가+</button></div>`+(tmBtn?"":'<p class="fzs"><span>조항 글이 이 크기로 보여요.</span></p>');
 // 글자 크기: 조항 글과 원문·시기별 비교 창 글을 90~150%로. 이 기기에 기억 (메뉴는 닫지 않아 여러 번 눌러 맞출 수 있게)
 const FZ=[0.9,1,1.15,1.3,1.5];
