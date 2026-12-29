@@ -205,7 +205,7 @@ html{scrollbar-gutter:stable} /* 스크롤 막대 자리를 늘 남겨 둔다: �
 /* 내규 안: 위 막대를 붙여 두고, 제목 칸이 지나가면 지금 보는 내규 이름을 띄운다(어디로 왔는지 늘 알게) */
 .crumb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink);opacity:0;transition:opacity .2s}
 .crumb.on{opacity:1}
-/* 「앞 조항」: 글 속 조를 눌러 건너뛴 뒤 읽던 자리로. 늘 그 자리에 두고 돌아갈 곳이 없으면 흐리게. 모양은 옆의 화면·글자 단추와 같게(밝은 화면에서 바탕에 묻히지 않게) (2026-12-29 찬호님) */
+/* 「읽던 곳」: 글 속 조를 눌러 건너뛴 뒤 읽던 자리로. 늘 그 자리에 두고 돌아갈 곳이 없으면 흐리게. 모양은 옆의 화면·글자 단추와 같게(밝은 화면에서 바탕에 묻히지 않게) (2026-12-29 찬호님) */
 .prev{gap:3px;padding-inline:11px}.prev[hidden]{display:none}.prev svg{width:14px;height:14px;margin-left:-4px}.prev:disabled{color:color-mix(in srgb,var(--sub) 40%,var(--surface));pointer-events:none}
 .indoc header{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 .indoc .art>summary{scroll-margin-top:60px}
@@ -312,7 +312,7 @@ mark{background:var(--mark);color:var(--ink);border-radius:4px;padding:0 1px;fon
   body{font-size:14.5px;padding-inline:12px}
   header{background:transparent;padding-block:6px 6px}
   .top1{margin-bottom:4px;gap:8px}
-  .crumb{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:12.5px;line-height:1.3} /* 「앞 조항」이 들어와 좁아진 만큼 제목을 두 줄로: 머리 높이는 그대로 */
+  .crumb{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:12.5px;line-height:1.3} /* 「읽던 곳」이 들어와 좁아진 만큼 제목을 두 줄로: 머리 높이는 그대로 */
   .brand{margin-bottom:12px;gap:8px}.brand h1{font-size:20px}.brand .mark{width:42px;height:42px}.brand small{font-size:12px;margin-top:1px}
   .theme{padding:7px 10px 9px 8px;font-size:0;gap:3px;min-height:40px}.theme .aa{display:inline}.theme svg{width:20px;height:20px;transform:translateY(1px)}
   .prev{font-size:13.5px;padding:8px 10px}.prev svg{width:14px;height:14px;transform:none}
@@ -328,7 +328,7 @@ mark{background:var(--mark);color:var(--ink);border-radius:4px;padding:0 1px;fon
 </style>
 <div class="wrap">
 <header>
-  <div class="top1"><a class="back" id="home" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>ELISN으로 돌아가기</a><a class="back tolist" id="tolist" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>자료 목록</span></a><span class="crumb" id="crumb" aria-hidden="true"></span><button type="button" class="theme prev" id="prev" hidden disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>앞 조항</button><div class="tm"><button type="button" class="theme" id="theme" aria-haspopup="menu" aria-expanded="false" aria-controls="tmenu"></button><div class="tmenu" id="tmenu" role="menu" aria-label="화면 모드와 글자 크기" hidden></div></div></div>
+  <div class="top1"><a class="back" id="home" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>ELISN으로 돌아가기</a><a class="back tolist" id="tolist" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>자료 목록</span></a><span class="crumb" id="crumb" aria-hidden="true"></span><button type="button" class="theme prev" id="prev" hidden disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>읽던 곳</button><div class="tm"><button type="button" class="theme" id="theme" aria-haspopup="menu" aria-expanded="false" aria-controls="tmenu"></button><div class="tmenu" id="tmenu" role="menu" aria-label="화면 모드와 글자 크기" hidden></div></div></div>
   <div id="hd">
   <div class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#e8f3ff"/><g transform="translate(32 32) scale(1.7) translate(-12 -12)" fill="none" stroke="#1b64da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zm14 0-3 7a3 3 0 0 0 6 0z"/></g></svg><div class="bt"><h1>법령·자료</h1><small>승강기 법령·고시·안전기준</small></div></div>
   <div class="q"><button class="qgo" id="qgo" type="button" aria-label="찾기" title="찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input id="q" type="search" maxlength="60" autocomplete="off" enterkeyhint="search" aria-label="법령·자료 찾기" placeholder="조문 글로 찾기 (예: 검사주기)"><button class="qclear" id="qclear" type="button" hidden>지우기</button></div>
@@ -462,6 +462,7 @@ const at=(d,k)=>{const i=/^b\d+$/.test(k)?+k.slice(1):d.b.findIndex(x=>x.no===k)
 const href=(id,k)=>"#"+id+(k?"/"+encodeURIComponent(k):"");
 const crumb=$("#crumb"); let show=null, going=false; // 뒤로 가는 중(popstate 가 오기 전에 또 누르면 두 칸 가는 것 막기)
 const backName=()=>q.trim()?"찾은 결과":"자료 목록";
+const fromRule=(()=>{try{const u=new URL(document.referrer);return history.length>1&&u.origin===location.origin&&u.pathname===new URL("naegyu.html",location.href).pathname}catch(_){return false}})(); // 공단 내규 글 속 링크로 넘어온 것이면 첫 조에서도 그 내규로 돌아갈 수 있다
 const depth=()=>(history.state&&history.state.d)||0;
 // 상태 d: 이 페이지에서 들어온 걸음 수, l: 목록에서부터 걸음 수(내규에서 내규로 건너가도 목록으로 한 번에 돌아가게. 0이면 주소로 바로 연 것), y: 떠날 때 보던 자리
 function go(h,from,t){ const s=history.state||{}; if(!cur)listY=scrollY; else history.replaceState({...s,y:scrollY,t},"",from||location.href); // t: 읽던 조가 화면 위에서 얼마나 내려와 있었나. 위쪽 조가 펼쳐지거나 다른 문서에 다녀오면 y 만으로는 읽던 줄이 어긋난다
@@ -469,7 +470,7 @@ function go(h,from,t){ const s=history.state||{}; if(!cur)listY=scrollY; else hi
 function route(back){ // back: 뒤로·앞으로 온 것(popstate)이면 있음
   let [id,k]=location.hash.slice(1).split("/"); try{k=k&&decodeURIComponent(k)}catch(_){k=""}
   const r=byId[id], s=history.state||{}; going=false;
-  $("#prev").hidden=!r; $("#prev").disabled=!(s.l>1||!s.l&&s.d>0); // 목록에서 처음 연 것(l=1)이나 주소로 바로 연 것(d=0)이면 돌아갈 조가 없다
+  $("#prev").hidden=!r; $("#prev").disabled=!(s.l>1||!s.l&&(s.d>0||fromRule)); // 목록에서 처음 연 것(l=1)이나 주소로 바로 연 것(d=0)이면 돌아갈 조가 없다
   if(r&&r===cur&&show){show(k,s.y,s.t);return} // 같은 내규 안에서는 펼쳐 둔 것을 그대로 두고 자리만 옮긴다
   show=null; $("#hd").hidden=!!r; document.body.classList.toggle("indoc",!!r); crumb.textContent=r?r.n:""; crumb.classList.remove("on");
   $("#home").hidden=!!r; $("#tolist").hidden=!r; $("#tolist span").textContent=backName(); // 왼쪽 위 돌아가기는 늘 하나: 목록에선 ELISN으로, 내규 안에선 목록으로
