@@ -196,7 +196,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .qd[aria-pressed=true],.qd[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 /* 마우스를 올린 모습: 바탕이 있는 단추·칩·접는 상자는 어디서나 바탕만 한 단계 진하게(테두리·파란 글자는 안 바꿈, 2026-11-28 찬호님 "촌티"). 켜진 단추는 그대로.
    바탕을 정하는 규칙이 곳마다 달라 색 이름의 값만 바꾼다: 새 단추도 이 목록에 이름만 넣으면 된다. 딸린 화면(내규·법령·언제부터·사용법)에도 함께 들어간다 (2026-12-28) */
-@media (hover:hover) and (pointer:fine){:is(.chipbtn,.qd,.theme,.qclear,.mq,.md,.menubtn,.totop,.banner button.tile,.banner .rvb,.reftoc button,.lcopy,.bgfold>summary,.tfold>summary,.sx .rel article .acts .fbico):not([aria-pressed=true],[aria-checked=true],.relbtn[aria-expanded=true],.on,.rx):hover{--fill:var(--fill-h);--surface:var(--surface-h);--chip:var(--chip-h);--relchip:var(--relchip-h);--accent-soft:var(--soft-h);--banner:var(--banner-h);--warn-soft:var(--warn-h);--accent:var(--bn-accent);--muted:var(--muted-h);--chiplink:var(--chiplink-h)}.sx .rel article .acts .fbico:hover{color:var(--muted);text-decoration-color:var(--line)}.rep-go:hover,.upd:hover{background:var(--accent-press)}.vbar button:hover{background:rgba(255,255,255,.22)}}
+@media (hover:hover) and (pointer:fine){:is(.chipbtn,.qd,.theme,.qclear,.mq,.md,.menubtn,.totop,.banner button.tile,.banner .rvb,.reftoc button,.lcopy,.bgfold>summary,.tfold>summary,.sx .rel article .acts .fbico):not([aria-pressed=true],[aria-checked=true],.relbtn[aria-expanded=true],.on,.rx):hover{--fill:var(--fill-h);--surface:var(--surface-h);--chip:var(--chip-h);--relchip:var(--relchip-h);--accent-soft:var(--soft-h);--banner:var(--banner-h);--warn-soft:var(--warn-h);--accent:var(--bn-accent);--muted:var(--muted-h);--chiplink:var(--chiplink-h)}.sx .rel article .acts .fbico:hover{color:var(--muted);text-decoration-color:var(--line)}.rep-go:hover,.upd:hover{background:var(--accent-press)}.vbar button:hover{background:rgba(255,255,255,.22)}.tools>.chipbtn:hover{background:var(--surface)}}
 /* 어두운 화면: 눌리는 상자 경계를 3:1 이상으로 (밝은 화면은 변수가 없어 그대로) */
 .dmsg{margin:10px 2px 0;font-size:14px;font-weight:600;color:var(--accent);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dmsg.bad{color:var(--warn)}
@@ -277,9 +277,9 @@ body:not(.stdmode) .dmsg[hidden]{display:flex!important;visibility:hidden;min-he
   .dmsg{margin-top:6px}
 }
 .chipbtn{font:inherit;font-size:13.5px;font-weight:600;border:0;background:var(--fill);color:var(--sub);border-radius:10px;padding:7.5px 12px 8.5px;cursor:pointer} /* 프리텐다드 한글이 줄 안에서 약간 아래로 앉아, 위 0.5px 줄이고 아래 0.5px 늘려 가운데로 (높이는 그대로, 1px은 너무 올라감) */
-/* 위쪽 도구 버튼(즐겨찾기만·인쇄·결과 공유): 밝은 모드에선 --fill이 페이지 바탕과 같아 박스가 안 보여 흰 바탕으로 */
+/* 위쪽 거르기 버튼(즐겨찾기만·불합격·표준화): 밝은 모드에선 --fill이 페이지 바탕과 같아 박스가 안 보여 흰 바탕으로 */
 .mob #print{display:none} /* 폰에서는 PDF 저장을 거의 안 써서 버튼 줄만 차지한다 (2026-10-06 운영자) */
-#favonly,#failonly,#stdgo,#print,#share,#fbtool,#note [data-act=favclear]{background:var(--chip)}
+#favonly,#failonly,#stdgo,#note [data-act=favclear]{background:var(--chip)}
 /* 단추 그림(공유·인쇄·의견·즐겨찾기 별): 누를 때 한 번만 움직임 (2026-12-11 찬호님 "어케 되나") */
 .ani svg *{transform-box:view-box}
 #share.ani path:nth-child(-n+2){animation:ani-up .55s ease-in-out}
@@ -293,16 +293,14 @@ button#favonly svg{top:3.3px}
 #favonly.ani svg path{transform-origin:12px 12.5px;animation:ani-spin 1s ease-in-out}
 @keyframes ani-spin{18%{transform:rotate(-15deg) scale(.85)}55%{transform:rotate(360deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.ani svg,.ani svg *{animation:none!important}}
-/* 결과 공유·의견: 글 앞에 작은 그림 */
-#print,#share,#fbtool{display:inline-flex;align-items:center;gap:3px}
-/* 가운데 맞춤만 하면 폰 그림이 글자보다 1px 높아 보여서(실측) 1px 내림.
-   폰 그림 양옆에 빈 칸이 있어 왼쪽 여백이 2.5px 넓어 보여서(실측) 왼쪽으로 당기고, 글자와 사이(gap)도 줄임 */
-#print svg,#share svg,#fbtool svg,#favonly svg{width:16px;height:16px;flex:none;position:relative;top:1px;margin-left:-2.5px} #print svg,#share svg{top:0} #print svg{margin-left:.5px} /* 인쇄 그림은 칸을 거의 꽉 채워 -2.5px 이면 왼쪽 틈이 3px 좁았다(획 끝을 재서 맞춤, 2026-12-28) */
-/* 위쪽 의견 남기기: 모든 폭에서 말풍선만(칩 높이 37.6px, 보이지 않는 ::after로 터치 영역 44px), 글자는 접근성 이름으로만 */
-#fbtool{width:38px;height:37.6px;padding:0;justify-content:center;position:relative}
-#fbtool svg{margin-left:0;top:0}
-#fbtool .fbtxt{display:none}
-#fbtool::after{content:"";position:absolute;inset:-3px}
+#favonly svg{width:16px;height:16px;flex:none;position:relative;top:1px;margin-left:-2.5px}
+/* 인쇄·공유·의견: 아래 「적용」 칸처럼 상자 하나에 가는 줄로 나눈다. 왼쪽 거르기 단추(켜고 끄는 것)와 달라 보이게 하고, 그림은 글자와 같은 색(파랑은 고른 것과 링크에만). 이름은 폰에서도 보인다 (2026-12-30 찬호님) */
+.row2>.tools{flex-wrap:nowrap;gap:0;border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:var(--lift),inset 0 0 0 1px var(--edge)}
+.tools>.chipbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:37.6px;padding:0 11px 0 12px;border-radius:0;background:none;color:var(--ink);position:relative}
+.tools svg{width:17px;height:17px;flex:none} .tools span{position:relative;top:-.5px}
+#share{padding-left:8.5px} #fbtool{padding-left:11px} /* 그림마다 옆 빈 칸이 달라 획 끝을 재서 왼쪽·오른쪽 틈을 맞춤 */
+.tools>.chipbtn+.chipbtn::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:var(--frame)} .mob #share::before{content:none} /* 폰에는 인쇄가 없어 공유가 첫 칸 */
+.tools>.chipbtn:active{transform:none} .tools>.chipbtn:focus-visible{outline-offset:-3px}
 /* 창의 닫기 버튼: 제목이 길어도 줄어들거나 '닫/기'로 꺾이지 않게 */
 #lawclose,#cmpclose,#repclose,#lawback{flex:none;white-space:nowrap}
 #lawdlg .sh-head{display:flow-root} .sh-btns{float:right;display:flex;gap:8px;margin:0 0 6px 12px} .sh-btns .chipbtn{min-height:38px} /* 단추가 둘이라 긴 별표 제목이 좁은 칸에 눌리지 않게, 글이 단추 아래로는 온 폭을 쓴다 */
@@ -567,6 +565,8 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 .qr-box img{image-rendering:pixelated;border-radius:0;max-width:none;max-height:none}
 .qr-say{font-size:14px;line-height:1.65;color:var(--sub);text-align:center;word-break:keep-all}
 .qr-say b{color:var(--ink)}
+.qr-hint{margin:-4px 0 -3.5px;font-size:13.5px;line-height:1.5;color:var(--sub);text-align:center;word-break:keep-all}
+#qrcopy{min-width:118px} #qrcopy.done{background:var(--now-soft);color:var(--now)} #qrcopy svg{width:16px;height:16px;vertical-align:-2.5px;margin-right:5px}
 .qr-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.qr-act .chipbtn{min-height:44px;font-size:15px;font-weight:700;white-space:nowrap}
 /* 시기별 비교 창: 옛 판부터 차례로, 앞 판보다 새로 생긴 말은 초록 밑줄, 빠진 말은 빨간 줄 */
 #cmpdlg{width:min(760px,calc(100vw - 24px));max-height:88vh}
@@ -839,12 +839,10 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   /* 줄 간격은 gap 대신 위 여백으로 준다 */
   .row2{margin-top:4px;row-gap:0}
   .row2>*{margin-top:6px}
-  #share .shtxt{display:none} /* 폰: 결과 공유는 그림만(이름은 aria-label) */
   #failonly,#stdgo{min-width:5.46em} /* Noto 가 온 뒤의 폭: 폰 기본 글꼴이 더 좁아도 글꼴이 바뀔 때 단추가 안 밀리게 (2026-12-25) */
   #favonly{padding-inline:10.75px}#favonly svg{margin-left:0} /* 별만 남는 폰에선 글자 앞 당김(-2.5px)을 빼야 가운데(1.25px 왼쪽으로 치우쳤음). 칸 너비는 그대로 (2026-12-25) */
   .row2 .pcw{display:none} /* 폰: 거르기 단추 글자를 줄여 한 줄에(☆ · 불합격만 · 표준화만 · 공유 · 의견) */
-  #share,#fbtool{width:40px;height:40px;padding:0;justify-content:center}
-  #share svg{margin-left:0;top:0}
+  .tools>.chipbtn{flex-direction:column;gap:1px;width:41px;height:40px;padding:0;font-size:10.5px;line-height:13px;font-weight:700} #share,#fbtool{padding-left:0} .tools span{top:0} /* 폰: 그림 아래 작은 이름 */
   .note{margin-top:6px}
   .resline{margin-top:6px}
   .list{gap:10px;margin-top:10px}
@@ -944,9 +942,9 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <button type="button" class="chipbtn" id="failonly" aria-pressed="false">불합격<span class="pcw"> 항목</span>만<span class="failcnt" id="failcnt" role="status" hidden></span></button>
     <button type="button" class="chipbtn stdgo" id="stdgo" aria-pressed="false" title="표준화 자료만">표준화<span class="pcw"> 자료</span>만<span class="stdcnt" id="stdcnt" role="status" hidden></span></button>
     <div class="tools">
-    <button type="button" class="chipbtn" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4.5A2.5 2.5 0 0 1 2 15.5v-4A2.5 2.5 0 0 1 4.5 9h15a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5H18"/><path d="M6 14h12v7H6z"/></svg>인쇄</button>
-    <button type="button" class="chipbtn" id="share" aria-label="결과 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v7.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V11"/></svg><span class="shtxt">결과 공유</span></button>
-    <button type="button" class="chipbtn" id="fbtool" data-act="feedback" aria-label="의견 남기기" title="의견 남기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg><span class="fbtxt">의견 남기기</span></button>
+    <button type="button" class="chipbtn" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4.5A2.5 2.5 0 0 1 2 15.5v-4A2.5 2.5 0 0 1 4.5 9h15a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5H18"/><path d="M6 14h12v7H6z"/></svg><span>인쇄</span></button>
+    <button type="button" class="chipbtn" id="share" aria-label="결과 공유" title="결과 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v7.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V11"/></svg><span>공유</span></button>
+    <button type="button" class="chipbtn" id="fbtool" data-act="feedback" aria-label="의견 남기기" title="의견 남기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg><span>의견</span></button>
     </div>
   </div>
 </header>
@@ -965,7 +963,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section class="ft-from"><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>해설</dt><dd>엘리베이터 안전기준 해설서(2019)<br>전 승강기안전기술원장 해설집<small>참고용이에요. 공단 공식 입장이 아니에요.</small></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사 결과 판정 지침」<small>별표 2 · 2026. 11. 05. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 검사자가 바로 운행을 멈춰야 한다고 보면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>틀린 곳이나 바라는 점</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.30.1"</script>버전 v2026.12.30.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.30.2"</script>버전 v2026.12.30.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1013,7 +1011,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
   <div class="sheet">
     <div class="sh-head"><div><div class="sh-src">ELISN</div><h2 id="qrttl">이 화면 보내기</h2></div><button type="button" class="chipbtn" id="qrclose" aria-label="닫기">닫기</button></div>
     <div class="qr-body"><div class="qr-box" id="qrbox"></div><div class="qr-say" id="qrsay"></div>
-      <div class="qr-act" id="qract"><button type="button" class="chipbtn" id="qrshare" hidden>다른 앱으로 보내기</button><button type="button" class="chipbtn" id="qrcopy">링크 복사</button></div></div>
+      <div class="qr-act" id="qract"><button type="button" class="chipbtn" id="qrshare" hidden>다른 앱으로 보내기</button><button type="button" class="chipbtn" id="qrcopy">링크 복사</button></div><div class="qr-hint" id="qrhint" role="status"></div></div>
   </div>
 </dialog>
 <dialog id="cmpdlg" aria-labelledby="cmpttl">
@@ -3154,8 +3152,12 @@ const copyLink=async()=>{ const url=location.href; let ok=false;
   catch(e){ // 새 방식이 막힌 환경: 숨은 칸에 넣고 옛 방식으로 복사
     const ta=document.createElement("textarea"); ta.value=url; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;opacity:0;top:0";
     document.body.appendChild(ta); ta.select(); try{ ok=document.execCommand("copy"); }catch(_){} ta.remove(); }
-  toast(ok?"링크를 복사했어요. 붙여 넣어 보내면 같은 화면이 열려요.":"주소창의 주소를 복사해 보내 주세요.",ok?3000:4000);
+  copied(ok); // 화면 아래 알림은 어두워진 창 뒤에 깔려 안 보여서, 누른 단추와 그 아래 글로 알린다 (2026-12-30)
 };
+let copyT; const copied=ok=>{ const b=$("#qrcopy"); clearTimeout(copyT); b.classList.toggle("done",ok===true);
+  b.innerHTML=ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>복사했어요':"링크 복사";
+  $("#qrhint").textContent=ok?"붙여 넣어 보내면 같은 화면이 열려요.":ok===false?"복사하지 못했어요. 주소창의 주소를 보내 주세요.":"링크를 받은 사람도 같은 화면이 열려요.";
+  if(ok) copyT=setTimeout(()=>copied(),3000); }; // 3초 뒤 처음 모습으로(다시 누를 수 있게)
 const phoneShare=()=>navigator.share&&matchMedia("(pointer:coarse)").matches;
 {const play=b=>{b.classList.remove("ani"); void b.offsetWidth; b.classList.add("ani"); b.addEventListener("animationend",()=>b.classList.remove("ani"),{once:true})}; // 끝나면 ani를 떼야 단추를 다시 그릴 때(즐겨찾기만 숫자 등) 또 돌지 않는다 // 단추 그림 한 번 움직임: PC는 마우스 올릴 때, 폰은 누를 때 (2026-12-11 찬호님)
 document.addEventListener("pointerover",e=>{const b=e.pointerType==="mouse"&&e.target.closest("#share,#print,#fbtool"); if(b&&!b.contains(e.relatedTarget)) play(b)}); // 「즐겨찾기만」 별은 마우스를 올릴 때 돌지 않고 누를 때만 한 번(2026-12-20 찬호님: 누르기 전·뒤 두 번 돌아 별로)
@@ -3171,7 +3173,7 @@ const loadQr=()=>qrLib||(qrLib=new Promise((ok,no)=>{ if(window.qrcode) return o
 async function openQr(phone){
   syncUrl(); const url=location.href, box=$("#qrbox"), say=$("#qrsay");
   const q=$("#q").value.trim(), d=$("#d").value.trim();
-  $("#qrshare").hidden=!phone;
+  $("#qrshare").hidden=!phone; copied();
   box.textContent=""; say.textContent="QR 만드는 중…"; $("#qrdlg").showModal();
   try{
     await loadQr();
