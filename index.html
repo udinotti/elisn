@@ -304,7 +304,9 @@ button#favonly svg{top:3.3px}
 #fbtool .fbtxt{display:none}
 #fbtool::after{content:"";position:absolute;inset:-3px}
 /* 창의 닫기 버튼: 제목이 길어도 줄어들거나 '닫/기'로 꺾이지 않게 */
-#lawclose,#cmpclose,#repclose{flex:none;white-space:nowrap}
+#lawclose,#cmpclose,#repclose,#lawback{flex:none;white-space:nowrap}
+#lawdlg .sh-head{display:flow-root} .sh-btns{float:right;display:flex;gap:8px;margin:0 0 6px 12px} .sh-btns .chipbtn{min-height:38px} /* 단추가 둘이라 긴 별표 제목이 좁은 칸에 눌리지 않게, 글이 단추 아래로는 온 폭을 쓴다 */
+#lawback{display:inline-flex;align-items:center;gap:3px} #lawback svg{width:14px;height:14px;margin-left:-4px} #lawback:disabled{color:color-mix(in srgb,var(--sub) 40%,var(--surface));background:color-mix(in srgb,var(--fill) 40%,var(--surface));pointer-events:none} /* 「앞 조항」: 늘 그 자리에 두고, 돌아갈 조항이 없으면 흐리게 (2026-12-29 찬호님). 위 38px: 높이가 37.6px 이면 새로 그린 이 단추만 「닫기」와 1px 어긋나 보인다. 흐림을 opacity 로 하면 또 어긋나 색으로 */
 /* 결과 건수: '즐겨찾기만' 옆에 있으면 즐겨찾기 개수로 읽혀서, 결과 안내 줄 맨 앞으로 옮김 */
 .resline{font-size:13px;color:var(--muted);margin:10px 2px 0;line-height:1.6}
 .resline .note{margin:0}
@@ -947,7 +949,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     <section class="ft-from"><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>해설</dt><dd>엘리베이터 안전기준 해설서(2019)<br>전 승강기안전기술원장 해설집<small>참고용이에요. 공단 공식 입장이 아니에요.</small></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사 결과 판정 지침」<small>별표 2 · 2026. 11. 05. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 검사자가 바로 운행을 멈춰야 한다고 보면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>틀린 곳이나 바라는 점</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.29.1"</script>버전 v2026.12.29.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.29.2"</script>버전 v2026.12.29.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -985,7 +987,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
 </dialog>
 <dialog id="lawdlg" aria-labelledby="lawttl">
   <div class="sheet">
-    <div class="sh-head"><div><div class="sh-src" id="lawsrc"></div><h2 id="lawttl"></h2></div><button type="button" class="chipbtn" id="lawclose" aria-label="닫기">닫기</button></div>
+    <div class="sh-head"><div class="sh-btns"><button type="button" class="chipbtn" id="lawback" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>앞 조항</button><button type="button" class="chipbtn" id="lawclose" aria-label="닫기">닫기</button></div><div><div class="sh-src" id="lawsrc"></div><h2 id="lawttl"></h2></div></div>
     <p class="sh-warn" id="lawwarn" hidden></p>
     <div class="sh-body" id="lawbody"></div>
     <div class="sh-foot"><a class="chipbtn" id="lawfull" target="_blank" rel="noopener">고시 전체 보기</a><span class="sh-note" id="lawnote">국가법령정보센터 고시 원문에서 옮긴 글이에요. 빠진 표·그림이 있으면 고시 전체 보기에서 확인하세요.</span></div>
@@ -1149,7 +1151,7 @@ const CNT_BTN=[
   ["[data-rev]","개정된 조항만 보기"],['[data-act="toapply"]',"적용되는 조항만 보기"],['[data-act="toexcl"]',"적용 안 되는 조항 보기"],['[data-act="excl"]',"일부만 맞는 조항 보기"],['[data-act="more"]',"더 보기"],["[data-kind]","승강기 종류 바꾸기"],["[data-mrl]","MRL 대신 지금 기준에서 찾기"],["[data-now]","옛 말 대신 지금 기준에서 찾기"],["[data-est]","비상정지장치 대신 멈춤 버튼 찾기"],["[data-kgo]","다른 종류에서 찾기"],["[data-wgo]","검색에서 언제부터 의무로"],["[data-yr]","표준화 발표 연도"],
   ["#stdgo","표준화 자료만"],['[data-act="sxrow"]',"표준화 자료 한 건 펼치기"],['[data-act="sxall"]',"표준화 자료 모두 보기"],["#favonly","즐겨찾기만"],['[data-act="favother"]',"다른 쪽 즐겨찾기 보기"],['[data-act="favclear"]',"즐겨찾기 모두 지우기"],["#failonly","불합격 항목만"],['[data-act="filteroff"]',"거르기 풀기"],
   ["#share","결과 공유"],["#qrshare","다른 앱으로 보내기"],["#qrcopy","링크 복사"],["#print","인쇄·PDF"],['[data-act="feedback"]',"의견 남기기"],[".nofb","의견 남기기(찾는 조항 없음)"],["#repopen","의견 쓰러 가기"],["#repcopy","조항 정보 복사"],["#install","앱 설치"],["#upd","업데이트 적용"],
-  ["#lawfull","고시 전체 보기"],["[data-go]","원문 안 바로 가기"],["#cmpdel","빠진 말도 보기"],["#dlgzoom","그림 2배 확대"],["#dlgimg","그림 2배 확대"],["[data-theme]","화면 모드 바꾸기"],["[data-fz]","글자 크기 바꾸기"],["#mq","위에 붙은 검색줄"],["#md","위에 붙은 기준적용일"],["#mtop","맨 위로"],["#totop","맨 위로"],['a[href*="law.go.kr"]',"국가법령정보센터"],
+  ["#lawfull","고시 전체 보기"],["#lawback","앞 조항으로"],["[data-go]","원문 안 바로 가기"],["#cmpdel","빠진 말도 보기"],["#dlgzoom","그림 2배 확대"],["#dlgimg","그림 2배 확대"],["[data-theme]","화면 모드 바꾸기"],["[data-fz]","글자 크기 바꾸기"],["#mq","위에 붙은 검색줄"],["#md","위에 붙은 기준적용일"],["#mtop","맨 위로"],["#totop","맨 위로"],['a[href*="law.go.kr"]',"국가법령정보센터"],
   ["#menubtn","메뉴 열기"],["#smrules","공단 내규"],["#smlaws","법령·자료"],["#smwhen","언제부터 의무"],["#smhelp","사용법"],['a[href^="jaryo"]',"법령·고시에서도 찾기"],
 ];
 // 일부러 안 세는 단추: 닫기·지우기·다시 시도·글자를 치는 칸(친 말은 "검색: "으로 따로 셈)
@@ -2528,20 +2530,28 @@ $("#dlgzoom").addEventListener("click",()=>zoomViewer());
 // 폰 뒤로가기: 창(원문·시기별 비교·그림·QR·의견)이 떠 있으면 앱을 나가지 말고 그 창만 닫는다 (2026-10-02)
 // 창이 열릴 때 기록을 하나 쌓고, 뒤로가기면 맨 위 창을 닫는다. 닫기 버튼·Esc로 닫으면 쌓은 기록을 되돌린다
 let lastOut=null; ["focusin","click"].forEach(t=>document.addEventListener(t,e=>{ const x=e.target.closest?.("button,a,input,[tabindex]"); if(x&&!x.closest("dialog")) lastOut=x; },true)); // 원문 창을 연 단추 (포커스 없이 눌러도 잡힘)
+const lawBackUI=()=>{ $("#lawback").disabled=!lawStk.length; };
+// 「카드 전체 보기」로 넘어가기 직전의 찾기 상태들: 뒤로가기면 그 결과·그 자리로 돌아온다. 창이 쌓은 기록 칸을 닫을 때 걷지 않고 돌아올 칸으로 쓴다(닫힌 뒤 새로 쌓으면 누름이 없어 크롬이 건너뜀) (2026-12-29 찬호님)
+let cardStk=[], cardKeep=false;
+function cardGo(){ const a=lastOut?.closest("article[data-k]"), r=a?.getBoundingClientRect(); cardStk.push({q:$("#q").value,d:$("#d").value,kind,favOnly,failOnly,revSel,exclSel,limit,y:scrollY,k:a?.dataset.k,top:r?.top,h:r?.height}); cardKeep=true; }
+function cardBack(){ const s=cardStk.pop(); $("#q").value=s.q; $("#d").value=s.d; ({favOnly,failOnly,revSel,exclSel,limit}=s); if(kind!==s.kind){ kind=s.kind; setSeg("kind",kind); drawQuick(); } render(); scrollTo(0,s.y);
+  const a=s.k&&[...$("#out").querySelectorAll("article[data-k]")].find(x=>x.dataset.k===s.k); if(!a) return;
+  const r=a.getBoundingClientRect(); scrollBy(0,Math.round(r.top-s.top)); if(Math.abs(r.height-s.h)>1) keepBelowBar(a); } // 눌렀던 카드를 있던 자리에. 펼쳐 둔 본문은 다시 그리면 접히므로, 짧아진 카드가 화면 위로 숨지 않게도 한다
 let dlgPop=false, lawStk=[], lawCur=null; // lawStk: 원문 창 안에서 조항을 옮기기 직전 상태 [다시 열 함수, 스크롤] (lab, 2026-10-26)
 document.querySelectorAll("dialog").forEach(d=>{
   new MutationObserver(()=>{ if(d.open&&!d._h){ d._h=1; history.pushState(d.id==="sidemenu"?{...history.state,menu:1}:history.state,"",location.href); } if(d.id==="lawdlg") document.querySelectorAll("body>:not(dialog):not(script)").forEach(e=>{ e.inert=d.open; }); /* 비모달이라 뒤 화면을 직접 막음 */ }).observe(d,{attributes:true,attributeFilter:["open"]});
   d.addEventListener("close",()=>{ d._vtFrom=null;
     if(d.id==="lawdlg"){ document.querySelectorAll("body>:not(dialog):not(script)").forEach(e=>{ e.inert=false; }); const a=document.activeElement; if((!a||a===document.body||d.contains(a))&&lastOut&&lastOut.isConnected) lastOut.focus({preventScroll:true}); } // 비모달 원문 창은 닫혀도 포커스가 안 돌아와 BODY로 빠짐: 연 단추로 돌려줌 (2026-12-07)
-    if(!d._h) return; d._h=0; const n=d.id==="lawdlg"?lawStk.length:0; lawStk=[]; if(dlgPop) dlgPop=false; else { backSkip++; history.go(-1-n); } }); // 원문 창 안에서 쌓은 기록도 한꺼번에 되돌림
+    if(!d._h) return; d._h=0; const n=d.id==="lawdlg"?lawStk.length:0; lawStk=[]; lawBackUI(); if(dlgPop) dlgPop=false; else { const back=n+(cardKeep?0:1); cardKeep=false; if(back){ backSkip++; history.go(-back); } } }); // 원문 창 안에서 쌓은 기록도 한꺼번에 되돌림
 });
 addEventListener("popstate",()=>{
   if(stdBack){ stdBack=false; syncUrl(); return; } // 코드가 쌓은 표준화 기록 칸을 걷은 것 (화면은 이미 바뀜)
-  if(backSkip){ backSkip--; return; } // 버튼으로 닫으며 되돌린 기록이면 다른 창은 그대로
+  if(backSkip){ backSkip--; syncUrl(); return; } // 버튼으로 닫으며 되돌린 기록이면 다른 창은 그대로
   const top=[...document.querySelectorAll("dialog[open]")].pop(); /* _h 없는 창도 이 뒤로가기의 몫: 열린 창이 있으면 안내 알림은 절대 안 띄움 (2026-10-27) */
-  if(top&&top.id==="lawdlg"&&lawStk.length){ const [re,sc]=lawStk.pop(); Promise.resolve(re()).then(()=>{ $("#lawbody").scrollTop=sc; }); return; } // 원문 창은 앞 조항으로
+  if(top&&top.id==="lawdlg"&&lawStk.length){ const [re,sc]=lawStk.pop(); lawBackUI(); Promise.resolve(re()).then(()=>{ $("#lawbody").scrollTop=sc; }); return; } // 원문 창은 앞 조항으로
   if(top){ dlgPop=!!top._h; closeDlg(top); }
   else if(stdH){ stdH=false; leaveStd(true); } // 표준화 자료 화면에서 뒤로가기 → 검사기준, 들어오기 전 검색어로
+  else if(cardStk.length) cardBack(); // 「카드 전체 보기」로 온 화면에서 뒤로가기 → 찾던 결과로
   else if(guardH){ guardH=false; syncUrl(); /* 맨 아래 기록의 주소가 옛것이라 지금 검색 주소로 되돌림 */ guardAt=Date.now(); toast("한 번 더 누르면 ELISN이 닫혀요",2000); setTimeout(guardOn,2100); } // 첫 화면: 안내만 띄움. 기록은 여기서 다시 쌓지 않음(사용자 누름 없는 pushState 는 크롬이 건너뜀): 2초 안에 또 누르면 그냥 나가고, 다시 쌓기는 2초 뒤·다음 누름(guardOn)
 });
 // 첫 화면 뒤로가기 안내 (lab): 첫 누름 뒤 '지킴' 기록 하나를 깔아 둠. 창 기록이 없을 때만
@@ -2990,13 +3000,14 @@ async function showRef(b){
   }catch(e){ if(my===lawSeq) $("#lawsrc").textContent=navigator.onLine?"원문을 불러오지 못했어요. 다시 눌러 주세요.":"인터넷이 될 때 한 번 열면 다음부터는 인터넷 없이도 열려요."; }
 }
 $("#lawclose").addEventListener("click",()=>closeDlg($("#lawdlg")));
-$("#lawfull").addEventListener("click",e=>{ const g=e.currentTarget.dataset.go; if(!g) return; e.preventDefault(); const ids=(e.currentTarget.dataset.goi||"").split(","); $("#lawdlg").close(); $("#q").value=g; goSearch();
+$("#lawback").addEventListener("click",()=>{ if(lawStk.length) history.back(); }); // 폰 뒤로가기·Esc 와 같은 길
+$("#lawfull").addEventListener("click",e=>{ const g=e.currentTarget.dataset.go; if(!g) return; e.preventDefault(); const ids=(e.currentTarget.dataset.goi||"").split(","); cardGo(); $("#lawdlg").close(); $("#q").value=g; goSearch();
   // 그 번호로 찾은 뒤, 번호가 글에 들어 있기만 한 카드가 아니라 그 번호 카드 자체로 간다(못 찾으면 맨 위). 창을 닫으면 눌렀던 아래 카드 자리로 돌아가 있어서 바로 + 잠깐 뒤 두 번
   const go=()=>{ const t=[...document.querySelectorAll("#out article")].find(a=>!a.parentElement.closest("article")&&ids.some(i=>a.querySelector(':scope [data-i="'+i+'"]'))); if(t){ t.classList.add("gocard"); t.scrollIntoView({block:"start"}); setTimeout(()=>t.classList.remove("gocard"),1800); } else scrollTo(0,0); };
   go(); setTimeout(go,80); }); // 조항 번호 창: 그 번호 카드로 가기
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#lawdlg").open&&!document.querySelector("dialog:modal")){ e.preventDefault(); if(lawStk.length) history.back(); else closeDlg($("#lawdlg")); return; } /* Esc: 앞 조항, 없으면 닫기 */ if(!$("#lawdlg").open) return; const b=$("#lawbody"), h=b.clientHeight*0.9, k={PageDown:h,PageUp:-h,ArrowDown:40,ArrowUp:-40,Home:-b.scrollHeight,End:b.scrollHeight}[e.key];
   if(k===undefined||e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,textarea,select")) return; e.preventDefault(); b.scrollBy({top:k}); /* 바로 옮김: 부드럽게 움직이면 가려진 창에서 멈춰 있기도 함 */ });
-$("#lawbody").addEventListener("click",e=>{ const im=e.target.closest("[data-img]"); if(im){openViewer(im.dataset.img,im.dataset.cap||"");return} const g=e.target.closest(".reftoc button"); if(g) $("#lawbody").querySelectorAll(".ln")[+g.dataset.go].scrollIntoView({block:"start",behavior:"smooth"}); const rb=e.target.closest("button.csl"); if(rb){ if(lawCur&&$("#lawdlg").open){ lawStk.push([lawCur,$("#lawbody").scrollTop]); history.pushState(history.state,"",location.href); } showRef(rb); } }); // 아래 조항으로 옮기기 전 상태를 쌓아 뒤로가기가 앞 조항으로 가게
+$("#lawbody").addEventListener("click",e=>{ const im=e.target.closest("[data-img]"); if(im){openViewer(im.dataset.img,im.dataset.cap||"");return} const g=e.target.closest(".reftoc button"); if(g) $("#lawbody").querySelectorAll(".ln")[+g.dataset.go].scrollIntoView({block:"start",behavior:"smooth"}); const rb=e.target.closest("button.csl"); if(rb){ if(lawCur&&$("#lawdlg").open){ lawStk.push([lawCur,$("#lawbody").scrollTop]); lawBackUI(); history.pushState(history.state,"",location.href); } showRef(rb); } }); // 아래 조항으로 옮기기 전 상태를 쌓아 뒤로가기가 앞 조항으로 가게
 $("#lawdlg").addEventListener("click",e=>{ if(e.target.id==="lawdlg") closeDlg($("#lawdlg")); });
 // 제보 창구: 노션 "ELISN 제보함" 폼 (공개 링크). 비어 있으면 조항 정보만 복사해 카톡 등으로 보내게 한다
 const FORM_URL="https://udinotti.notion.site/e30c46d4f15e41b0a49a84906d9b55ff";
