@@ -134,6 +134,7 @@ header{background:var(--bg);padding-block:16px 14px} /* 모든 폭에서 흘러�
 /* 맨 위 의견 남기기: 화면 모드 버튼 옆에 같은 모양으로 (폰에서는 말풍선만). 안내 글 끝에 붙어 있으면 그 문장에 대한 의견처럼 보여서 옮김 */
 /* 의견 남기기: 위쪽 도구 줄 버튼 + 결과가 없을 때·결과 맨 끝 안내 줄 */
 .endfb{text-align:center;color:var(--muted);font-size:14px;margin:24px 0 8px}
+.endfb.whw{visibility:hidden}
 .endfb a{color:var(--accent);font-weight:700;text-underline-offset:3px}
 .endfb .linkbtn{padding:13px 10px;margin:-9px -8px;font-size:14px;color:var(--accent);font-weight:700;text-decoration-color:currentColor}
 .nofbl{display:inline-block;margin-top:10px;font-size:14px}
@@ -397,14 +398,14 @@ figure{margin:0}figcaption{margin-top:7px;font-size:13px;line-height:1.5;color:v
 <figure class="ph"><div class="im"><img src="images/help/17.webp" width="375" height="62" alt="즐겨찾기만을 켠 단추 줄" loading="lazy"></div><figcaption>별을 켠 화면. 숫자는 지금 보이는 즐겨찾기 수예요</figcaption></figure>
 <p class="tip">이 기기에만 저장돼요. 다른 기기로 보내려면 <a class="jo" href="#s13">보내기와 인쇄</a>를 쓰세요.</p></div></details>
 <details class="art" id="s13"><summary><span class="tt"><b>보내기와 인쇄</b><small>링크·QR로 지금 화면을 그대로 보내요</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="bd"><h3>링크·QR로 보내기</h3>
-<figure class="ph"><div class="im"><img src="images/help/18.webp" width="375" height="559" alt="이 화면 보내기 창과 QR" loading="lazy"></div></figure>
+<figure class="ph"><div class="im"><img src="images/help/18.webp" width="375" height="621" alt="이 화면 보내기 창과 QR" loading="lazy"></div></figure>
 <p>위쪽 <b>공유</b> 단추를 누르세요. 받는 사람에게 종류·찾은 말·날짜가 그대로 열려요.</p>
 <ul>
 <li><b>옆 사람</b>: QR을 폰 카메라로 비추기</li>
 <li><b>카톡·메일</b>: <span class="btn">다른 앱으로 보내기</span> 또는 <span class="btn">링크 복사</span></li>
 </ul>
 <h3>인쇄·PDF</h3>
-<p>PC에서 <span class="btn">인쇄</span>를 누르세요. PDF가 필요하면 인쇄 창의 프린터 칸에서 「PDF로 저장」⁠을 고르면 돼요. 폰에는 인쇄 단추가 없어요.</p>
+<p>PC에서 <span class="btn">인쇄</span>를 누르세요. PDF가 필요하면 인쇄 창의 프린터 칸에서 「PDF로 저장」⁠을 고르면 돼요. 폰에서는 위쪽 <b>공유</b>를 누르고 맨 아래 <b>PDF로 저장</b>을 누르세요. 파일 이름은 찾은 말과 기준적용일로 저절로 채워져요.</p>
 <p class="tip">몇 개만 뽑으려면 별을 눌러 두고 <span class="btn">즐겨찾기만</span>을 켠 뒤 인쇄하세요.</p></div></details>
 <details class="art" id="s14"><summary><span class="tt"><b>신호 없는 곳에서 쓰기</b><small>미리 한 번 열어 두면 돼요</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="bd"><p>와이파이나 데이터가 될 때 ELISN을 <b>몇 분 열어 두세요</b>. 조항·원문·그림이 기기에 저장돼 기계실에서도 찾을 수 있어요. 새 자료는 인터넷이 될 때 저절로 받아져요.</p>
 <p class="tip">폰이 데이터 절약 모드면 그림은 한 번 본 것만 저장돼요. 고시 전체 보기와 의견 남기기는 인터넷이 있어야 해요.</p>
@@ -428,7 +429,7 @@ figure{margin:0}figcaption{margin-top:7px;font-size:13px;line-height:1.5;color:v
 <li><b>읽기</b>: 조를 누르면 그 자리에서 펼쳐져요.</li>
 <li><b>돌아가기</b>: 공단 내규에서 아래로 내려가면 오른쪽 아래에 「ELISN」⁠이 나와요. 누르면 보던 곳으로 돌아가요.</li>
 <li><b>건너가기</b>: 글 속 「제12조」⁠나 「법 제28조」⁠를 누르면 그 조로 가요.</li>
-<li><b>이어 찾기</b>: 조항을 찾은 결과 맨 끝 「법령·고시에서도 찾기」⁠를 누르면 같은 말로 법령을 찾아요. 그 아래 「공단 내규에서도 찾기」⁠는 공단 내규를 찾아요.</li>
+<li><b>이어 찾기</b>: 조항을 찾은 결과 맨 끝 「법령·고시에서도 찾기」⁠를 누르면 같은 말로 법령을 찾아요. 그 아래 「공단 내규에서도 찾기」⁠는 공단 내규를 찾아요. 그 말이 그쪽에 있을 때만 나와요.</li>
 </ul>
 <p><a class="try" href="naegyu.html">공단 내규 열기<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a> <a class="try" href="jaryo.html">법령·자료 열기<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></p></div></details>
 <details class="art" id="s17"><summary><span class="tt"><b>언제부터 의무</b><small>장치마다 적용이 시작된 날을 봐요</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="bd"><p><b>☰</b> 메뉴의 「언제부터 의무」⁠에 장치 이름과 날짜가 한 줄씩 있어요.</p>
@@ -470,7 +471,7 @@ figure{margin:0}figcaption{margin-top:7px;font-size:13px;line-height:1.5;color:v
 <tr><td class="k">불합격 기준</td><td>400여 개</td><td>한국승강기안전공단 「승강기 설치검사 및 안전검사 결과 판정 지침」 별표 2(2026.11.05. 개정)</td></tr>
 <tr><td class="k">표준화 자료</td><td>700여 건</td><td>검사 업무 표준화 자료</td></tr>
 <tr><td class="k">해설</td><td>690여 장</td><td>엘리베이터 안전기준 해설서(2019), 전 승강기안전기술원장 해설집. 참고용이며 공단 공식 입장이 아닙니다</td></tr>
-<tr><td class="k">공단 내규</td><td>138개</td><td>공공기관 경영정보 공개시스템(ALIO)에 공시된 내규와, 비공개 정보에 해당하지 않는다고 본 한국승강기안전공단 지침</td></tr>
+<tr><td class="k">공단 내규</td><td>137개</td><td>공공기관 경영정보 공개시스템(ALIO)에 공시된 내규와, 비공개 정보에 해당하지 않는다고 본 한국승강기안전공단 지침</td></tr>
 <tr><td class="k">법령·고시</td><td>8개</td><td>국가법령정보센터 승강기 안전관리법·시행령·시행규칙, 고시 3개, 안전기준. 「부품 절차서」⁠는 승강기민원24로 이어집니다</td></tr>
 <tr><td class="k">그림</td><td>330여 장</td><td>고시 원문과 표준화 자료의 그림</td></tr>
 </table></div></details>
