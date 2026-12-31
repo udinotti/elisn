@@ -136,6 +136,7 @@ header{background:var(--bg);padding-block:16px 14px} /* 모든 폭에서 흘러�
 /* 맨 위 의견 남기기: 화면 모드 버튼 옆에 같은 모양으로 (폰에서는 말풍선만). 안내 글 끝에 붙어 있으면 그 문장에 대한 의견처럼 보여서 옮김 */
 /* 의견 남기기: 위쪽 도구 줄 버튼 + 결과가 없을 때·결과 맨 끝 안내 줄 */
 .endfb{text-align:center;color:var(--muted);font-size:14px;margin:24px 0 8px}
+.endfb.whw{visibility:hidden}
 .endfb a{color:var(--accent);font-weight:700;text-underline-offset:3px}
 .endfb .linkbtn{padding:13px 10px;margin:-9px -8px;font-size:14px;color:var(--accent);font-weight:700;text-decoration-color:currentColor}
 .nofbl{display:inline-block;margin-top:10px;font-size:14px}
@@ -292,7 +293,7 @@ body:not(.stdmode) .dmsg[hidden]{display:flex!important;visibility:hidden;min-he
 }
 .chipbtn{font:inherit;font-size:13.5px;font-weight:600;border:0;background:var(--fill);color:var(--sub);border-radius:10px;padding:7.5px 12px 8.5px;cursor:pointer} /* 프리텐다드 한글이 줄 안에서 약간 아래로 앉아, 위 0.5px 줄이고 아래 0.5px 늘려 가운데로 (높이는 그대로, 1px은 너무 올라감) */
 /* 위쪽 거르기 버튼(즐겨찾기만·불합격·표준화): 밝은 모드에선 --fill이 페이지 바탕과 같아 박스가 안 보여 흰 바탕으로 */
-.mob #print{display:none} /* 폰에서는 PDF 저장을 거의 안 써서 버튼 줄만 차지한다 (2026-10-06 운영자) */
+.mob #print{display:none} /* 폰에서는 버튼 줄이 좁아 뺐다(2026-10-06 운영자). PDF 저장은 「공유」 창 안에 있다(#qrpdf, 2026-12-31 찬호님) */
 #favonly,#failonly,#stdgo,#note [data-act=favclear]{background:var(--chip)}
 /* 단추 그림(공유·인쇄·의견·즐겨찾기 별): 누를 때 한 번만 움직임 (2026-12-11 찬호님 "어케 되나") */
 .ani svg *{transform-box:view-box}
@@ -378,11 +379,12 @@ button#favonly svg{top:3.3px}
 /* 가까운 조항 (2026-12-30, 랩) */
 .smask{display:flex;gap:6px;align-items:center;margin:14px 0 0}
 .smask .qd{font-size:13.5px;padding:6px 12px 7.5px;box-shadow:none}
-.smans{margin-top:14px;padding:14px 16px 15px;background:var(--accent-soft);border-radius:14px}
-.smlab{font-size:13px;font-weight:700;color:var(--accent)} .smlab span{font-weight:500;color:var(--muted);margin-left:4px}
-.smans p{margin:6px 0 0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.6} .smup{font-size:14px;color:var(--sub)} .smtx{font-size:16px;font-weight:600;color:var(--ink)}
-.smsrc{margin-top:8px;font-size:13px;color:var(--muted)}
-.numtop+.list{margin-top:12px} .near .cardhead{border-top:0;padding-top:0} .near .list{margin-top:0} .near+.cardhead{margin-top:20px} .near+.cardhead+.list{margin-top:0}
+/* 찾은 말과 뜻이 가까운 문장: 옅은 파란 바탕만(노란 낱말 표시, 빨간 불합격 표시와 다르게. 꼭 맞는 답은 아니라 세게 칠하지 않는다) (2026-12-31 찬호님) */
+.text.smt{isolation:isolate;margin-inline:-6px;padding-inline:6px} /* 접힌 글에서도 바탕의 옆이 안 잘리게 */
+.text .ln.sml{position:relative} .text .ln.sml::before{content:"";position:absolute;z-index:-1;inset:0 -6px 0 calc(var(--lv,0)*1.4em - 6px);border-radius:8px;background:var(--accent-soft)}
+.smdots{display:none;color:var(--muted);line-height:1.5}
+@media screen{.text.clip>.smdots{display:block} .text.clip>.smhid{display:none!important}} .text.clip.smend{-webkit-mask-image:none;mask-image:none}
+.numtop+.list{margin-top:12px} .near .cardhead{border-top:0;padding-top:0} .near .cardhead+.list{margin-top:0} .near+.cardhead{margin-top:20px} .near+.cardhead+.list{margin-top:0}
 
 /* 목록 */
 .list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
@@ -591,6 +593,9 @@ article.gocard{scroll-margin-top:84px;box-shadow:0 0 0 2px var(--accent);transit
 .qr-hint{margin:-4px 0 -3.5px;font-size:13.5px;line-height:1.5;color:var(--sub);text-align:center;word-break:keep-all}
 #qrcopy{min-width:118px} #qrcopy.done{background:var(--now-soft);color:var(--now)} #qrcopy svg{width:16px;height:16px;vertical-align:-2.5px;margin-right:5px}
 .qr-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.qr-act .chipbtn{min-height:44px;font-size:15px;font-weight:700;white-space:nowrap}
+/* 폰: 공유 창 맨 아래 「PDF로 저장」 (2026-12-31 찬호님) */
+#qrpdf{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;margin-top:2px;padding-right:14.4px;font-size:15px;font-weight:700} /* 그림 왼쪽 빈 칸만큼 오른쪽을 더 줘 눈에 가운데로 */ #qrpdf[hidden]{display:none} #qrpdf svg{width:18px;height:18px;flex:none}
+@media (max-width:340px){.qr-act .chipbtn{padding-inline:9px;font-size:14px}#qrcopy{min-width:98px}} /* 아주 좁은 폰: 두 단추가 한 줄에 */
 /* 시기별 비교 창: 옛 판부터 차례로, 앞 판보다 새로 생긴 말은 초록 밑줄, 빠진 말은 빨간 줄 */
 #cmpdlg{width:min(760px,calc(100vw - 24px));max-height:88vh}
 .cmp-body{padding:4px 20px 20px;overflow:auto;display:flex;flex-direction:column;gap:12px}
@@ -1015,7 +1020,7 @@ try{ const s=performance.getEntriesByType("navigation")[0]?.type==="reload"&&JSO
     <section class="ft-from"><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>해설</dt><dd>엘리베이터 안전기준 해설서(2019)<br>전 승강기안전기술원장 해설집<small>참고용이에요. 공단 공식 입장이 아니에요.</small></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사 결과 판정 지침」<small>별표 2 · 2026. 11. 05. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 검사자가 바로 운행을 멈춰야 한다고 보면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>틀린 곳이나 바라는 점</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.31.1"</script>버전 v2026.12.31.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2026.12.31.2"</script>버전 v2026.12.31.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1064,7 +1069,8 @@ try{ const s=performance.getEntriesByType("navigation")[0]?.type==="reload"&&JSO
   <div class="sheet">
     <div class="sh-head"><div><div class="sh-src">ELISN</div><h2 id="qrttl">이 화면 보내기</h2></div><button type="button" class="chipbtn" id="qrclose" aria-label="닫기">닫기</button></div>
     <div class="qr-body"><div class="qr-box" id="qrbox"></div><div class="qr-say" id="qrsay"></div>
-      <div class="qr-act" id="qract"><button type="button" class="chipbtn" id="qrshare" hidden>다른 앱으로 보내기</button><button type="button" class="chipbtn" id="qrcopy">링크 복사</button></div><div class="qr-hint" id="qrhint" role="status"></div></div>
+      <div class="qr-act" id="qract"><button type="button" class="chipbtn" id="qrshare" hidden>다른 앱으로 보내기</button><button type="button" class="chipbtn" id="qrcopy">링크 복사</button></div><div class="qr-hint" id="qrhint" role="status"></div>
+      <button type="button" class="chipbtn" id="qrpdf" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 2.5V8h5.5"/><path d="M12 11.5v6"/><path d="M9.3 15l2.7 2.7 2.7-2.7"/></svg>PDF로 저장</button></div>
   </div>
 </dialog>
 <dialog id="cmpdlg" aria-labelledby="cmpttl">
@@ -1086,8 +1092,8 @@ const $=s=>document.querySelector(s);
 // → 되살리지 않고 늘 맨 위에서 시작 (검색어·허가일은 주소에 남아 그대로 복원된다)
 if("scrollRestoration" in history) history.scrollRestoration="manual";
 // 공단 내규 같은 딸린 화면으로 갈 때 보던 자리(y)와 펼친 건수(n)를 기록 칸에 적어 둔다: 오래 읽다 돌아와 브라우저가 이 화면을 이미 치웠어도(크롬은 10분쯤) 보던 자리로 (2026-12-30 찬호님). 한 번 쓰면 지워서, 새로 고침은 그대로 맨 위에서
-document.addEventListener("click",e=>{ if(!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.target.closest('a[href*=".html"]')) history.replaceState({...history.state,y:scrollY,n:limit},""); });
-const 자리=()=>{ const {y,n,...s}=history.state||{}; if(y===undefined) return null; history.replaceState(Object.keys(s).length?s:null,""); return performance.getEntriesByType("navigation")[0]?.type==="back_forward"?{y,n}:null; };
+document.addEventListener("click",e=>{ if(!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.target.closest('a[href*=".html"]')) history.replaceState({...history.state,y:scrollY,n:limit,sm:smSave()},""); });
+const 자리=()=>{ const {y,n,sm,...s}=history.state||{}; if(y===undefined) return null; history.replaceState(Object.keys(s).length?s:null,""); return performance.getEntriesByType("navigation")[0]?.type==="back_forward"?{y,n,sm}:null; };
 addEventListener("pageshow",e=>{ if(e.persisted) 자리(); });
 // 같은 뜻 다른 말: 검색어 하나가 이 중 무엇과도 맞으면 찾은 것으로 본다
 const SYN=[["카지붕","카상부"],["조명","조도","lx","㏓","룩스","작업등","전등","전구"],["비상등","비상조명","예비조명"],
@@ -1221,7 +1227,7 @@ const CNT_BTN=[
   ["#qgo","돋보기로 찾기"],["[data-r]","최근 검색어 고르기"],["[data-topic]","항목으로 찾기"],["[data-rel]","연관 검색어"],["[data-relx]","연관 검색어 빼기"],["[data-d]","기준적용일 빠른 단추"],["[data-pick]","기준적용일 다른 뜻 고르기"],
   ["[data-rev]","개정된 조항만 보기"],['[data-act="toapply"]',"적용되는 조항만 보기"],['[data-act="toexcl"]',"적용 안 되는 조항 보기"],['[data-act="excl"]',"일부만 맞는 조항 보기"],['[data-act="more"]',"더 보기"],["[data-kind]","승강기 종류 바꾸기"],["[data-sm]","이 뜻인가요 고르기"],["[data-noqd]","검색어 날짜로 안 읽기"],["[data-mrl]","MRL 대신 지금 기준에서 찾기"],["[data-now]","옛 말 대신 지금 기준에서 찾기"],["[data-est]","비상정지장치 대신 멈춤 버튼 찾기"],["[data-kgo]","다른 종류에서 찾기"],["[data-wgo]","검색에서 언제부터 의무로"],["[data-yr]","표준화 발표 연도"],
   ["#stdgo","표준화 자료만"],['[data-act="sxrow"]',"표준화 자료 한 건 펼치기"],['[data-act="sxall"]',"표준화 자료 모두 보기"],["#favonly","즐겨찾기만"],['[data-act="favother"]',"다른 쪽 즐겨찾기 보기"],['[data-act="favclear"]',"즐겨찾기 모두 지우기"],["#failonly","불합격 항목만"],['[data-act="filteroff"]',"거르기 풀기"],
-  ["#share","결과 공유"],["#qrshare","다른 앱으로 보내기"],["#qrcopy","링크 복사"],["#print","인쇄·PDF"],['[data-act="feedback"]',"의견 남기기"],[".nofb","의견 남기기(찾는 조항 없음)"],["#repopen","의견 쓰러 가기"],["#repcopy","조항 정보 복사"],["#install","앱 설치"],["#upd","업데이트 적용"],
+  ["#share","결과 공유"],["#qrshare","다른 앱으로 보내기"],["#qrcopy","링크 복사"],["#print","인쇄·PDF"],["#qrpdf","PDF로 저장(폰)"],['[data-act="feedback"]',"의견 남기기"],[".nofb","의견 남기기(찾는 조항 없음)"],["#repopen","의견 쓰러 가기"],["#repcopy","조항 정보 복사"],["#install","앱 설치"],["#upd","업데이트 적용"],
   ["#lawfull","고시 전체 보기"],["#lawback","읽던 곳으로"],["[data-go]","원문 안 바로 가기"],["#cmpdel","빠진 말도 보기"],["#dlgzoom","그림 2배 확대"],["#dlgimg","그림 2배 확대"],["[data-theme]","화면 모드 바꾸기"],["[data-fz]","글자 크기 바꾸기"],["#mq","위에 붙은 검색줄"],["#md","위에 붙은 기준적용일"],["#mtop","맨 위로"],["#totop","맨 위로"],['a[href*="law.go.kr"]',"국가법령정보센터"],
   ["#menubtn","메뉴 열기"],["#smrules","공단 내규"],["#smlaws","법령·자료"],["#smwhen","언제부터 의무"],["#smhelp","사용법"],['a[href^="jaryo"]',"법령·고시에서도 찾기"],['a[href^="naegyu"]',"공단 내규에서도 찾기"],['[data-act="haemore"]',"선배의 풀이 더 보기",1],
 ];
@@ -1728,13 +1734,13 @@ const tabSig=x=>x.tables?JSON.stringify(x.tables):"";
 // 내어쓰기 (2026-11-25 찬호님): 줄 머리 표시(① 가) 1. • …) 뒤 글이 꺾이면 둘째 줄이 표시 뒤 첫 글자 밑에 오게, 표시와 글을 두 칸으로
 const HANG=/^(?:[◆◇❍○ㅇ●▪•◦‣★❶-❿①-⑳※*]|[가-하][.)]|\(\d+\)|\d+\)|\d+\.(?!\d)|[a-z][.)]|[-·])\s+/;
 const markStart=h=>h.replace(/^(<span class="tsec">)?<mark>/,"$1<mark class=\"m0\">"); // 줄이 찾은 말 표시로 시작하면 노란 바탕의 안쪽 틈만큼 왼쪽으로 당긴다(글자의 왼쪽 끝이 다른 줄과 맞게)
-function textHTML(t,rxs,figAt,tabs,rf){
+function textHTML(t,rxs,figAt,tabs,rf,mi=-1){ // mi: 옅은 파란 바탕을 깔 줄
   const L0=t.split("\n"), lv=lineLevels(L0), L=bulletNorm(L0), H=(s,r)=>rf?rf(hl(s,r)):hl(s,r);
-  if(!figAt&&!tabs&&!lv.some(v=>v>0)&&!L.some(l=>HANG.test(l.trimStart()))) return markStart(H(t,rxs));
+  if(mi<0&&!figAt&&!tabs&&!lv.some(v=>v>0)&&!L.some(l=>HANG.test(l.trimStart()))) return markStart(H(t,rxs));
   return L.map((l,i)=>{ const m=tabs&&l.match(TABMARK); if(m&&tabs[m[1]-1]) return tabHTML(tabs[m[1]-1],rxs)+(figAt&&figAt[i]?figAt[i]:"");
     const s=l.trimStart(), bgh=/^비고\s*\d+\.(?!\d)/.test(s), h=!bgh&&s.match(HANG), fig=figAt&&figAt[i]?figAt[i]:"";
-    if(h&&s.length>h[0].length) return `<div class="ln hg" style="--lv:${lv[i]}"><span>${H(h[0].trimEnd(),rxs)}</span><span>${H(s.slice(h[0].length),rxs)}</span></div>`+fig;
-    return `<div class="ln${bgh?" bgh":""}" style="--lv:${lv[i]}">${l.trim()?markStart(H(s,rxs)):"&#8203;"}</div>`+fig; }).join("");
+    if(h&&s.length>h[0].length) return `<div class="ln hg${i===mi?" sml":""}" style="--lv:${lv[i]}"><span>${H(h[0].trimEnd(),rxs)}</span><span>${H(s.slice(h[0].length),rxs)}</span></div>`+fig;
+    return `<div class="ln${bgh?" bgh":""}${i===mi?" sml":""}" style="--lv:${lv[i]}">${l.trim()?markStart(H(s,rxs)):"&#8203;"}</div>`+fig; }).join("");
 }
 // 표 자리 줄을 글 그대로 두고 줄 잇기 (줄 잇기가 표 자리 줄을 윗줄에 붙이지 않게 표 자리마다 끊어서)
 // (lab) 윗줄 문장 도중 조항 번호로 시작하는 줄("…설치되어⏎6.1.5.1 가)2)의 기준을 만족한다면 적합")은 새 항목이 아니라 이어진 글 (2026-11-26 찬호님). 운영과 같아야 하는 [줄잇기] 밖(joinKeep 첫머리)에 둔다
@@ -2022,18 +2028,18 @@ const bgHTML=x=>`<details class="bgfold"><summary>배경</summary>${x.bg?`<div c
 // 표준화 카드 「붙임」: 배경과 같은 모양의 접힌 칸, 붙임 이름마다 그림 (2026-11-17, lab)
 const attHTML=x=>`<details class="bgfold attfold"><summary>붙임</summary>${x.att.map(a=>`<div class="sub-h">${esc(a.name)}</div><div class="imgs">${(a.imgs||[]).map((p,i,A)=>pageFig(`<button type="button" data-img="${esc(p)}" data-cap="${esc("붙임 "+a.name)}" aria-label="그림 크게 보기"><img loading="lazy" src="${esc(p)}" alt="${esc(a.name)}"></button>`,i,A.length)).join("")}</div>`).join("")}</details>`;
 // 제목만 있는 조항(본문 30자 이하)은 바로 아래 번호 조항을 단추로 붙인다: 누르면 기존 조항 링크 창(showCardRef) (2026-11-26 찬호님)
-function subChips(x){ if(x.__i>C.length||!x.__i) return ""; const L=shownLabel(x); if(!L||bodyText(x).length>30||(x.tables||[]).length||[].concat(x.image||[]).length) return "";
+function subChips(x,below){ /* below: 바로 아래 목록에 나온 조항. 단추가 모두 거기 있으면 같은 것이 두 번이라 뺀다 (2026-12-31 찬호님) */ if(x.__i>C.length||!x.__i) return ""; const L=shownLabel(x); if(!L||bodyText(x).length>30||(x.tables||[]).length||[].concat(x.image||[]).length) return "";
   const n=L.split(".").length+1, seen=new Set(), list=[]; for(const z of C){ const zl=shownLabel(z); if(!zl||seen.has(zl)||!zl.startsWith(L+".")||zl.split(".").length!==n||/^MRL/.test(z.title||"")!==/^MRL/.test(x.title||"")||(z.from||"")>(x.to||"9999-12-31")||(z.to||"9999-12-31")<(x.from||"")||blankRow(z)==="drop") continue; seen.add(zl); list.push([zl,z]); }
-  if(!list.length) return ""; list.sort((p,q)=>p[0].localeCompare(q[0],"en",{numeric:true}));
+  if(!list.length||below&&list.every(p=>below.has(p[1]))) return ""; list.sort((p,q)=>p[0].localeCompare(q[0],"en",{numeric:true}));
   return `<div class="subch"><div class="sch">이 아래 조항<b>${list.length}</b></div><div class="scb">${list.map(([zl,z])=>`<button type="button" class="chipbtn refbtn csl subchip" data-ref="c${z.__i}" data-i="${x.__i}" data-n="${esc(zl)}">${esc(numShow(zl))}</button>`).join("")}</div></div>`; }
-function card(x,rxs0,isStd,upNote,why,par){
+function card(x,rxs0,isStd,upNote,why,par,sm,below){ // sm: 뜻이 가까운 문장(smNear 의 line)
   const rxs=ownRx(rxs0,hay(x),isStd?"":secOf(x)); // 노란 표시: 친 말이 그대로 있으면 그 말만, 없으면 왜 나왔는지 보이게 묶음 말을 칠한다
   const r=!isStd&&range(x);
   const rel=isStd?[]:relStd(x), fo=isStd?{items:[]}:failOrInherit(x), fl=fo.items, fn=failCount(fl), fbt=fo.inherited?"불합격 기준 · 지금 기준(참고)":"불합격 "+fn;
   const pt=isStd?pipeTab(x.text):null, imgs=[].concat(x.image||[]), bT=bodyText(pt?{...x,text:pt.text}:x), fp=placeFigs(x,bT,imgs.length);
   const figAt=Object.keys(fp.at).length?Object.fromEntries(Object.entries(fp.at).map(([i,a])=>[i,`<div class="imgs inl">${a.map(n=>figHTML(x,imgs[n],n)).join("")}</div>`])):null;
   const long=(x.text||"").length+tabFlat(x).length>600;
-  const k=keyOf(x,isStd), faved=favs.has(k), nv=isStd?0:(x.__v||[]).length;
+  const mi=smAt(bT,sm), k=keyOf(x,isStd), faved=favs.has(k), nv=isStd?0:(x.__v||[]).length;
   const sn=isStd?"":secOf(x), sec=sn&&!(x.title||"").includes(sn)&&rxs.some(r=>secHit(r,sn))?`<span class="tsec">${hl(sn+" 엘리베이터 –",rxs)}</span> `:""; // 큰 제목 이름으로 찾았으면 왜 나왔는지 제목 앞에 보인다
   return `<article class="${why?"off":""}" data-k="${esc(k)}"${isStd?` data-fb="${esc("표준화 "+(x.from||""))}"`:""}>
     ${why?`<div class="why">적용 안 됨 · ${esc(why)}</div>`:""}
@@ -2043,9 +2049,9 @@ function card(x,rxs0,isStd,upNote,why,par){
     ${isStd&&x.grp?grpLine(x,par):""}
     ${isStd&&x.hist?`<div class="histln"><b>바뀐 이력</b>${esc(x.hist)}</div>`:""}
     ${isStd&&x.note?`<div class="histln"><b>현장 적용</b>${esc(x.note)}</div>`:""}
-    <div class="text${long?" clip fold":""}">${textHTML(bT,rxs,figAt,pt?pt.tables:x.tables,isStd?stdLinker(x):linkers(x))}</div>
+    <div class="text${long?" clip fold":""}${mi<0?"":" smt"}">${textHTML(bT,rxs,figAt,pt?pt.tables:x.tables,isStd?stdLinker(x):linkers(x),mi)}</div>
     ${isStd&&x.ann?`<div class="note ann">※ ${esc(x.ann)}</div>`:""}
-    ${isStd?"":subChips(x)}
+    ${isStd?"":subChips(x,below)}
     ${x.figRef?figRefHTML(x):""}
     ${fp.rest.length?`<div class="imgs">${fp.rest.map(n=>figHTML(x,imgs[n],n)).join("")}</div>`:""}
     ${isStd&&(x.bg||x.disc)?bgHTML(x):""}
@@ -2099,6 +2105,16 @@ function qSplit(){ const q=$("#q").value; qdOn=src==="s"||!q.trim()||q.trim()===
 // 날짜 칸이나 검색어에서 읽은 기간 {from,to}. 「2013.9 이전」처럼 앞뒤 기간이면 qDate 가 준 것
 const dPar=()=>!$("#d").value.trim()&&dVal()&&qdOn?.p||parseLoose(dVal());
 const dVal=()=>{ const v=$("#d").value; return v.trim()||!qdOn||!$("#q").value.includes(qdOn.at)?v:qdOn.raw; };
+// 맨 끝 안내(법령·고시, 공단 내규)는 친 말이 정말 그쪽에 있을 때만 보인다 (2026-12-31 찬호님). 알아보는 일은 lib/where.js 가 따로 돌며 한다(두 화면과 같은 찾기, 서버로 안 보냄)
+// 답을 기다리는 동안은 자리만 비워 두고, 못 받거나(옛 폰, 인터넷 없음, 데이터 절약) 늦으면 예전처럼 둘 다 보인다: 있는데 안 나오는 쪽이 더 나쁘다
+let whW=null, whOff=!window.Worker||!!navigator.connection?.saveData, whQ="", whT=0; const whA=new Map(), WH=[(u,t)=>`법령·고시에서도 찾기: <a href="jaryo.html?q=${u}">「${t}」 →</a>`,(u,t)=>`공단 내규에서도 찾기: <a href="naegyu.html?q=${u}">「${t}」 →</a>`]; // whA: 말 → [법령에 있나, 내규에 있나], 늦어서 그냥 보인 말은 null
+try{ for(const [k,v] of JSON.parse(sessionStorage.getItem("elisn-wh")||"[]")) whA.set(k,v); }catch(_){} // 다녀온 뒤에도 같은 모습으로(자리가 안 밀리게)
+function whRows(q){ whQ=q; const a=whOff?null:whA.get(q); if(a===undefined) whAsk(q); return WH.map((f,i)=>a&&!a[i]?"":`<p class="endfb${a===undefined&&!whOff?" whw":""}" data-wh="${i}">${f(encodeURIComponent(q),esc(q))}</p>`).join(""); }
+const whShow=()=>{ clearTimeout(whT); document.querySelectorAll("#out .whw").forEach(e=>e.classList.remove("whw")); };
+function whAsk(q){ clearTimeout(whT); if(!whW){ try{ whW=new Worker("lib/where.js"); }catch(_){ whOff=true; return; }
+    const no=()=>{ whOff=true; whShow(); }; whW.onerror=no; whW.onmessage=e=>{ const {q,a,fail}=e.data; if(fail) return no(); whA.delete(q); whA.set(q,a); if(whA.size>30) whA.delete(whA.keys().next().value); try{ sessionStorage.setItem("elisn-wh",JSON.stringify([...whA].filter(x=>x[1]))); }catch(_){}
+      if(q===whQ){ document.querySelectorAll("#out [data-wh]").forEach(e=>{ if(!a[e.dataset.wh]&&(e.matches(".whw")||e.getBoundingClientRect().top>innerHeight)) e.remove(); }); whShow(); } }; } // 이미 보이던 줄은 눈앞에서 지우지 않는다
+  whW.postMessage(q); whT=setTimeout(()=>{ if(q===whQ){ if(!whA.has(q)) whA.set(q,null); whShow(); } },3000); }
 // 어떻게 쳐도 알아듣기 (2026-12-30 찬호님, 랩 먼저): 낱말이 다 맞지 않아도 뜻이 가까운 조항을 위에 보인다. 셈은 lib/smart.js 가 따로 돌며 하고(서버로 안 보냄) 여기서는 묻고 그리기만 한다.
 // 못 받거나(옛 폰, 인터넷 없음) 늦으면 예전 찾기 그대로다. 조항이 새로 생기면 붙인 말이 없을 뿐 글로는 찾힌다. 붙인 말은 똑똑찾기/smart.json 의 units 에 더하고 doc[열쇠] 에 번호를 단다
 const SM_N=5, SM_LEX=9; let smW=null, smOk=0, smR=null, smAsk=null, smT=0, smX=[], smPick="", smKeep=1; // smKeep: 낱말이 모두 맞는 첫 조항은 늘 그대로 맨 위에 둔다(잘 되던 찾기가 나빠지지 않게). 초성은 뜻이 여럿이라 가까운 것 하나 다음에 예전 첫째, 둘째
@@ -2114,8 +2130,12 @@ const smMeet=t=>{ const m=/(?:20)?(\d\d)\s*년\s*제?\s*(\d+)\s*차(?:\s*표준�
 const smDate=()=>{ const p=dPar(); return p?p.from+"~"+p.to:""; };
 function smStart(){ if(smW||!window.Worker||!loaded) return; try{ smW=new Worker("lib/smart.js"); }catch(_){ return; }
   smX=[...C.map(x=>[x,false]),...S.map(x=>[x,true])]; const day=v=>isDate(v)?v:"";
-  smW.onerror=()=>{ smOk=0; smDone(null); keepGo(); }; smW.onmessage=e=>{ const m=e.data; if(m.fail) return keepGo(); if(m.ready){ const f=!smOk; smOk=1; if(f) smLate(); return; } smDone(m); };
+  smW.onerror=()=>{ smOk=0; smDone(null); keepGo(); }; smW.onmessage=e=>{ const m=e.data; if(m.fail){ smOk=0; return keepGo(); } if(m.ready){ const f=!smOk; smOk=1; if(f) smLate(); return; } smDone(m); };
   smW.postMessage({docs:smX.map(([x,std])=>({k:keyOf(x,std),h:x.t0||x.title||"",x:x.text||"",b:tabFlat(x)||"",f:std?"":day(x.from),t:std?"":day(x.to),std,m:std?smMeet(x.from)?.k:""}))}); }
+// 딸린 화면으로 떠날 때 지금 보이는 답을 이 탭에 적어 두고, 브라우저가 이 화면을 치운 뒤 돌아오면 다시 묻지 않고 처음부터 그 답까지 그린다: 가까운 조항이 빠진 짧은 화면에서 보던 자리를 잃던 것 (2026-12-31). 그새 자료가 바뀌었으면(조항 열쇠가 다르면) 쓰지 않는다
+const smIds=r=>r.list.map(([i])=>smX[i]&&keyOf(smX[i][0],smX[i][1])).join("\n");
+function smSave(){ try{ if(!smR||smR.k!==smKey(qSplit(),smDate())||!smFit(qSplit())) return false; sessionStorage.setItem("elisn-ans",JSON.stringify({r:smR,p:smPick,ids:smIds(smR)})); return true; }catch(_){ return false; } }
+function smLoad(){ try{ const a=JSON.parse(sessionStorage.getItem("elisn-ans")||"null"); if(!a||a.r.k!==smKey(qSplit(),smDate())) return; smStart(); if(!smW||smIds(a.r)!==a.ids) return; smOk=1; smR=a.r; smPick=a.p; smM.set(smR.k,smR); }catch(_){} }
 const smLate=()=>{ if(!$("#q").value.trim()) return keepGo(); if(smBusy()){ smOff.add(smKey(qSplit(),smDate())); keepGo(); } else if(smFit(qSplit())) smGo(()=>render()); else keepGo(); }; /* 먼저 묻고 한 번만 그린다 */ // 준비되기 전에 찾아 둔 화면은 아직 손대지 않았을 때만 새로 그린다(읽던 글이 밀리지 않게)
 // 물어보기: 답이 오거나(보통 0.1초 안) 0.35초가 지나면 f
 function smGo(f,wait){ const q=qSplit(); if(!smFit(q)) return f(); const d=smDate(), k=smKey(q,d); if(smR&&smR.k===k) return f(); if(smM.has(k)){ smR=smM.get(k); smPick=""; return f(); } smTch=false; const [a,b]=d.split("~"); clearTimeout(smT);
@@ -2129,11 +2149,16 @@ function smOld(L,res){ const w=smR?.ow; if(!w||!L.length||L[0].v==null||!res.len
   const g=o=>{ const i=r.get(stdDk(o.x)); return o.v+(i==null?0:w[0]/(1+i)+(i?i<3?w[2]:0:w[1])+w[3]); }, a=L.map(o=>({...o,v:g(o)})).sort((x,y)=>y.v-x.v), t=a[0].v; for(const o of a) o.p=Math.exp((o.v-t)*smR.sharp); return a; }
 const smName=o=>{ const a=(o.x.t0||o.x.title||"").replace(/\s+/g," ").trim().split(" – ").map(t=>t.length<13?t.replace(/…$/,""):t), b=a.filter((t,i)=>!i||!/…$/.test(t)); return (b.length>2?b.slice(1):b).join(" – "); }, /* 제목 끝에 붙은 글 첫머리(…)는 뺀다 */ smFlat=t=>t.replace(/[\s·,]/g,"");
 const smId=o=>smFlat(o.sn||smName(o));
-// 뜻이 갈리는 말: 가장 가까운 것과 점수가 비슷한데 제목이 다른 것이 있으면 고르게 한다
-function smSense(L){ const g=new Map(); for(const o of L) if((o.sn||o.p>=.85)&&smName(o)){ const k=smId(o); if(!g.has(k)) g.set(k,o); } const a=[...g.values()]; return a.length>1&&(a[1].sn||a[1].p>=.9)?a.slice(0,4):[]; }
-function smHead(L,all){ const c=smSense(all), o=L.slice(0,3).find(o=>o.line&&o.line.c>=.3)||L[0], l=o.line, t=x=>x.length>220?x.slice(0,220)+"…":x, w=o.std?"표준화 자료":shownLabel(o.x)||"번호 없음", pr=range(o.x);
-  return (c.length?`<div class="smask noprint" role="group" aria-label="이 뜻인가요?"><span class="qlabel">이 뜻인가요?</span><div class="qs">${c.map(o=>{ const n=o.sn||smName(o), k=smFlat(n); return `<button type="button" class="qd" data-sm="${esc(k)}" aria-pressed="${smPick===k}">${esc(n.length>26?n.slice(0,26)+"…":n)}</button>`; }).join("")}</div></div>`:"")+
-    (l&&l.c>=.3?`<div class="smans"><div class="smlab">혹시 이 내용인가요? <span>원문 그대로</span></div>${l.p?`<p class="smup">${esc(t(l.p))}</p>`:""}<p class="smtx">${esc(t(l.l))}</p><div class="smsrc">${esc(dotAll(w))} ${esc(smName(o))}${o.std?"":` · ${pr.f?dot(pr.f):"처음"}~${pr.t?dot(pr.t):"현재"}`}</div></div>`:""); }
+// 뜻이 정말 갈리는 말(초성, SCS)만 고르게 한다. 가까운 조항의 제목을 늘어놓던 것은 바로 아래 카드와 같아서 뺐다 (2026-12-31 찬호님)
+function smSense(L){ const g=new Map(); for(const o of L) if(o.sn){ const k=smId(o); if(!g.has(k)) g.set(k,o); } return g.size>1?[...g.values()].slice(0,4):[]; }
+function smHead(all){ const c=smSense(all);
+  return c.length?`<div class="smask noprint" role="group" aria-label="이 뜻인가요?"><span class="qlabel">이 뜻인가요?</span><div class="qs">${c.map(o=>{ const n=o.sn||smName(o), k=smFlat(n); return `<button type="button" class="qd" data-sm="${esc(k)}" aria-pressed="${smPick===k}">${esc(n.length>26?n.slice(0,26)+"…":n)}</button>`; }).join("")}</div></div>`:""; }
+// 카드 글에서 가까운 문장이 몇째 줄인지. 글이 두 줄 이하면 다 칠하는 셈이라 칠하지 않고, 둘째로 가까운 줄이 절반 넘게 따라오면(r) 어느 것인지 뚜렷하지 않아 칠하지 않는다(긴 조항에서 맞는 비율 54~60% → 78~95%)
+function smAt(t,m){ if(!m||m.c<.3||m.r>.5) return -1; const L=t.split("\n").map(smFlat), a=smFlat(m.l); return L.filter(Boolean).length<3?-1:L.findIndex(l=>l.length>5&&l.length>a.length*.6&&a.endsWith(l)); }
+// 접힌 긴 글에서 그 문장이 안 보이면: 앞머리 몇 줄, 「⋯」, 그 문장 차례로 보인다. 펼치면 모두 나온다
+function smFold(){ for(const m of $("#out").querySelectorAll(".text.clip>.sml")){ const t=m.parentElement, top=t.getBoundingClientRect().top, em=parseFloat(getComputedStyle(t).fontSize), at=e=>e.getBoundingClientRect().bottom-top;
+    if(at(m)>em*10.4){ const K=[...t.children], n=K.indexOf(m), h=K.findIndex((e,i)=>i&&at(e)>em*4); if(h>0&&h<n){ for(const e of K.slice(h,n)) e.classList.add("smhid"); m.insertAdjacentHTML("beforebegin",'<div class="smdots" aria-hidden="true">⋯</div>'); } }
+    if(t.scrollHeight<=t.clientHeight+1) t.classList.add("smend"); } }
 function render(q1){ clearTimeout(restT); clearTimeout(keepWait); keepWait=0; quick=q1===true; const mk=smM.get(smKey(qSplit(),smDate())); if(mk&&smR!==mk){ smR=mk; smPick=""; } render0(); if(loaded&&(kind==="elev"||K)){ $("#out").inert=false; clearTimeout(keepT); keepT=setTimeout(keepTop,250); } if(smFit(qSplit())&&!smAsk&&smR?.k!==smKey(qSplit(),smDate())){ const q=quick; smGo(()=>render(q)); } reFail($("#out").querySelectorAll("article[data-k]")); for(const a of $("#out").querySelectorAll("article.fgitem")){ const i=fgOpen.get(a.dataset.fk); if(i!=null) a.querySelector(`.fgb[data-i="${i}"]`)?.click(); } }
 function render0(){ closeTip(); zeroQ=""; cntDate();
   save(); syncUrl(); syncClear();
@@ -2262,9 +2287,11 @@ function render0(){ closeTip(); zeroQ=""; cntDate();
   if(lv){ note.length=0; if(fgM<fgN-fgNo) note.push(`${useDate?"이 날짜":"지금"} 조항과 이어진 것은 ${fgM}개예요.`); note.push(`공단 ${dot(FAILD.revised)}. 개정 기준이에요.${failNew()}${FAILD.note?" 경과조치 항목은 경과조치 규정에 따라요.":""}`); } // 건수는 단추와 목록 위에 이미 있어 여기선 뺀다 (2026-12-25)
   // 탭 제목 = PDF 파일 이름(브라우저가 문서 제목을 파일 이름으로 씀): 검색어·허가일을 늘 제목에 둔다
   // 인쇄 직전에 바꿨다 되돌리면 폰 크롬은 옛 제목으로 저장하고, PC "Microsoft Print to PDF"는 저장 창이 안 떴다 → 미리 정해 두고 그대로 둔다
-  // 날짜는 점 없이 "2013년 9월 15일"로 (파일 이름에 점이 여럿 들어가지 않게)
-  const tParts=[kind!=="elev"&&KIND[kind],isStd&&"표준화 자료",q.trim(),useDate?"기준적용일 "+kor(d):!isStd&&raw.trim()&&"기준적용일 "+raw.trim(),isStd&&stdYear&&"발표 "+(stdYear==="기타"?"연도 없음":stdYear+"년"),favOnly&&"즐겨찾기",fOn&&"불합격"].filter(Boolean);
-  document.title=tParts.length?(BASE_TITLE.startsWith("[LAB] ")?"[LAB] ":"")+"ELISN "+tParts.join(" ").replace(/[\\/:*?"<>|]+/g," ").slice(0,90):BASE_TITLE;
+  // 모양: ELISN 과속조절기 (기준적용일 2023-01-01). 저장한 날로 잘못 읽지 않게 「기준적용일」을 붙이고, 날짜에 점을 안 쓴다(파일 끝 이름과 헷갈리는 프로그램이 있음) (2026-12-31 찬호님)
+  // 파일 이름에 못 쓰는 글자는 빈칸으로, 긴 검색어는 40자까지. 랩도 파일 이름이 같게 찾는 동안은 [LAB]을 뗀다
+  const tq=[...q.replace(/[\u0000-\u001f\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim()], what=[isStd&&"표준화 자료",tq.length>40?tq.slice(0,40).join("").trim()+"…":tq.join(""),favOnly&&"즐겨찾기",fOn&&"불합격 항목",!lv&&!isStd&&(exclSel?"적용 안 되는 조항":revSel&&"개정 조항")].filter(Boolean),
+    when=isStd?stdYear&&"발표 "+(stdYear==="기타"?"연도 없음":stdYear+"년"):useDate?"기준적용일 "+d:"모든 시기";
+  document.title=what.length||useDate||kind!=="elev"||when&&isStd?["ELISN",(kind!=="elev"||!what.length)&&KIND[kind],...what,when&&`(${when})`].filter(Boolean).join(" "):BASE_TITLE;
   // 돋보기로 예시를 넣었으면 무엇으로 찾았는지 알려 준다. 사람이 고쳐 치면 안내는 사라진다
   const exNote=exQ&&q0===exQ?`예시로 찾았어요: <b>${esc(exQ)}</b><button class="chipbtn" type="button" data-act="exclear">지우기</button> `:"";
   // 즐겨찾기만 볼 때: 별표한 조항을 한 번에 지우는 버튼 (2026-10-01 운영자)
@@ -2299,7 +2326,7 @@ function render0(){ closeTip(); zeroQ=""; cntDate();
     (excl.length||favNone?"":`<span class="sub">이 검색어의 조항은 이 날짜에 모두 적용돼요.</span>`)+
     `<span class="sub legend"><span class="li"><span class="pill hit">✓ 기간</span>적용</span><span class="li noprint"><span class="pill old">기간</span>적용 안 됨</span>${revSet.size?`<span class="li"><span class="pill rev">개정</span>기준적용일 전 개정·신설</span>`:""}</span>`; // 색 설명: 한 쌍씩 안 끊기게, 개정 표시가 없으면 뺀다
   { const rv=$("#dateBanner .rvs"); if(rv){ rv.scrollLeft=rvsX; const on=rv.querySelector(".on"); if(on){ const L=on.getBoundingClientRect().left-rv.getBoundingClientRect().left+rv.scrollLeft, R=L+on.offsetWidth; if(L<rv.scrollLeft) rv.scrollLeft=L; else if(R>rv.scrollLeft+rv.clientWidth) rv.scrollLeft=R-rv.clientWidth; } slider(rv); } } // 고른 칩이 화면 밖이면 보이는 데까지만 밀어 줌
-  $("#status").innerHTML=near.length&&!res.length?`가까운 조항 <b>${near.length}</b>건`:(!q.trim()&&!favOnly&&!fOn?"전체 ":"결과 ")+`<b>${(lv?fgN:res.length).toLocaleString()}</b>건`;
+  $("#status").innerHTML=near.length&&!res.length?`낱말이 모두 맞는 조항은 없어요. 가까운 조항 <b>${near.length}</b>건`:(!q.trim()&&!favOnly&&!fOn?"전체 ":"결과 ")+`<b>${(lv?fgN:res.length).toLocaleString()}</b>건`;
   const fold=!home&&!q.trim()&&!favOnly&&hasTopics(isStd); // 거름이 걸렸는데 항목으로 찾기 패널이 함께 나오는 화면 → 패널은 접고 카드 위에 건수 줄
   $("#status").hidden=useDate&&!noTile||home||fold; // 첫 화면(거름 없음)에서는 "전체 N건"이 알려 주는 게 없어 숨긴다 // 허가일을 넣으면 위 파란 칸에 '적용 N건'이 나오니 같은 숫자를 두 번 보이지 않게 숨긴다 (인쇄 건수 확인용으로 글은 채워 둠)
   const rel=relTerms(res,q,rxs), rq=$("#relq");
@@ -2317,7 +2344,7 @@ function render0(){ closeTip(); zeroQ=""; cntDate();
     `${part.slice(0,40).map(o=>card(o.x,rxs,isStd)).join("")}</div></div>`:"";
   const tail=partBlock;
   const sxH=!isStd&&!lv&&!favOnly&&!fOn&&q.trim()?stdHits(q):[]; $("#stdcnt").hidden=!sxH.length; $("#stdcnt").textContent=sxH.length?` · ${sxH.length}`:""; // 검사기준 검색: 맞는 표준화 자료(기준적용일과 상관없이)를 함께 보인다
-  const qq=q.trim().slice(0,60), toLaw=qq&&!isStd?`<p class="endfb">법령·고시에서도 찾기: <a href="jaryo.html?q=${encodeURIComponent(qq)}">「${esc(qq)}」 →</a></p><p class="endfb">공단 내규에서도 찾기: <a href="naegyu.html?q=${encodeURIComponent(qq)}">「${esc(qq)}」 →</a></p>`:""; // 법령·자료, 공단 내규 화면으로 같은 말 넘기기(내규는 2026-12-30 찬호님: 첫 화면 결과에는 안 섞고 맨 끝에 한 줄만)
+  const qq=q.trim().slice(0,60), toLaw=qq&&!isStd?whRows(qq):""; // 법령·자료, 공단 내규 화면으로 같은 말 넘기기(내규는 2026-12-30 찬호님: 첫 화면 결과에는 안 섞고 맨 끝에 한 줄만)
   const endFb=toLaw+`<p class="endfb">찾는 조항이 없나요? <button type="button" class="linkbtn nofb">의견 남기기</button></p>`; // 결과를 다 본 뒤 맨 끝에 한 줄
   // 즐겨찾기 중 맞는 게 없을 때: 걸린 조건(허가일·검색어)만 짚고, 그 조건을 바로 푸는 버튼을 둔다 (2026-10-03 운영자)
   const offB=`<button class="chipbtn" type="button" data-act="filteroff">거르기 끄기</button>`;
@@ -2339,16 +2366,16 @@ function render0(){ closeTip(); zeroQ=""; cntDate();
   const goEx=useDate&&excl.length?`<button class="chipbtn goex" type="button" data-act="toexcl">적용 안 됨 ${excl.length}건 보기</button>`:""; // 0건인데 그 날짜에 적용 안 되는 조항은 있으면 바로 가는 단추 (2026-12-30 찬호님)
   // 뜻이 가까운 것 먼저, 그다음 낱말이 모두 맞는 나머지 (2026-12-30)
   if(near.length){ const rest=res.filter(o=>!nearK.has(dk(o.x))), view=rest.slice(0,Math.max(0,limit-near.length)), cut=quick?FIRST-near.length:limit, sxN=res.length?[]:sxH.filter(o=>!nearK.has(dk(o.x)));
-    const top=smTop?near.slice(0,1):[], nx=near.slice(top.length), hd=smHead(near,nearAll);
-    out.innerHTML=kg+(top.length?(hd?`<div class="smtop">${hd}</div>`:"")+`<div class="list">${card(top[0].x,rxs)}</div>`:"")+(nx.length?`<div class="near">${top.length?"":hd}<div class="cardhead">${res.length?"":"낱말이 모두 맞는 조항은 없어요. "}${top.length?"뜻이 가까운 조항":"가장 가까운"} ${nx.length}건</div><div class="list">${nx.map(o=>card(o.x,rxs,o.std)).join("")}</div></div>`:"")+(goEx&&!res.length?`<p class="empty-msg goexp noprint">${goEx}</p>`:"")+
-      (rest.length?`<div class="cardhead">낱말이 모두 맞는 나머지 ${rest.length.toLocaleString()}건</div><div class="list">${view.slice(0,cut).map(o=>card(o.x,rxs)).join("")}</div>`+(rest.length>view.length?`<button class="chipbtn more" type="button" data-act="more">${(rest.length-view.length).toLocaleString()}건 더 보기</button>`:""):"")+(sxN.length?stdSection(sxN,rxs,"c",useDate):"")+tail+endFb; out.querySelectorAll(".smask .qs").forEach(slider);
+    const top=smTop?near.slice(0,1):[], nx=near.slice(top.length), hd=smHead(nearAll);
+    out.innerHTML=kg+(top.length?(hd?`<div class="smtop">${hd}</div>`:"")+`<div class="list">${card(top[0].x,rxs,false,false,"",null,top[0].line)}</div>`:"")+(nx.length?`<div class="near">${top.length?"":hd}${res.length||$("#status").hidden?`<div class="cardhead">${res.length?"":"낱말이 모두 맞는 조항은 없어요. "}${top.length?"뜻이 가까운 조항":"가장 가까운"} ${nx.length}건</div>`:""/* 같은 말이 바로 위 #status 에 있다 */}<div class="list">${nx.map(o=>card(o.x,rxs,o.std,false,"",null,o.line)).join("")}</div></div>`:"")+(goEx&&!res.length?`<p class="empty-msg goexp noprint">${goEx}</p>`:"")+
+      (rest.length?`<div class="cardhead">낱말이 모두 맞는 나머지 ${rest.length.toLocaleString()}건</div><div class="list">${view.slice(0,cut).map(o=>card(o.x,rxs)).join("")}</div>`+(rest.length>view.length?`<button class="chipbtn more" type="button" data-act="more">${(rest.length-view.length).toLocaleString()}건 더 보기</button>`:""):"")+(sxN.length?stdSection(sxN,rxs,"c",useDate):"")+tail+endFb; smFold(); out.querySelectorAll(".smask .qs").forEach(slider);
     if(view.length>cut) restCards([...out.querySelectorAll(":scope>.list")].pop(),view.slice(cut),o=>card(o.x,rxs)); return; }
   if(!res.length&&sxH.length){ $("#status").innerHTML="조항 <b>0</b>건"; out.innerHTML=kg+(goEx?`<p class="empty-msg goexp noprint">이 기준적용일에 모든 낱말이 맞는 조항은 없어요.<br>${goEx}</p>`:"")+stdSection(sxH,rxs,"c",useDate)+tail+toLaw+`<p class="empty-msg"><span class="printonly">${useDate?"이 기준적용일에 ":""}모든 낱말이 맞는 조항이 없어요.</span><span class="nofbl">찾는 조항이 없나요? <button type="button" class="linkbtn nofb">의견 남기기</button></span></p>`; return; }
   if(!res.length){out.innerHTML=kg+`<p class="empty-msg">${useDate&&!q.trim()?"이 기준적용일에 적용되는 조항이 없어요. 날짜나 종류를 바꿔 보세요.":useDate?"이 기준적용일에 모든 낱말이 맞는 조항은 없어요.":"모든 낱말이 맞는 조항이 없어요. 낱말을 줄이거나 다른 말로 찾아보세요 (예: \"상부\" 대신 \"지붕\")."}<br>${goEx&&goEx+"<br>"}<span class="nofbl">찾는 조항이 없나요? <button type="button" class="linkbtn nofb">의견 남기기</button></span></p>`+tail+toLaw;return}
   const topics=!q.trim()&&!favOnly&&hasTopics(isStd)?(fold?`<details class="tfold"${tfoldOpen?" open":""}><summary>항목으로 찾기</summary>${topicPanel(isStd)}</details>`:topicPanel(isStd)):""; // 항목으로 찾기: 종류마다 따로 만든 말로 (다른 종류의 표준화 자료는 분류가 엘리베이터 것이라 뺀다)
   if(home){ out.innerHTML=topics+`<p class="empty-msg firstmsg">검색하거나 위 주제를 눌러 조항을 찾아보세요.</p>`+endFb; return; } // 첫 화면: 조항 카드 대신 안내 한 줄 (2026-11-13)
-  const draw=o=>exclSel?card(o.x,rxs,false,false,whyNot(o.x,d)):card(o.x,rxs,isStd), nums=exclSel?[]:res.filter(o=>o.num), view=(nums.length?res.filter(o=>!o.num):res).slice(0,limit), cut=quick?FIRST:limit;
-  out.innerHTML=kg+topics+(fold?`<div class="cardhead">${isStd?"자료":"조항"} ${res.length.toLocaleString()}건</div>`:"")+(nums.length?`<div class="numtop"><div class="list">${nums.map(draw).join("")}</div></div>`:"")+(nums.length&&!view.length?"":`<div class="list">${view.slice(0,cut).map(draw).join("")}</div>`)+
+  const draw=o=>exclSel?card(o.x,rxs,false,false,whyNot(o.x,d)):card(o.x,rxs,isStd), nums=exclSel?[]:res.filter(o=>o.num), view=(nums.length?res.filter(o=>!o.num):res).slice(0,limit), cut=quick?FIRST:limit, below=new Set(view.map(o=>o.x));
+  out.innerHTML=kg+topics+(fold?`<div class="cardhead">${isStd?"자료":"조항"} ${res.length.toLocaleString()}건</div>`:"")+(nums.length?`<div class="numtop"><div class="list">${nums.map(o=>card(o.x,rxs,isStd,false,"",null,null,below)).join("")}</div></div>`:"")+(nums.length&&!view.length?"":`<div class="list">${view.slice(0,cut).map(draw).join("")}</div>`)+
     (res.length-nums.length>limit?`<button class="chipbtn more" type="button" data-act="more">${(res.length-nums.length-limit).toLocaleString()}건 더 보기</button>`:"")+tail+endFb;
   if(view.length>cut) restCards(out.querySelector(":scope>.list"),view.slice(cut),draw);
 }
@@ -2797,7 +2824,7 @@ const printHead=()=>{ unHead(); document.querySelectorAll("#out .list>article").
   document.querySelectorAll("#out .text>.ln").forEach(l=>{ const n=l.nextElementSibling; if(/^\s*\[\s*(표|그림)/.test(l.textContent)&&(n?n.matches(".kt,.imgs")||n.querySelector("table,img"):l.parentElement.nextElementSibling?.matches(".imgs"))) l.classList.add("cap"); }); };
 const closeFolds=()=>{ unHead(); printOpened.forEach(d=>{ if(d.isConnected) d.open=false; }); printOpened=[]; };
 addEventListener("beforeprint",()=>{ openFolds(); printHead(); });
-// 폰(터치 화면): 인쇄할 사람은 거의 없고 PDF로 저장하려는 경우라, 버튼 이름을 'PDF 저장'으로 하고 처음 한 번 저장 방법을 알려 준다 (하는 일은 인쇄 창 열기로 같음)
+// 폰(터치 화면): 인쇄할 사람은 거의 없고 PDF로 저장하려는 경우라, 「공유」 창 안에 「PDF로 저장」으로 두고 처음 한 번 저장 방법을 알려 준다 (하는 일은 인쇄 창 열기로 같음)
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const MOB=document.documentElement.classList.contains("mob"); // 판단은 맨 위 <head> 스크립트
 // 자체 확인창: 확인이면 true, 취소·Esc·뒤로 가기·바깥 탭이면 false. cancel:null 이면 [확인]만
@@ -2811,11 +2838,18 @@ function ask(msg,{ok="확인",cancel="취소",danger=false}={}){
     d.showModal(); (danger?no:yes).focus();
   });
 }
-$("#print").addEventListener("click",async()=>{
+// 폰: 인쇄(PDF 저장) 창이 정말 떴는지 본다. 앱처럼 연 화면이나 앱 안 브라우저는 부탁을 조용히 버리기도 해서, 눌러도 아무 일이 없는 단추가 되지 않게 3초 안에 안 뜨면 다른 길을 알려 준다 (2026-12-31)
+// 안드로이드는 인쇄 화면이 우리 화면을 가리는 것(blur·hidden)만 믿는다: beforeprint 는 창이 안 떠도 올 수 있다. 아이폰은 창이 화면 위에 겹쳐 떠서 인쇄 신호도 함께 본다
+const printSeen=()=>new Promise(res=>{ const ev=[[window,"blur"],[window,"pagehide"],[document,"visibilitychange"],...(IOS?[[window,"beforeprint"],[window,"afterprint"]]:[])]; let n=0,at=Date.now(),t;
+  const end=ok=>{ clearInterval(t); ev.forEach(([o,e])=>o.removeEventListener(e,on)); res(ok); }, on=e=>{ if(e.type!=="visibilitychange"||document.hidden) end(true); };
+  ev.forEach(([o,e])=>o.addEventListener(e,on)); t=setInterval(()=>{ const gap=Date.now()-at; at+=gap; if(document.hidden||!document.hasFocus()||gap>1500) end(true); else if(++n>=12) end(false); },250); }); // 사이가 크게 벌어졌으면 인쇄 창이 화면을 멈춰 세웠던 것
+const noPrint=async()=>{ restorePrint(); const app=isApp(), [br,brul]=IOS?["사파리","사파리를"]:["크롬","크롬을"];
+  if(await ask((app?"앱처럼 연 화면에서 PDF 저장 창이 안 열렸어요.":"이 브라우저에서 PDF 저장 창이 안 열렸어요.")+`\n링크를 복사해 ${br}에 붙여 넣고 열면, 거기서 ‘공유 → PDF로 저장’을 쓸 수 있어요.`,{ok:"링크 복사",cancel:"닫기"})){ await copyLink(); toast($("#qrcopy").classList.contains("done")?`링크를 복사했어요. ${brul} 열고 주소 칸에 붙여 넣으세요.`:"복사하지 못했어요. ‘공유’에서 링크를 보내 주세요."); } };
+const goPrint=async()=>{
   // 카카오톡·네이버 등 앱 안 브라우저는 인쇄(PDF 저장) 창이 안 뜬다 → 카카오톡은 바깥 브라우저로 바로 열고, 다른 앱은 여는 법을 알려 준다
-  if(inApp){
-    if(/KAKAOTALK/i.test(ua)){ if(await ask("카카오톡 안에서는 PDF로 저장할 수 없어요.\n다른 브라우저(크롬 등)로 지금 화면을 열까요? 열린 뒤 다시 ‘PDF 저장’을 눌러 주세요.")) location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href); }
-    else await ask("앱 안에서 열려 있어 PDF로 저장할 수 없어요.\n화면 오른쪽 위(또는 아래)의 세로 점 3개(⋮)를 누르면 나오는 ‘다른 브라우저로 열기’를 누른 뒤, 거기서 다시 ‘PDF 저장’을 눌러 주세요.",{cancel:null});
+  if(inApp||/; wv\)/.test(ua)){ // wv: 이름을 모르는 안드로이드 앱 안 브라우저
+    if(/KAKAOTALK/i.test(ua)){ if(await ask("카카오톡 안에서는 PDF로 저장할 수 없어요.\n다른 브라우저(크롬 등)로 지금 화면을 열까요? 열린 뒤 다시 ‘공유 → PDF로 저장’을 눌러 주세요.")) location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href); }
+    else await ask("앱 안에서 열려 있어 PDF로 저장할 수 없어요.\n화면 오른쪽 위(또는 아래)의 세로 점 3개(⋮)를 누르면 나오는 ‘다른 브라우저로 열기’를 누른 뒤, 거기서 다시 ‘공유 → PDF로 저장’을 눌러 주세요.",{cancel:null});
     return;
   }
   const n=+($("#status b")||{}).textContent?.replace(/,/g,"")||0;
@@ -2829,6 +2863,7 @@ $("#print").addEventListener("click",async()=>{
   if(MOB&&!seen) msg.push(IOS?"PDF로 저장하는 법: 다음 화면 위쪽의 공유 단추를 누르고 ‘파일에 저장’을 고르세요."
     :"PDF로 저장하는 법: 다음 화면 맨 위 프린터 칸을 ‘PDF로 저장’으로 고르고, PDF 단추(⬇)를 누르세요.");
   if(msg.length&&!await ask(msg.join("\n\n")+(MOB?"\n\n계속할까요?":"\n\n그대로 인쇄할까요?"))) return;
+  if($("#qrdlg").open) $("#qrdlg").close(); // 폰: 「공유」 창에서 눌렀으면 종이를 만들기 전에 닫는다
   if(MOB) try{localStorage.setItem("elisn-pdfhow","1")}catch(_){}
   if(!MOB&&pcTip<3) try{localStorage.setItem("elisn-printtip",String(pcTip+1))}catch(_){}
   // (PC 안내는 위 확인 창으로 옮김 — 화면 알림은 인쇄 창에 가려져 못 읽었음)
@@ -2836,12 +2871,15 @@ $("#print").addEventListener("click",async()=>{
   // → 버튼으로 인쇄할 때는 먼저 전부 그려 두고, 잠깐 뒤 인쇄 창을 연다 (화면 그리기 신호는 창이 가려지면 멈춰서 쓰지 않음)
   printAll=true; if(printLimit===null){printLimit=limit;limit=1e9;render();}
   await Promise.race([preloadHae(),new Promise(r=>setTimeout(r,4000))]); // 해설 글이 올 때까지 잠깐 기다림(오래 걸리면 4초 뒤 그대로)
+  if(MOB){ openFolds(); printHead(); } // 폰은 인쇄 시작 신호가 늦어, 접힌 글 펼치기와 한 줄 머리도 미리 해 둔다(PC 종이와 같게)
   setTimeout(()=>{
+    if(MOB) printSeen().then(ok=>{ cnt("PDF 저장 창: "+(isApp()?"앱처럼 연 화면":"브라우저")+(ok?", 뜸":", 안 뜸")); if(!ok) noPrint(); });
     try{ print(); }catch(_){ restorePrint(); } // 인쇄 창이 안 열려도(막힌 앱 등) 40건 화면으로 돌아오게
     // 인쇄가 끝났다는 신호(afterprint)가 없는 기기: 다음에 화면을 누르면 40건 화면으로 돌아온다
     setTimeout(()=>addEventListener("pointerdown",restorePrint,{once:true}),500);
   },MOB?120:300);
-});
+};
+$("#print").addEventListener("click",goPrint); $("#qrpdf").addEventListener("click",goPrint);
 // 최근 검색어: 빈 검색창을 누르면 뜨고, 고르면 바로 찾는다
 const rIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
 // 치는 말 추천 낱말: 카드 제목을 낱말로 쪼개 세어 두고(처음 한 번), 친 글자가 들어 있는 낱말을 보여 준다
@@ -3364,12 +3402,13 @@ async function openQr(phone){
   syncUrl(); const url=location.href, box=$("#qrbox"), say=$("#qrsay");
   const q=$("#q").value.trim(), d=$("#d").value.trim();
   $("#qrshare").hidden=!phone; copied();
+  $("#qrpdf").hidden=!MOB||$("#status b")?.textContent==="0"&&!document.querySelector("#out article"); $("#qrttl").textContent=MOB?"이 화면 보내기·저장":"이 화면 보내기"; // PC는 바로 옆에 「인쇄」가 있다
   box.textContent=""; say.textContent="QR 만드는 중…"; $("#qrdlg").showModal();
   try{
     await loadQr();
     const qr=qrcode(0,"M"); qr.addData(url); qr.make();
     // 칸 크기는 정수로: 주소가 길어 칸 수가 늘어도 그림이 260px 안팎이 되게(늘리거나 줄이면 칸이 번져 잘 안 읽힌다)
-    const cell=Math.max(3,Math.floor(260/(qr.getModuleCount()+4)));
+    const cell=Math.max(3,Math.floor((MOB&&innerHeight<720?200:260)/(qr.getModuleCount()+4))); // 키 작은 폰은 조금 작게: 맨 아래 「PDF로 저장」까지 밀지 않고 보이게
     // 둘레 흰 여백(픽셀 단위)은 칸 3개 + 상자 안쪽 여백 10px ≈ 칸 4개: 폰 카메라가 QR 경계를 잘 잡게
     const img=new Image(); img.src=qr.createDataURL(cell,cell*3); img.alt="지금 화면 주소 QR"; box.appendChild(img);
     const now=[kind!=="elev"&&KIND[kind],src==="s"&&"표준화 자료",q&&"‘"+q+"’ 검색",src!=="s"&&d&&"기준적용일 "+d,src==="s"&&stdYear&&"발표 "+stdYear,new URL(url).searchParams.has("f")&&"불합격 항목만"].filter(Boolean).join(" · "); // 종류·표준화·발표 연도도 적음(표준화에선 기준적용일을 안 씀) (2026-11-18 찬호님)
@@ -3422,7 +3461,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
   // 핵심 자료 저장이 끝난(활성) 뒤, 첫 화면이 다 뜬 다음 그림 전부 받기. 데이터 절약 모드면 안 받음
   // 원문 자료(data/refs.json, 1.5MB)도 같은 때 한 번 불러 서비스 워커가 저장하게 한다: 본문은 쓰지 않고 끝까지 받기만 하고 실패해도 조용히 넘김. 서비스 워커(controller)가 바뀔 때마다(새 버전) 한 번씩 → 새 버전 저장소에도 채워짐
   // 2026-12-20 (lab): 원문 자료에 더해 공단 내규·법령·자료 화면과 그 본문(합쳐 약 7MB, 압축해 받으면 더 작음)도 하나씩 미리 받아 둔다 → 메뉴에서 처음 열어도 기다리지 않게. 이미 저장된 것은 서비스 워커가 저장본을 줘서 다시 안 받음
-  const TEXTS=["data/refs.json","help.html","when.html","naegyu.html","data/naegyu.json","jaryo.html","data/jaryo.json","data/jaryo-text.json","data/naegyu-text.json","data/hae.json","lib/smart.js","data/smart.json"];
+  const TEXTS=["data/refs.json","help.html","when.html","naegyu.html","data/naegyu.json","jaryo.html","data/jaryo.json","data/jaryo-text.json","data/naegyu-text.json","data/hae.json","lib/smart.js","data/smart.json","lib/where.js"];
   let refsFor=null;
   const getImgs=()=>navigator.serviceWorker.ready.then(r=>{ if(r.active&&!navigator.connection?.saveData){ r.active.postMessage("images"); const c=navigator.serviceWorker.controller; if(c&&refsFor!==c){ refsFor=c; (async()=>{ for(const u of TEXTS){ try{ await (await fetch(u,{signal:AbortSignal.timeout?.(60000)})).arrayBuffer(); }catch(_){} } })(); } } }).catch(()=>{});
   if(document.readyState==="complete") getImgs(); else { addEventListener("load",getImgs); setTimeout(getImgs,8000); } // 글꼴 서버가 먹통이면 load 가 안 오므로 8초 뒤엔 그냥 받는다(두 번 불러도 한 번만 받음, 2026-12-25)
@@ -3567,7 +3606,7 @@ Promise.all([...["data/criteria.json","data/standardization.json","data/fixes.js
    buildVersions(); tieIdle(); // 날짜를 바로잡은 뒤에 묶어야 순서가 맞다
    if(LB_OK) Object.assign(topicN,f.topicN||{}); // 뒤 보기를 못 쓰는 옛 아이폰은 찾는 식이 조금 달라 직접 센다
    setTimeout(()=>(window.requestIdleCallback||setTimeout)(smStart),1200);
-   loaded=true; const b=자리(); if(b&&b.n>limit) limit=b.n; keepFirst(); if(b) requestAnimationFrame(()=>scrollTo(0,b.y)); if($("#q").value.trim()) (window.requestIdleCallback||setTimeout)(()=>smStart()); /* 주소로 열거나 새로고침해도 직접 쳤을 때와 결과가 같게 */
+   loaded=true; const b=자리(); if(b&&b.n>limit) limit=b.n; if(b?.sm) smLoad(); keepFirst(); if(b) requestAnimationFrame(()=>scrollTo(0,b.y)); if($("#q").value.trim()) (window.requestIdleCallback||setTimeout)(()=>smStart()); /* 주소로 열거나 새로고침해도 직접 쳤을 때와 결과가 같게 */
    // 실무편람의 조항 링크(?q=6.5.2.1&g=1): 같은 번호의 옛 카드가 위에 나와도 지금 카드로 바로 간다 (2026-12-30). g 는 첫 화면이 주소를 고쳐 쓰며 사라진다
    if(goNow&&!b) (kind==="elev"?Promise.resolve():loadKinds()).then(()=>{ const on=cur().filter(x=>!x.to), same=on.filter(x=>shownLabel(x)===goNow), ids=(same.length?same:on.filter(x=>shownLabel(x).startsWith(goNow+"."))).map(x=>x.__i); /* 제목만 있는 조항(6.6.3)은 바로 아래 조항 카드로 */ if(ids.length) setTimeout(()=>goArt(ids),80); }); })
  .catch(()=>{$("#out").innerHTML=""; $("#out").inert=false; $("#status").hidden=false; $("#status").innerHTML='자료를 불러오지 못했어요.<br><button type="button" class="qd retry">다시 시도</button>'; $("#status .retry").addEventListener("click",()=>location.reload());});
