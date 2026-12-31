@@ -81,9 +81,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 [hidden]{display:none!important} /* 배포본 머리글에도 있지만, 원본 파일만 열어도 숨김이 먹게 */
 html,button,summary{-webkit-tap-highlight-color:transparent} /* 폰에서 누를 때 잠깐 뜨는 파란 상자(누름 강조)를 화면 어디서든 없애기 (링크·글자 칸·눌리는 상자 모두) */
 :focus:not(:focus-visible){outline:0} /* 손으로 누른 뒤 남는 테두리도 없애고, 키보드로 옮길 때 테두리는 남긴다 */
-button:active{transform:scale(.97)}
+button:active,.refbtn:active{transform:scale(.97)}
 .qd:active{transform:none} /* 줄 안의 칩(종류·바로 고르기·연관 검색어·항목·연도)은 눌러도 작아지지 않게: 0.97배로 줄었다 돌아오며 글자가 위아래로 들썩였다. 인쇄검사가 막음 (2026-11-27 찬호님) */
-button{transition:transform .12s ease,background-color .15s ease,color .15s ease}
+button,.refbtn{transition:transform .12s ease,background-color .15s ease,color .15s ease}
 
 /* 머리 */
 header{background:var(--bg);padding-block:16px 14px} /* 모든 폭에서 흘러감: 내리면 얇은 검색줄(.minibar)만 위에 붙는다 */
@@ -793,7 +793,7 @@ function doc(r,k,s={}){
     const O=l.filter((t,i)=>S[i]&&!t.matches(".kb")).map(t=>{const c=[...t.querySelectorAll(".c0")];return [t,c.length>1&&c.filter(e=>e.textContent.trim()).length>c.length/2&&Math.max(...c.map(e=>e.offsetWidth))<t.kw*.45]}); O.forEach(([t,k])=>t.classList.toggle("ks",k)) }, // 폰에서 넘치는 표를 상자나 첫 칸 붙이기로. 폭이 바뀔 때만 다시 잰다
     kro=window.ResizeObserver?new ResizeObserver(l=>{l=l.map(x=>x.target);ktFit(l);ktMore(l)}):null, ktSee=b=>{if(kro)b.querySelectorAll(".kt").forEach(t=>{t.addEventListener("scroll",()=>ktMore([t]),{passive:true});kro.observe(t)})}; // 옆으로 더 있는 표 표시. 크기는 그려진 뒤 한꺼번에 잰다(하나씩 재면 「모두 펼치기」가 느려짐)
   ktSee(out);
-  const fill=e=>{if(e.dataset.ok)return;e.dataset.ok=1;const b=d.b[+e.dataset.i];picT=b.t||"";tie=b.k==="b"?null:{no:b.no||"",bare:b.k==="a"};pics=[...(L.pic?.[r.i]?.[b.t]||[])];const F=L.form?.[r.i]?.[b.t];e.insertAdjacentHTML("beforeend",`<div class="bd">${b.nt?`<p class="say nt">${esc(b.nt)}</p>`:""}${F?`<div class="fm">${F.map(g=>fimg(g,b.t)).join("")}</div><details class="ftx"${re?" open":""}><summary>글로 보기</summary>${parts(b.p,re,r)}</details>`:parts(b.p,re,r)}</div>`);ktSee(e.querySelector(":scope>.bd"));pics=[];tie=null};
+  const fill=e=>{if(e.dataset.ok)return;e.dataset.ok=1;const b=d.b[+e.dataset.i];picT=b.t||"";tie=b.k==="b"?null:{no:b.no||"",bare:b.k==="a"};pics=[...(L.pic?.[r.i]?.[b.t]||[])];const F=L.form?.[r.i]?.[b.t];e.insertAdjacentHTML("beforeend",`<div class="bd">${b.nt?`<p class="say nt">${esc(b.nt)}</p>`:""}${F?`<div class="fm">${F.map(g=>fimg(g,b.t)).join("")}</div><details class="ftx"${re?" open":""}><summary>글자로 보기 (골라서 복사)</summary>${parts(b.p,re,r)}</details>`:parts(b.p,re,r)}</div>`);ktSee(e.querySelector(":scope>.bd"));pics=[];tie=null};
   out.querySelectorAll("details.art").forEach(e=>{e.firstElementChild.addEventListener("click",()=>{delete e.dataset.auto;if(e.open){if(e.getBoundingClientRect().top<bar.offsetHeight-1)requestAnimationFrame(()=>e.scrollIntoView({block:"start"}))}else{fill(e);history.replaceState({...history.state,y:undefined},"",href(r.i,key(d,+e.dataset.i)))}})});
   $("#all").addEventListener("click",ev=>{const o=ev.target.dataset.o!=="1";ev.target.dataset.o=o?1:0;ev.target.textContent=o?"모두 접기":"모두 펼치기";out.querySelectorAll("details.art:not([hidden])").forEach(e=>{if(o)fill(e);delete e.dataset.auto;e.open=o})});
   const f=$("#f"), tts=new Map(); let ft;
