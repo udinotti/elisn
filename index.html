@@ -47,6 +47,7 @@ if(navigator.serviceWorker?.controller&&window.PerformanceObserver&&document.fon
   --bg:#f2f4f6; --surface:#ffffff; --fill:#f2f4f6;--chip:#ffffff; --track:#e5e8eb; --line:#e5e8eb;
   --ink:#191f28; --sub:#4e5968; --muted:#5f6b7a;
   --accent:#1b64da; --accent-press:#1550b8; --accent-soft:#e8f3ff; --banner:#d6e8ff; --bn-muted:#4d5866; --bn-accent:#1556c4; /* 하늘색 요약 상자 위 글자는 조금 더 진하게(대비 4.35→5.8, 2026-12-02) */ --on-accent:#ffffff;
+  --ap-on:#aed5ff; --ap-ink:#1550b8; --rv-on:#ffe4b8; --rv-ink:#8c4a00; --ex-on:#dbe2ea; /* 결과 위 칸에서 고른 것: 회색이 안 섞인 맑은 색이라 짙어도 밝게 보임 (2027-01-01 찬호님 "밝은느낌은유지하면서 짙게만") */
   --now:#067a48; --now-soft:#e5f8ef; --old:#5f6b7a; --old-soft:#f2f4f6;
   --warn:#9a5300; --warn-soft:#fff3e0; --mark:rgba(255,196,0,.34); /* 밝은 화면 글자색은 흰·연한 바탕 위에서 대비 4.5:1 넘게 진하게 (인쇄검사 4-1 글자 대비 시험, 2026-11-27) */
   --del:#e5484d; --star:#9a5b00; --star-soft:#fff4d6;
@@ -61,6 +62,7 @@ if(navigator.serviceWorker?.controller&&window.PerformanceObserver&&document.fon
   --bg:#101013; --surface:#1d1d22; --fill:#2a2a31;--chip:#2a2a31; --track:#2a2a31; --line:#2e2e36;
   --ink:#f2f2f5; --sub:#c4c4cc; --muted:#9696a1;
   --accent:#4c9aff; --accent-press:#3182f6; --accent-soft:#18263d; --banner:#18263d; --bn-muted:#9696a1; --bn-accent:#4c9aff; --on-accent:#101013;
+  --ap-on:#133d80; --ap-ink:#7ab8ff; --rv-on:#503609; --rv-ink:#ffb547; --ex-on:#383a45;
   --now:#41d392; --now-soft:#143023; --old:#a0a0aa; --old-soft:#2a2a31;
   --warn:#ffb547; --warn-soft:#3a2a12; --mark:rgba(255,196,0,.26);
   --del:#ff7a7f; --star:#ffc53d; --star-soft:#3a2f12;
@@ -71,6 +73,7 @@ if(navigator.serviceWorker?.controller&&window.PerformanceObserver&&document.fon
   --bg:#101013; --surface:#1d1d22; --fill:#2a2a31;--chip:#2a2a31; --track:#2a2a31; --line:#2e2e36;
   --ink:#f2f2f5; --sub:#c4c4cc; --muted:#9696a1;
   --accent:#4c9aff; --accent-press:#3182f6; --accent-soft:#18263d; --banner:#18263d; --bn-muted:#9696a1; --bn-accent:#4c9aff; --on-accent:#101013;
+  --ap-on:#133d80; --ap-ink:#7ab8ff; --rv-on:#503609; --rv-ink:#ffb547; --ex-on:#383a45;
   --now:#41d392; --now-soft:#143023; --old:#a0a0aa; --old-soft:#2a2a31;
   --warn:#ffb547; --warn-soft:#3a2a12; --mark:rgba(255,196,0,.26);
   --del:#ff7a7f; --star:#ffc53d; --star-soft:#3a2f12;
@@ -309,7 +312,7 @@ button#favonly svg{top:3.3px}
 #favonly svg{width:16px;height:16px;flex:none;position:relative;top:1px;margin-left:-2.5px}
 /* 인쇄·공유·의견: 아래 「적용」 칸처럼 상자 하나에 가는 줄로 나눈다. 왼쪽 거르기 단추(켜고 끄는 것)와 달라 보이게 하고, 그림은 글자와 같은 색(파랑은 고른 것과 링크에만). 이름은 폰에서도 보인다 (2026-12-30 찬호님) */
 .row2>.tools{flex-wrap:nowrap;gap:0;border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:var(--lift),inset 0 0 0 1px var(--edge)}
-.tools>.chipbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:37.6px;padding:0 11px 0 12px;border-radius:0;background:none;color:var(--ink);position:relative}
+.tools>.chipbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:37.6px;padding:0 11px 0 12px;border-radius:0;background:none;color:var(--sub);position:relative} /* 색은 왼쪽 거르기 단추와 같은 --sub: 제목과 같은 --ink 는 어두운 화면에서 거의 흰색이라 혼자 튀었다 (2027-01-01 찬호님) */
 .tools svg{width:17px;height:17px;flex:none} .tools span{position:relative;top:-.5px}
 #share{padding-left:8.5px} #fbtool{padding-left:11px} /* 그림마다 옆 빈 칸이 달라 획 끝을 재서 왼쪽·오른쪽 틈을 맞춤 */
 .tools>.chipbtn+.chipbtn::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:var(--frame)} .mob #share::before{content:none} /* 폰에는 인쇄가 없어 공유가 첫 칸 */
@@ -349,20 +352,23 @@ button#favonly svg{top:3.3px}
 .banner .tile.rv.on{background:var(--warn);color:var(--on-accent)} .banner .tile.rv.on b{color:var(--on-accent)}
 .banner .tile.ap.on{background:var(--accent);color:var(--on-accent)} .banner .tile.ap.on b{color:var(--on-accent)}
 .banner .tile.ex.on{background:var(--muted);color:var(--on-accent)} .banner .tile.ex.on b{color:var(--on-accent)}
-/* 세 칸이 한 상자(「한 겹」): 바깥 하늘색 상자와 안쪽 알약의 두 겹을 합치고 숫자를 키웠다. 고른 칸은 꽉 찬 색 그대로. 적용이 0건이면(z0) 0은 흐리게, 값이 있는 칸을 파랗게 (2026-12-30 찬호님) */
+/* 세 칸이 얇은 띠 하나(「얇은 띠」): 화면에서 가장 큰 파란 덩어리가 조항이 아니라 이 칸이라, 이름·숫자를 한 줄로 낮추고 고른 칸은 연한 색으로 (2027-01-01 찬호님 "이게 메인이 아니지않나"). 적용이 0건이면(z0) 0은 흐리게, 값이 있는 칸을 파랗게 */
 @media screen{.banner.one{padding:0;border-radius:0;background:none}
-.banner .tiles{gap:0;border-radius:16px;background:var(--surface);box-shadow:var(--lift),inset 0 0 0 1px var(--edge)}
-.banner .tile{position:relative;gap:1px;padding:8.5px 4px 9.5px;border-radius:0;color:var(--sub)}
-.banner .tile.ap{border-radius:16px 0 0 16px}.banner .tile.ex{border-radius:0 16px 16px 0}
-.banner .tile b{font-size:24px;line-height:26px;padding-right:.03em}.banner .tile small{font-size:13px;line-height:21.6px}
+.banner .tiles{gap:0;border-radius:12px;background:var(--surface);box-shadow:var(--lift),inset 0 0 0 1px var(--edge)}
+.banner .tile{position:relative;min-width:max-content;flex-direction:row-reverse;align-items:baseline;justify-content:center;gap:5px;padding:8px 4px 10px;border-radius:0;color:var(--sub)}
+.banner .tile.ap{border-radius:12px 0 0 12px}.banner .tile.ex{border-radius:0 12px 12px 0}
+.banner .tile b{font-size:14.5px;line-height:20px;letter-spacing:-.01em}.banner .tile small{font-size:13px;line-height:20px}
 .banner button.tile.ap b{color:var(--ink)}
 .banner span.tile,.banner span.tile:is(.ap,.ex) b{color:var(--muted)}
 .banner span.tile.cur{background:var(--track)}
-.banner .tile:not(.on,.cur)+.tile:not(.on)::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--frame)}
+.banner .tile:not(.on,.cur)+.tile:not(.on)::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--frame)}
+.banner button.tile::after{content:"";position:absolute;inset:-4px 0} /* 낮아진 만큼 누르는 자리는 위아래로 조금 넓게 */
 .banner .z0 button.tile.ex:not(.on) b{color:var(--accent)}.banner .z0 button.tile.ex:not(.on) small{color:var(--ink)}
-.banner button.tile:active{transform:none}.banner button.tile:focus-visible{outline-offset:-4px;z-index:1}.banner button.tile.on:focus-visible{outline-color:var(--on-accent)} /* 붙은 칸이라 눌러도 작아지지 않고, 키보드 테는 칸 안쪽에 */
-.banner .tile.on,.banner .tile.on b{color:var(--on-accent)!important}}
-@media screen and (min-width:720px){.banner .tile{flex-direction:row-reverse;align-items:baseline;justify-content:center;gap:6px;padding:10.5px 6px 13.5px}.banner .tile b{font-size:23px}.banner .tile small{font-size:14.5px}} /* PC 는 이름·숫자 한 줄. 「○○ 기준」은 바로 위 날짜 칸과 겹쳐 화면에선 뺌(인쇄만) (2026-12-05 운영자) */
+.banner button.tile:active{transform:none}.banner button.tile:focus-visible{outline-offset:-3px;z-index:1} /* 붙은 칸이라 눌러도 작아지지 않고, 키보드 테는 칸 안쪽에 */
+.banner button.tile.ap.on{background:var(--ap-on)}.banner button.tile.ap.on,.banner button.tile.ap.on b{color:var(--ap-ink)}
+.banner button.tile.rv.on{background:var(--rv-on)}.banner button.tile.rv.on,.banner button.tile.rv.on b{color:var(--rv-ink)}
+.banner button.tile.ex.on{background:var(--ex-on)}.banner button.tile.ex.on,.banner button.tile.ex.on b{color:var(--ink)}}
+@media screen and (min-width:720px){.banner .tile b{font-size:15px}.banner .tile small{font-size:14px}} /* 「○○ 기준」은 바로 위 날짜 칸과 겹쳐 화면에선 뺌(인쇄만) (2026-12-05 운영자) */
 .note{font-size:13px;color:var(--muted);margin:10px 2px 0}
 .note.typo{margin:10px 0 0}
 .note.ann{margin:10px 2px 0} /* 표준화 카드 본문 주석(2026-12-14, ann): 본문은 원본 그대로 두고 아래에 ※ 한 줄 */
@@ -1018,7 +1024,7 @@ try{ const s=performance.getEntriesByType("navigation")[0]?.type==="reload"&&JSO
     <section class="ft-from"><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>해설</dt><dd>엘리베이터 안전기준 해설서(2019)<br>전 승강기안전기술원장 해설집<small>참고용이에요. 공단 공식 입장이 아니에요.</small></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사 결과 판정 지침」<small>별표 2 · 2026. 11. 05. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 검사자가 바로 운행을 멈춰야 한다고 보면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>틀린 곳이나 바라는 점</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2027.01.01.1"</script>버전 v2027.01.01.1 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2027.01.01.2"</script>버전 v2027.01.01.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -1091,7 +1097,8 @@ const $=s=>document.querySelector(s);
 if("scrollRestoration" in history) history.scrollRestoration="manual";
 // 공단 내규 같은 딸린 화면으로 갈 때 보던 자리(y)와 펼친 건수(n)를 기록 칸에 적어 둔다: 오래 읽다 돌아와 브라우저가 이 화면을 이미 치웠어도(크롬은 10분쯤) 보던 자리로 (2026-12-30 찬호님). 한 번 쓰면 지워서, 새로 고침은 그대로 맨 위에서
 document.addEventListener("click",e=>{ if(!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.target.closest('a[href*=".html"]')) history.replaceState({...history.state,y:scrollY,n:limit,sm:smSave()},""); });
-const 자리=()=>{ const {y,n,sm,...s}=history.state||{}; if(y===undefined) return null; history.replaceState(Object.keys(s).length?s:null,""); return performance.getEntriesByType("navigation")[0]?.type==="back_forward"?{y,n,sm}:null; };
+const 자리=()=>{ const t=performance.getEntriesByType("navigation")[0]?.type; /* 새 판으로 바꾸며 스스로 새로 고친 것(아래 swap) */ try{ const r=JSON.parse(sessionStorage.getItem("elisn-swap")||"null"); sessionStorage.removeItem("elisn-swap"); if(r&&t==="reload"&&r.u===location.href) return r; }catch(_){}
+  const {y,n,sm,...s}=history.state||{}; if(y===undefined) return null; history.replaceState(Object.keys(s).length?s:null,""); return t==="back_forward"?{y,n,sm}:null; };
 addEventListener("pageshow",e=>{ if(e.persisted) 자리(); });
 // 같은 뜻 다른 말: 검색어 하나가 이 중 무엇과도 맞으면 찾은 것으로 본다
 const SYN=[["카지붕","카상부"],["조명","조도","lx","㏓","룩스","작업등","전등","전구"],["비상등","비상조명","예비조명"],
@@ -3486,7 +3493,7 @@ topBtn.addEventListener("click",()=>{
 });
 // 인터넷 없이 쓰기: 오프라인 도우미(sw.js)를 붙인다.
 // 새 버전이 올라오면 버튼 없이 뒤에서 바로 적용한다 (2026-10-02 운영자: 올릴 때마다 "업데이트가 있어요"가 떠서 오류로 착각할 수 있음)
-// 보던 화면은 새로 고치지 않고, 다음에 열 때 새 버전이 나온다
+// 쓰는 중인 화면은 새로 고치지 않는다
 const offl=()=>{$("#offline").hidden=navigator.onLine!==false};
 addEventListener("online",offl); addEventListener("offline",offl); addEventListener("pageshow",offl); offl();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
@@ -3495,14 +3502,21 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
   let had=!!navigator.serviceWorker.controller, fresh=false, last=Date.now(); // had: 처음 저장이 아님 · fresh: 새 버전이 맡았는데 화면은 아직 옛 것
   const idle=()=>!$("#q").value&&!$("#d").value&&scrollY<200&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")
     &&!document.querySelector("dialog[open],#favonly[aria-pressed=true],#failonly[aria-pressed=true],#stdgo[aria-pressed=true]");
-  const swap=()=>{ if(fresh&&idle()){ fresh=false; location.reload(); } };
+  // 30분 넘게 떠났다 돌아왔으면 찾던 말이 남아 있어도 바꾼다(2027-01-01 찬호님, 전에는 찾던 말을 지울 때까지 며칠이고 옛 판이었다): 돌아온 지 15초 안이고 아직 손대지 않았을 때만. 보던 카드와 켜 둔 거르기는 적어 두었다가 그대로 연다
+  let hid=0, seen=0;
+  const away=()=>{ if(document.hidden){ hid=Date.now(); seen=0; } else { seen=hid&&Date.now()-hid>18e5?Date.now():0; hid=0; } };
+  for(const e of ["pointerdown","touchstart","keydown","wheel"]) addEventListener(e,()=>{ seen=0; },{capture:true,passive:true});
+  const back=()=>seen&&Date.now()-seen<15000&&loaded&&!document.querySelector("dialog[open]")&&!/^(TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"");
+  const swap=()=>{ if(!fresh) return; if(idle()){ fresh=false; location.reload(); }
+    else if(back()){ fresh=false; const a=scrollY>200&&[...document.querySelectorAll("#out article[data-k]")].find(x=>x.getBoundingClientRect().bottom>120);
+      try{ sessionStorage.setItem("elisn-swap",JSON.stringify({u:location.href,y:scrollY,n:limit,sm:smSave(),k:a?a.dataset.k:"",o:a?a.getBoundingClientRect().top:0,f:[favOnly,revSel,exclSel]})); }catch(_){ return; } location.reload(); } };
   navigator.serviceWorker.addEventListener("controllerchange",()=>{ getImgs(); /* 새 버전으로 바뀌면 새 그림 저장소도 바로 채운다 */ if(had){ fresh=true; swap(); } had=true; });
   const ask=w=>{ if(!navigator.serviceWorker.controller) return; // 처음 여는 경우는 알릴 것 없음
     w.postMessage("skip"); };
   navigator.serviceWorker.register("sw.js").then(reg=>{
     if(reg.waiting) ask(reg.waiting);
     reg.addEventListener("updatefound",()=>{ const w=reg.installing; if(w) w.addEventListener("statechange",()=>{ if(w.state==="installed") ask(w); }); });
-    document.addEventListener("visibilitychange",()=>{ swap(); if(!document.hidden&&navigator.onLine&&Date.now()-last>36e5){ last=Date.now(); reg.update().catch(()=>{}); } });
+    document.addEventListener("visibilitychange",()=>{ away(); swap(); if(!document.hidden&&navigator.onLine&&Date.now()-last>36e5){ last=Date.now(); reg.update().catch(()=>{}); } });
   }).catch(()=>{});
   // 핵심 자료 저장이 끝난(활성) 뒤, 첫 화면이 다 뜬 다음 그림 전부 받기. 데이터 절약 모드면 안 받음
   // 원문 자료(data/refs.json, 1.5MB)도 같은 때 한 번 불러 서비스 워커가 저장하게 한다: 본문은 쓰지 않고 끝까지 받기만 하고 실패해도 조용히 넘김. 서비스 워커(controller)가 바뀔 때마다(새 버전) 한 번씩 → 새 버전 저장소에도 채워짐
@@ -3652,7 +3666,7 @@ Promise.all([...["data/criteria.json","data/standardization.json","data/fixes.js
    buildVersions(); tieIdle(); // 날짜를 바로잡은 뒤에 묶어야 순서가 맞다
    if(LB_OK) Object.assign(topicN,f.topicN||{}); // 뒤 보기를 못 쓰는 옛 아이폰은 찾는 식이 조금 달라 직접 센다
    setTimeout(()=>(window.requestIdleCallback||setTimeout)(smStart),1200);
-   loaded=true; const b=자리(); if(b&&b.n>limit) limit=b.n; if(b?.sm) smLoad(); keepFirst(); if(b) requestAnimationFrame(()=>scrollTo(0,b.y)); if($("#q").value.trim()) (window.requestIdleCallback||setTimeout)(()=>smStart()); /* 주소로 열거나 새로고침해도 직접 쳤을 때와 결과가 같게 */
+   loaded=true; const b=자리(); if(b&&b.n>limit) limit=b.n; if(b?.f) [favOnly,revSel,exclSel]=b.f; if(b?.sm) smLoad(); keepFirst(); if(b) requestAnimationFrame(()=>{ const a=b.k&&[...document.querySelectorAll("#out article[data-k]")].find(x=>x.dataset.k===b.k); scrollTo(0,a?a.getBoundingClientRect().top+scrollY-b.o:b.y); }); if($("#q").value.trim()) (window.requestIdleCallback||setTimeout)(()=>smStart()); /* 주소로 열거나 새로고침해도 직접 쳤을 때와 결과가 같게 */
    // 실무편람의 조항 링크(?q=6.5.2.1&g=1): 같은 번호의 옛 카드가 위에 나와도 지금 카드로 바로 간다 (2026-12-30). g 는 첫 화면이 주소를 고쳐 쓰며 사라진다
    if(goNow&&!b) (kind==="elev"?Promise.resolve():loadKinds()).then(()=>{ const on=cur().filter(x=>!x.to), same=on.filter(x=>shownLabel(x)===goNow), ids=(same.length?same:on.filter(x=>shownLabel(x).startsWith(goNow+"."))).map(x=>x.__i); /* 제목만 있는 조항(6.6.3)은 바로 아래 조항 카드로 */ if(ids.length) setTimeout(()=>goArt(ids),80); }); })
  .catch(()=>{$("#out").innerHTML=""; $("#out").inert=false; $("#status").hidden=false; $("#status").innerHTML='자료를 불러오지 못했어요.<br><button type="button" class="qd retry">다시 시도</button>'; $("#status .retry").addEventListener("click",()=>location.reload());});
