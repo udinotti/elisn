@@ -296,7 +296,7 @@ body:not(.stdmode) .dmsg[hidden]{display:flex!important;visibility:hidden;min-he
 /* 위쪽 거르기 버튼(즐겨찾기만·불합격·표준화): 밝은 모드에선 --fill이 페이지 바탕과 같아 박스가 안 보여 흰 바탕으로 */
 .mob #print{display:none} /* 폰에서는 버튼 줄이 좁아 뺐다(2026-10-06 운영자). PDF 저장은 「공유」 창 안에 있다(#qrpdf, 2026-12-31 찬호님) */
 #favonly,#failonly,#stdgo,#note [data-act=favclear]{background:var(--chip)}
-/* 단추 그림(공유·인쇄·의견·즐겨찾기 별): 누를 때 한 번만 움직임 (2026-12-11 찬호님 "어케 되나") */
+/* 단추 그림(공유·인쇄·의견): 누를 때 한 번만 움직임 (2026-12-11 찬호님 "어케 되나") */
 .ani svg *{transform-box:view-box}
 #share.ani path:nth-child(-n+2){animation:ani-up .55s ease-in-out}
 #print.ani path:nth-child(3){animation:ani-paper .5s ease-out}
@@ -306,8 +306,6 @@ body:not(.stdmode) .dmsg[hidden]{display:flex!important;visibility:hidden;min-he
 @keyframes ani-wig{25%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
 button#favonly svg{top:3.3px}
 #favonly[aria-pressed=true] svg{fill:currentColor}
-#favonly.ani svg path{transform-origin:12px 12.5px;animation:ani-spin 1s ease-in-out}
-@keyframes ani-spin{18%{transform:rotate(-15deg) scale(.85)}55%{transform:rotate(360deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.ani svg,.ani svg *{animation:none!important}}
 #favonly svg{width:16px;height:16px;flex:none;position:relative;top:1px;margin-left:-2.5px}
 /* 인쇄·공유·의견: 아래 「적용」 칸처럼 상자 하나에 가는 줄로 나눈다. 왼쪽 거르기 단추(켜고 끄는 것)와 달라 보이게 하고, 그림은 글자와 같은 색(파랑은 고른 것과 링크에만). 이름은 폰에서도 보인다 (2026-12-30 찬호님) */
@@ -782,7 +780,7 @@ footer a{color:var(--accent)}
   /* 첫 쪽 머리: 검색어를 크게, 그 아래 조건 네 칸. 화면의 「적용」 상자와 색 설명은 이 칸이 대신한다 (2026-12-30 찬호님 「가 한 줄 머리」) */
   .phead{display:block;margin:0 0 12px;color:#000}.phead .pb{font-size:9pt;font-weight:700;color:#555}.phead .pt{margin:2px 0 9px;font-size:19pt;line-height:1.3;font-weight:800;letter-spacing:-.02em}
   .phead dl{display:flex;justify-content:space-between;gap:16px;margin:0;padding:8px 0 9px;border-top:2px solid #000;border-bottom:1px solid #999}.phead dt{font-size:8.5pt;font-weight:600;color:#555}.phead dd{margin:1px 0 0;font-size:11.5pt;font-weight:800}
-  .phead p{margin:6px 0 0;font-size:8.5pt;color:#555}
+  .phead p{margin:6px 0 0;font-size:8.5pt;color:#555}.phead p+p{margin-top:2px}
   .banner{display:none!important}
   .empty-msg{text-align:left;padding:12px 0} /* 0건 안내가 가운데로 들여 찍히던 것 */
   /* 인쇄는 모서리를 각지게, 그림자·반투명 없이: "Microsoft Print to PDF"가 둥근 모서리를 그림 조각으로 바꾸며 투명한 곳을 분홍으로 칠했다(쪽마다 빨간 네모) */
@@ -820,7 +818,7 @@ footer a{color:var(--accent)}
   .note.typo{font-size:9.5pt;margin-top:4px}
   .note.ann{display:block!important;font-size:9.5pt;margin-top:4px} /* 본문 뜻을 바로잡는 주석이라 종이에도 찍는다 */
   .text.clip{max-height:none;-webkit-mask-image:none;mask-image:none}
-  .imgs img{max-height:60mm}
+  .imgs img{max-height:60mm} body.stdmode .imgs img:not(.bgfold *){max-height:85mm} /* 표준화 자료의 본문 사진(벨트 손상 예시 등)은 60mm 로 줄이면 알아보기 어려웠다. 「배경」「붙임」 그림은 원래 안 줄이므로 건드리지 않는다 (2027-01-02) */
   .imgs figure{break-inside:avoid}
   .haefig{break-inside:avoid}.haefig img{width:auto;max-width:100%;max-height:60mm} /* 해설집 그림이 폭 100%라 한 쪽을 통째로 차지했다 → 본문 그림과 같은 높이로 (2026-12-04) */
   .imgs th,.imgs td{border-color:#bbb}
@@ -1005,7 +1003,7 @@ html.vtimg::view-transition-group(elisn-card){animation:none;transform-origin:0 
     </div>
   </div>
 </header>
-<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2027.01.01)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
+<p class="offline" id="offline" hidden>인터넷 없이 보는 중이에요. 기기에 저장된 자료(최근 업데이트 2027.01.02)로 보여 드려요. 고시 전체 보기·의견 남기기는 인터넷이 있을 때 돼요.</p>
 <div class="phead" id="phead"></div><style id="pgs"></style>
 <p class="banner" id="dateBanner" hidden></p>
 <p class="resline"><span class="status" id="status">자료 불러오는 중…</span> <span class="note" id="note"></span></p>
@@ -1024,7 +1022,7 @@ try{ const s=performance.getEntriesByType("navigation")[0]?.type==="reload"&&JSO
     <section class="ft-from"><h3>자료 출처</h3><dl class="ft-src"><div><dt>근거 원문</dt><dd><a href="https://www.law.go.kr/행정규칙/승강기안전부품안전기준및승강기안전기준" target="_blank" rel="noopener">국가법령정보센터 · 행정안전부 고시 ↗</a></dd></div><div><dt>해설</dt><dd>엘리베이터 안전기준 해설서(2019)<br>전 승강기안전기술원장 해설집<small>참고용이에요. 공단 공식 입장이 아니에요.</small></dd></div><div><dt>불합격 기준</dt><dd>한국승강기안전공단<br>「승강기 설치검사 및 안전검사 결과 판정 지침」<small>별표 2 · 2026. 11. 05. 개정</small></dd></div></dl><p class="ft-note">표에 없어도 검사자가 바로 운행을 멈춰야 한다고 보면 불합격이고, 경과조치 항목은 경과조치 규정에 따라요.</p></section>
     <section><h3>틀린 곳이나 바라는 점</h3><button type="button" class="chipbtn primary ft-btn" data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>의견 남기기 →</button></section>
   </div>
-  <p class="ft-meta"><script>window.ELISN_VER="v2027.01.01.3"</script>버전 v2027.01.01.3 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
+  <p class="ft-meta"><script>window.ELISN_VER="v2027.01.02.2"</script>버전 v2027.01.02.2 · 현행 고시 행정안전부고시 제2022-18호(2022.3.2 시행) 기준</p>
 <script>/* 운영자 본인 방문 빼기: 주소의 #은 아래에서 곧 지워져 집계 파일의 #toggle-goatcounter가 못 읽는다 */if(location.hash==="#no-count"){localStorage.setItem("skipgc","t");alert("이 브라우저의 방문은 이제 통계에 안 세어요")}</script>
 <script data-goatcounter="https://elisn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <p class="ft-copy">Copyright ⓒ 2026 ELISN. Created by 김찬호.</p>
@@ -2347,13 +2345,15 @@ function render0(){ closeTip(); zeroQ=""; cntDate();
   // 개정일이 하나면 가운데 칸이 곧 거르기 단추, 여럿이면 칸을 눌렀을 때만 아래에 「시행일」 날짜별 단추(늘 떠 있으면 무엇인지 몰랐음, 2026-12-04 운영자)
   const revN=revList.reduce((s,f)=>s+revDays[f],0), rev1=revList.length===1?revList[0]:"";
   // 인쇄할 때만 보이는 머리: 첫 쪽에는 조건 네 칸, 다음 쪽부터는 위에 한 줄. 종이만 보고도 무엇을 언제 기준으로 찾았는지 알게 (2026-12-30)
-  { const t=q.trim(), day=useDate?dot(d):raw.trim(), what=lv?"불합격 기준":isStd?"표준화 자료":"검사기준", cnt=lv?"불합격 항목":isStd?"자료":exclSel?"적용 안 되는 조항":revSel?"개정 조항":useDate?"적용 조항":"찾은 조항";
+  { const t=q.trim(), day=useDate?dot(d):raw.trim(), what=lv?"불합격 기준":isStd?"표준화 자료":"검사기준", cnt=lv?"불합격 항목":isStd?"표준화 자료":exclSel?"적용 안 되는 조항":revSel?"개정 조항":useDate?"적용 조항":"찾은 조항";
     const more=revSel&&revSel!=="*"?` (${dot(revSel)} 개정)`:useDate&&!exclSel&&!revSel&&revN?` (이 가운데 ${rev1?dot(rev1)+" ":""}개정 ${revN}건)`:"", only=[favOnly&&"즐겨찾기만",fOn&&!lv&&"불합격 항목만"].filter(Boolean).join("·");
     const cells=[["승강기 종류",KIND[kind]],isStd?["발표 연도",stdYear?(stdYear==="기타"?"연도 없음":stdYear+"년"):"모두"]:["기준적용일",day||"모든 시기"],!home&&[cnt,shown.toLocaleString()+"건"+more],["인쇄일",dot(todayIso())]].filter(Boolean);
-    const tips=[only&&only+" 골라 뽑았어요.",useDate&&!lv&&!exclSel&&excl.length&&`이 날짜에 적용 안 되는 ${excl.length}건은 뺐어요.`,"참고용이며 판단은 고시 원문 기준"].filter(Boolean);
-    $("#phead").innerHTML=`<div class="pb">ELISN 승강기 검사기준 길잡이</div><div class="pt">${esc(t||(favOnly?"즐겨찾기한 "+(isStd?"자료":"조항"):what))}</div><dl>${cells.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl><p>${esc(tips.join(" "))}</p>`;
+    // 표준화 자료: 고시가 아니라 공단 안내라는 것과 기준적용일로 거르지 않았다는 것을 종이에도 적는다. 「불합격」은 글에 그 말이 있는 자료를 고른 것이라 그대로 적는다 (2027-01-02 찬호님 "충분한 정보가 담기나")
+    const pick=isStd?[favOnly&&"즐겨찾기한 것만",fOn&&"글에 ‘불합격’이 적힌 것만"].filter(Boolean).join(", "):only, yr=isStd&&stdYear?(stdYear==="기타"?"발표 연도 없음":stdYear+"년 발표"):"";
+    const tips=[pick&&pick+" 골라 뽑았어요.",isStd&&"한국승강기안전공단의 검사 업무 표준화 안내를 모은 자료예요.\n기준적용일로 거르지 않아, 지금 기준과 다른 내용이 있을 수 있어요.",useDate&&!lv&&!exclSel&&excl.length&&`이 날짜에 적용 안 되는 ${excl.length}건은 뺐어요.`,"참고용이며 판단은 고시 원문 기준"].filter(Boolean);
+    $("#phead").innerHTML=`<div class="pb">ELISN 승강기 검사기준 길잡이</div><div class="pt">${esc(t||(favOnly?"즐겨찾기한 "+(isStd?what:"조항"):what)+(isStd&&fOn?" · 불합격 항목만":""))}</div><dl>${cells.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>${tips.join(" ").split("\n").map(x=>`<p>${esc(x)}</p>`).join("")}`;
     const css=x=>'"'+x.replace(/[\u0000-\u001f]+/g," ").replace(/["\\<]/g,m=>"\\"+m.charCodeAt(0).toString(16)+" ")+'"', cutq=t.length>30?t.slice(0,30)+"…":t, F=`${getComputedStyle(document.body).fontFamily}`;
-    $("#pgs").textContent=`@page{@top-left{content:${css([cutq&&`‘${cutq}’ 검색`,only,isStd?"표준화 자료":"기준적용일 "+(day||"모든 시기"),KIND[kind]].filter(Boolean).join("  ·  "))};font:600 8.5pt ${F};color:#444}@top-right{content:"ELISN 승강기 검사기준 길잡이";font:600 8.5pt ${F};color:#777}@bottom-left{content:"참고용이며 판단은 고시 원문 기준";font:400 8pt ${F};color:#777}@bottom-right{content:counter(page) " / " counter(pages) "쪽";font:700 9pt ${F};color:#222}}@page:first{@top-left{content:""}@top-right{content:""}}`; }
+    $("#pgs").textContent=`@page{@top-left{content:${css([cutq&&`‘${cutq}’ 검색`,only,isStd?"표준화 자료"+(yr&&"  ·  "+yr):"기준적용일 "+(day||"모든 시기"),KIND[kind]].filter(Boolean).join("  ·  "))};font:600 8.5pt ${F};color:#444}@top-right{content:"ELISN 승강기 검사기준 길잡이";font:600 8.5pt ${F};color:#777}@bottom-left{content:"참고용이며 판단은 고시 원문 기준";font:400 8pt ${F};color:#777}@bottom-right{content:counter(page) " / " counter(pages) "쪽";font:700 9pt ${F};color:#222}}@page:first{@top-left{content:""}@top-right{content:""}}`; }
   const revTag=!eraStart?"":revList.length>1?(revSel?`<span class="revs"><span class="rlab">시행일</span><span class="rvs"><button type="button" class="rvb any${revSel==="*"?" on":""}" data-rev="*">모두 ${revN}건</button>${revList.map(f=>`<button type="button" class="rvb${revSel===f?" on":""}" data-rev="${f}">${dot(f)} ${revDays[f]}건</button>`).join("")}</span></span>`:""):revList.length?"":
     d===eraStart?`<span class="sub">${cur().some(x=>!isDate(x.from)||x.from<eraStart)?`${dot(eraStart)}부터 새 기준 체계예요 (조항 번호·글이 통째로 바뀜)`:`${dot(eraStart)}에 새로 생긴 기준이에요`}</span>`:""; /* 그날 전 카드가 없는 종류(경사형 엘리베이터 2019)는 '바뀜'이 아니라 '생김' */
   const favNone=favOnly&&!favCount(); // 즐겨찾기가 하나도 없으면 "적용 0건·모두 적용돼요"가 그 날짜에 조항이 없는 것처럼 읽혀서 문구를 바꾼다 (아래 빈 결과 안내가 "아직 즐겨찾기한 조항이 없어요"라 big 글은 짧게)
@@ -2871,7 +2871,7 @@ const openFolds=()=>{ document.querySelectorAll("#out details:not([open]):not(.t
 const unHead=()=>document.querySelectorAll("#out .hd").forEach(w=>{ const [h,m]=w.children; if(m) w.parentElement.querySelector(":scope>.hdm")?.replaceWith(m); w.replaceWith(h); });
 const printHead=()=>{ unHead(); document.querySelectorAll("#out .list>article").forEach(a=>{ const h=a.querySelector(":scope>.head"), m=a.querySelector(":scope>.meta"); if(!h) return;
     const w=document.createElement("div"); w.className="hd"; h.replaceWith(w); w.append(h); if(m){ const p=document.createElement("i"); p.className="hdm"; p.hidden=true; m.replaceWith(p); w.append(m); } });
-  document.querySelectorAll("#out .text>.ln").forEach(l=>{ const n=l.nextElementSibling; if(/^\s*\[\s*(표|그림)/.test(l.textContent)&&(n?n.matches(".kt,.imgs")||n.querySelector("table,img"):l.parentElement.nextElementSibling?.matches(".imgs"))) l.classList.add("cap"); }); };
+  document.querySelectorAll("#out .text>.ln").forEach(l=>{ const n=l.nextElementSibling; if(/^\s*[▣■]/.test(l.textContent)&&n?.matches(".kt")||/^\s*\[\s*(표|그림)/.test(l.textContent)&&(n?n.matches(".kt,.imgs")||n.querySelector("table,img"):l.parentElement.nextElementSibling?.matches(".imgs"))) l.classList.add("cap"); }); };
 const closeFolds=()=>{ unHead(); printOpened.forEach(d=>{ if(d.isConnected) d.open=false; }); printOpened=[]; };
 addEventListener("beforeprint",()=>{ openFolds(); printHead(); });
 // 폰(터치 화면): 인쇄할 사람은 거의 없고 PDF로 저장하려는 경우라, 「공유」 창 안에 「PDF로 저장」으로 두고 처음 한 번 저장 방법을 알려 준다 (하는 일은 인쇄 창 열기로 같음)
@@ -3440,10 +3440,9 @@ let copyT; const copied=ok=>{ const b=$("#qrcopy"); clearTimeout(copyT); b.class
   $("#qrhint").textContent=ok?"붙여 넣어 보내면 같은 화면이 열려요.":ok===false?"복사하지 못했어요. 주소창의 주소를 보내 주세요.":"링크를 받은 사람도 같은 화면이 열려요.";
   if(ok) copyT=setTimeout(()=>copied(),3000); }; // 3초 뒤 처음 모습으로(다시 누를 수 있게)
 const phoneShare=()=>navigator.share&&matchMedia("(pointer:coarse)").matches;
-{const play=b=>{b.classList.remove("ani"); void b.offsetWidth; b.classList.add("ani"); b.addEventListener("animationend",()=>b.classList.remove("ani"),{once:true})}; // 끝나면 ani를 떼야 단추를 다시 그릴 때(즐겨찾기만 숫자 등) 또 돌지 않는다 // 단추 그림 한 번 움직임: PC는 마우스 올릴 때, 폰은 누를 때 (2026-12-11 찬호님)
-document.addEventListener("pointerover",e=>{const b=e.pointerType==="mouse"&&e.target.closest("#share,#print,#fbtool"); if(b&&!b.contains(e.relatedTarget)) play(b)}); // 「즐겨찾기만」 별은 마우스를 올릴 때 돌지 않고 누를 때만 한 번(2026-12-20 찬호님: 누르기 전·뒤 두 번 돌아 별로)
-document.addEventListener("click",e=>{const b=e.target.closest("#share,#print,#fbtool"); if(b&&e.pointerType!=="mouse") play(b)},true);
-document.addEventListener("click",e=>{const b=e.target.closest("#favonly"); if(b) requestAnimationFrame(()=>play(b))},true);} // 먼저 듣기(true): 단추를 새로 그리면 누른 별 그림이 화면에서 빠져 단추를 못 찾아, 별을 정확히 누르면 안 돌았다(2026-12-23 찬호님). 별은 누른 뒤 단추를 새로 그린 다음에 돌린다(먼저 돌리면 새로 그릴 때 처음부터 또 돎)
+{const play=b=>{b.classList.remove("ani"); void b.offsetWidth; b.classList.add("ani"); b.addEventListener("animationend",()=>b.classList.remove("ani"),{once:true})}; // 끝나면 ani를 떼야 단추를 다시 그릴 때 또 움직이지 않는다 // 단추 그림 한 번 움직임: PC는 마우스 올릴 때, 폰은 누를 때 (2026-12-11 찬호님)
+document.addEventListener("pointerover",e=>{const b=e.pointerType==="mouse"&&e.target.closest("#share,#print,#fbtool"); if(b&&!b.contains(e.relatedTarget)) play(b)});
+document.addEventListener("click",e=>{const b=e.target.closest("#share,#print,#fbtool"); if(b&&e.pointerType!=="mouse") play(b)},true);} // 「즐겨찾기만」 별은 돌지 않는다: 채워지는 별과 노란 바탕만으로 눌린 것을 알린다 (2027-01-02 찬호님)
 $("#share").addEventListener("click",()=>openQr(phoneShare())); // PC도 폰처럼 단추 하나: QR + 링크 복사가 한 창에
 // 모바일로 이어 보기(2026-10-01 운영자): 결과 공유를 누르면 지금 화면 주소(검색어·허가일·종류 포함)를 QR로 띄운다.
 // 폰·태블릿 카메라로 비추면 같은 화면이 모바일에서 열린다. QR 그리는 파일(lib/qrcode.js, MIT)은 처음 누를 때만 받는다
